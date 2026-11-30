@@ -82,6 +82,9 @@ h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 800; lett
 .notice strong { font-weight: 600; }
 
 /* Layout: vertical tabs on the left, content on the right */
+.fds-msgs { display: grid; gap: 8px; margin: 10px 0; }
+.fds-msgs:empty { display: none; }
+#view-ties .fds-box { margin-top: 0; border-top: 0; padding-top: 0; }
 .subtabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); margin: 0 0 18px; }
 .subtabs[hidden] { display: none; }
 .subtab { font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 14px; cursor: pointer; }
@@ -507,7 +510,7 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
     <button class="tab" role="tab" id="tab-group-bills" data-group="bills" data-view="bills">Bills</button>
     <button class="tab" role="tab" id="tab-group-districts" data-group="districts" data-view="map">Districts</button>
     <button class="tab" role="tab" id="tab-group-capitol" data-group="capitol" data-view="calendar">Capitol activity</button>
-    <button class="tab" role="tab" id="tab-advisor" data-view="advisor">Advisor</button>
+    <button class="tab" role="tab" id="tab-group-advisor" data-group="advisor" data-view="advisor">Advisor</button>
   </nav>
 
 <main>
@@ -524,6 +527,10 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
   <div class="subtabs" id="sub-districts" role="tablist" aria-label="Districts views" hidden>
     <button class="subtab" role="tab" id="tab-map" data-view="map">District map</button>
     <button class="subtab" role="tab" id="tab-centers" data-view="centers">SBDC centers</button>
+  </div>
+  <div class="subtabs" id="sub-advisor" role="tablist" aria-label="Advisor views" hidden>
+    <button class="subtab" role="tab" id="tab-advisor" data-view="advisor">Ask the advisor</button>
+    <button class="subtab" role="tab" id="tab-ties" data-view="ties">Business ties</button>
   </div>
   <div class="subtabs" id="sub-capitol" role="tablist" aria-label="Capitol activity views" hidden>
     <button class="subtab" role="tab" id="tab-calendar" data-view="calendar">Committee calendar</button>
@@ -711,6 +718,28 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
     <div class="center-grid" id="centerGrid"></div>
   </section>
 
+  <section id="view-ties" role="tabpanel" aria-labelledby="tab-ties" hidden>
+    <p class="section-note">Reported business ties for each legislator, read from their annual financial disclosure statements: businesses they own or have an interest in, business offices they hold, business income sources and professional licenses. The Advisor and the drafter use this list when you ask about a legislator. Reading statements uses the Gemini key and model set on the <a href="#advisor">Ask the advisor</a> tab.</p>
+    <div class="fds-box" id="fdsBox">
+      <div class="fds-head"><b>Financial disclosure statements</b> <span class="adv-state" id="fdsState"></span></div>
+      <p class="adv-help">Each January, save legislators' statements from the Secretary of State's <a href="https://azsos.gov/elections/campaign-finance/officeholder-fds" target="_blank" rel="noopener">Financial Disclosure page</a> into one folder, then drop the folder here. Statements are recognized by their file names, read once, and turned into a list of reported business ties: businesses owned, business offices held, business income sources and licenses. Newer statements replace older ones. Home property, debts, gifts and household members' names are skipped.</p>
+      <label class="adv-drop small" id="fdsDrop">
+        <input type="file" id="fdsFiles" multiple accept=".pdf,application/pdf">
+        <span>Drop statements or a folder of them here, or <u>choose files</u> · <u class="pick-folder" data-folder="fdsFolder">choose a folder</u></span>
+      </label>
+      <input type="file" id="fdsFolder" webkitdirectory directory multiple hidden>
+      <div class="fds-progress" id="fdsProgress" hidden><progress id="fdsBar" max="1" value="0"></progress><span id="fdsProgText"></span><button type="button" class="btn ghost" id="fdsStop">Stop</button></div>
+      <div class="fds-msgs" id="fdsMsgs" aria-live="polite"></div>
+      <ul class="fds-issues" id="fdsIssues"></ul>
+      <div class="adv-row">
+        <button type="button" class="btn ghost" id="fdsView">Hide business ties</button>
+        <button type="button" class="btn ghost" id="fdsCsv">Export for private profiles (CSV)</button>
+        <button type="button" class="btn ghost" id="fdsClear">Clear statements</button>
+      </div>
+      <div id="fdsTable"></div>
+    </div>
+  </section>
+
   <section id="view-advisor" role="tabpanel" aria-labelledby="tab-advisor" hidden>
     <p class="section-note">Ask for outreach advice, such as who to contact about a bill or which legislators represent the communities an SBDC center serves. The advisor uses everything in this directory (legislators, members-elect, committees, SBDC centers, tracked bills, summaries and votes) plus any SBDC documents you add below. It runs on your organization's own Gemini API key.</p>
 
@@ -746,24 +775,7 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
           <button type="button" class="btn ghost" id="advExport">Export document set</button>
           <label class="btn ghost">Import document set<input type="file" id="advImport" accept=".json,application/json" hidden></label>
         </div>
-        <p class="adv-help">To share with colleagues, export the set and send them the file (for example through Google Drive). They import it here; business ties from statements are included. Don't post the file anywhere public.</p>
-        <div class="fds-box" id="fdsBox">
-          <div class="fds-head"><b>Financial disclosure statements</b> <span class="adv-state" id="fdsState"></span></div>
-          <p class="adv-help">Each January, save legislators' statements from the Secretary of State's <a href="https://azsos.gov/elections/campaign-finance/officeholder-fds" target="_blank" rel="noopener">Financial Disclosure page</a> into one folder, then drop them all here or in the box above. Statements are recognized by their file names, read once, and turned into a list of reported business ties: businesses owned, business offices held, business income sources and licenses. Newer statements replace older ones. Home property, debts, gifts and household members' names are skipped.</p>
-          <label class="adv-drop small" id="fdsDrop">
-            <input type="file" id="fdsFiles" multiple accept=".pdf,application/pdf">
-            <span>Drop statements or a folder of them here, or <u>choose files</u> · <u class="pick-folder" data-folder="fdsFolder">choose a folder</u></span>
-          </label>
-          <input type="file" id="fdsFolder" webkitdirectory directory multiple hidden>
-          <div class="fds-progress" id="fdsProgress" hidden><progress id="fdsBar" max="1" value="0"></progress><span id="fdsProgText"></span><button type="button" class="btn ghost" id="fdsStop">Stop</button></div>
-          <ul class="fds-issues" id="fdsIssues"></ul>
-          <div class="adv-row">
-            <button type="button" class="btn ghost" id="fdsView">Show business ties</button>
-            <button type="button" class="btn ghost" id="fdsCsv">Export for private profiles (CSV)</button>
-            <button type="button" class="btn ghost" id="fdsClear">Clear statements</button>
-          </div>
-          <div id="fdsTable" hidden></div>
-        </div>
+        <p class="adv-help">To share with colleagues, export the set and send them the file (for example through Google Drive). They import it here; business ties from the Business ties tab are included. Don't post the file anywhere public.</p>
       </details>
     </div>
 
@@ -1627,6 +1639,14 @@ Rules:
     close();
     return out.join("");
   }
+  function fdsMsg(kind, html) {
+    const div = document.createElement("div");
+    div.className = `adv-msg ${kind}`;
+    div.innerHTML = `<div class="who">${kind === "error" ? "Problem" : "Business ties"}</div>${html}`;
+    const box = $("fdsMsgs"); box.prepend(div);
+    while (box.children.length > 4) box.lastElementChild.remove();
+    return div;
+  }
   function advAddMsg(kind, html) {
     const div = document.createElement("div");
     div.className = `adv-msg ${kind}`;
@@ -1745,7 +1765,7 @@ Rules:
   async function advAddFiles(files) {
     const statements = files.filter((f) => FDS_FILE.test(f.name));
     if (statements.length) {
-      advAddMsg("model", `<p>${statements.length} file${statements.length === 1 ? " looks" : "s look"} like financial disclosure statement${statements.length === 1 ? "" : "s"}, so ${statements.length === 1 ? "it's" : "they're"} being read into business ties instead of added as documents.</p>`);
+      advAddMsg("model", `<p>${statements.length} file${statements.length === 1 ? " looks" : "s look"} like financial disclosure statement${statements.length === 1 ? "" : "s"}, so ${statements.length === 1 ? "it's" : "they're"} being read into business ties instead of added as documents. Progress shows on the <a href="#ties">Business ties</a> tab.</p>`);
       fdsProcess(statements);
       files = files.filter((f) => !FDS_FILE.test(f.name));
       if (!files.length) return;
@@ -1930,8 +1950,8 @@ Do not guess or add anything the statement doesn't say.`;
   async function sha256(buf) { const h = await crypto.subtle.digest("SHA-256", buf); return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   async function fdsProcess(files) {
-    if (!store.get(ADV.keyName)) { advAddMsg("error", "<p>Add your Gemini API key in step 1 before adding financial disclosure statements.</p>"); return; }
-    if (!ADV.db || !ADV.db.objectStoreNames.contains("fds")) { advAddMsg("error", "<p>This browser isn't saving data (private mode?), so statements can't be kept.</p>"); return; }
+    if (!store.get(ADV.keyName)) { fdsMsg("error", `<p>Add your Gemini API key on the <a href="#advisor">Ask the advisor</a> tab (step 1) before adding statements.</p>`); return; }
+    if (!ADV.db || !ADV.db.objectStoreNames.contains("fds")) { fdsMsg("error", "<p>This browser isn't saving data (private mode?), so statements can't be kept.</p>"); return; }
     ADV.fdsStop = false;
     // Keep only statements whose file name matches a legislator or member-elect, newest filing per person
     // (the Secretary of State's list includes judges, statewide officials and other filers).
@@ -1944,7 +1964,7 @@ Do not guess or add anything the statement doesn't say.`;
     });
     const picked = Object.values(newest).map((x) => x.f), older = files.length - picked.length - others.length;
     if (others.length || older) {
-      advAddMsg("model", `<p>Found ${picked.length} statement${picked.length === 1 ? "" : "s"} for current legislators and members-elect. Skipped ${others.length ? `${others.length} from other officeholders and former members` : ""}${others.length && older ? " and " : ""}${older ? `${older} older filing${older === 1 ? "" : "s"} replaced by a newer one` : ""}.</p>`);
+      fdsMsg("model", `<p>Found ${picked.length} statement${picked.length === 1 ? "" : "s"} for current legislators and members-elect. Skipped ${others.length ? `${others.length} from other officeholders and former members` : ""}${others.length && older ? " and " : ""}${older ? `${older} older filing${older === 1 ? "" : "s"} replaced by a newer one` : ""}.</p>`);
     }
     // Nothing matched by name (renamed files?): read them all and identify the filer from the statement itself.
     files = picked.length ? picked : others;
@@ -1964,7 +1984,7 @@ Do not guess or add anything the statement doesn't say.`;
               "You extract structured facts from Arizona financial disclosure statements. Output only JSON that matches the schema.",
               { responseMimeType: "application/json", responseSchema: FDS_SCHEMA, temperature: 0 });
           } catch (e) {
-            if (/busy|overloaded|high demand|503/i.test(e.message) && attempt < 3) { txt.textContent = `${advCurrentModel()} is busy; retrying ${f.name} shortly (or pick another model next to the Ask button)…`; await sleep(15000 * (attempt + 1)); continue; }
+            if (/busy|overloaded|high demand|503/i.test(e.message) && attempt < 3) { txt.textContent = `${advCurrentModel()} is busy; retrying ${f.name} shortly (or pick another model on the Ask the advisor tab)…`; await sleep(15000 * (attempt + 1)); continue; }
             if (/rate|quota|429/i.test(e.message) && attempt < 3) { txt.textContent = `Rate limit reached; waiting before retrying ${f.name}…`; await sleep(20000 * (attempt + 1)); continue; }
             throw e;
           }
@@ -2091,11 +2111,11 @@ Do not guess or add anything the statement doesn't say.`;
     const drop = $("fdsDrop");
     ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); e.stopPropagation(); drop.classList.add("over"); }));
     ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); e.stopPropagation(); drop.classList.remove("over"); }));
-    drop.addEventListener("drop", async (e) => { const fs = (await filesFromDrop(e)).filter(isPdf); if (!fs.length) return advAddMsg("error", "<p>No PDF files found in what was dropped.</p>"); fdsProcess(fs); });
-    $("fdsFolder").addEventListener("change", (e) => { const fs = [...e.target.files].filter(isPdf); e.target.value = ""; if (!fs.length) return advAddMsg("error", "<p>That folder has no PDF files in it.</p>"); fdsProcess(fs); });
+    drop.addEventListener("drop", async (e) => { const fs = (await filesFromDrop(e)).filter(isPdf); if (!fs.length) return fdsMsg("error", "<p>No PDF files found in what was dropped.</p>"); fdsProcess(fs); });
+    $("fdsFolder").addEventListener("change", (e) => { const fs = [...e.target.files].filter(isPdf); e.target.value = ""; if (!fs.length) return fdsMsg("error", "<p>That folder has no PDF files in it.</p>"); fdsProcess(fs); });
     $("fdsStop").addEventListener("click", () => { ADV.fdsStop = true; $("fdsProgText").textContent = "Stopping after this statement…"; });
     $("fdsView").addEventListener("click", () => { const t = $("fdsTable"); t.hidden = !t.hidden; $("fdsView").textContent = t.hidden ? "Show business ties" : "Hide business ties"; if (!t.hidden) renderFdsTable(); });
-    $("fdsCsv").addEventListener("click", () => { if (!Object.keys(fdsLatest()).length) return advAddMsg("error", "<p>No statements have been read yet.</p>"); fdsCsv(); });
+    $("fdsCsv").addEventListener("click", () => { if (!Object.keys(fdsLatest()).length) return fdsMsg("error", "<p>No statements have been read yet.</p>"); fdsCsv(); });
     $("fdsClear").addEventListener("click", async () => {
       if (!ADV.fds.length || !confirm(`Remove all ${ADV.fds.length} statements and their business ties from this browser?`)) return;
       await fdsTx("readwrite", (os) => os.clear()); ADV.fds = []; ADV.dirTokens = 0; $("fdsIssues").innerHTML = ""; renderFds();
@@ -2359,8 +2379,8 @@ Do not guess or add anything the statement doesn't say.`;
     if (vr.member) $("vrDetail").scrollIntoView({ block: "start", behavior: "smooth" });
   }
 
-  const VIEWS = ["members", "districts", "map", "power", "bills", "records", "calendar", "centers", "updates", "leadership", "advisor"];
-  const VIEW_GROUPS = { members: ["members", "districts", "power", "leadership"], bills: ["bills", "records"], districts: ["map", "centers"], capitol: ["calendar", "updates"] };
+  const VIEWS = ["members", "districts", "map", "power", "bills", "records", "calendar", "centers", "updates", "leadership", "advisor", "ties"];
+  const VIEW_GROUPS = { members: ["members", "districts", "power", "leadership"], bills: ["bills", "records"], districts: ["map", "centers"], capitol: ["calendar", "updates"], advisor: ["advisor", "ties"] };
   function showView() {
     const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "members";
     VIEWS.forEach((name) => {
