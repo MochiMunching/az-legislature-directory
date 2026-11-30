@@ -249,6 +249,22 @@ def fetch_bill(api, row):
     return api.get(f"/bills/az/{row['session']}/{ident}", params)
 
 
+def session_order(identifier):
+    """Sort key for ids like 57th-2nd-regular: legislature number, then session number."""
+    nums = [int(n) for n in re.findall(r"\d+", identifier or "")] + [0, 0]
+    return (nums[0], nums[1], identifier or "")
+
+
+def tracking_session(fallback):
+    """The newest session that has reviewed bills in bill_list.csv.
+
+    Open States lists a new session (e.g. 2027's 58th) as soon as it exists, before any bills
+    are filed. The daily refresh keeps showing the session SBDC has actually reviewed until
+    --discover is run for the new one."""
+    reviewed = {r["session"] for r in read_list() if r.get("session") and (r.get("priority") or "-") in ("1", "2", "3")}
+    return max(reviewed, key=session_order) if reviewed else fallback
+
+
 def write_triage(session, today=None):
     """Public list of priority 1-3 bills (titles, outcome, category) for the site's filters."""
     rows = [r for r in read_list() if r["session"] == session and (r.get("priority") or "-") in ("1", "2", "3")]
@@ -315,11 +331,12 @@ def main():
             esop.append(s)
 
     today = date.today().isoformat()
-    meta = {"source": "Open States API v3", "retrieved": today, "session": session}
-    write_triage(session, today)
+    list_session = tracking_session(session)
+    meta = {"source": "Open States API v3", "retrieved": today, "session": list_session}
+    write_triage(list_session, today)
     (ROOT / "data" / "bills.json").write_text(json.dumps({**meta, "bills": bills}, indent=2, ensure_ascii=False), encoding="utf-8")
     (ROOT / "data" / "votes.json").write_text(json.dumps({**meta, "unmatched_voters": unmatched, "members": votes}, indent=2, ensure_ascii=False), encoding="utf-8")
-    (ROOT / "data" / "esop_watch.json").write_text(json.dumps({**meta, "terms": ESOP_TERMS, "bills": esop}, indent=2, ensure_ascii=False), encoding="utf-8")
+    (ROOT / "data" / "esop_watch.json").write_text(json.dumps({**meta, "session": session, "terms": ESOP_TERMS, "bills": esop}, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"{len(bills)} tracked bills, votes for {len(votes)} legislators, {len(esop)} ESOP-watch bills")
     if unmatched:
         print("Voters not matched to the roster (check names):", ", ".join(unmatched))
