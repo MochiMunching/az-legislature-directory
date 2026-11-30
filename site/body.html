@@ -82,6 +82,11 @@ h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 800; lett
 .notice strong { font-weight: 600; }
 
 /* Layout: vertical tabs on the left, content on the right */
+.subtabs { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--line); margin: 0 0 18px; }
+.subtabs[hidden] { display: none; }
+.subtab { font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 14px; cursor: pointer; }
+.subtab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.subtab:hover { color: var(--fg); }
 .layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: start; margin-top: 24px; }
 .tabs { display: flex; flex-direction: column; gap: 2px; position: sticky; top: 16px; padding-right: 12px; border-right: 1px solid var(--line); }
 .tab {
@@ -498,20 +503,32 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
 
 <div class="wrap layout">
   <nav class="tabs" role="tablist" aria-label="Views" aria-orientation="vertical">
-    <button class="tab" role="tab" id="tab-members" data-view="members">All members</button>
-    <button class="tab" role="tab" id="tab-districts" data-view="districts">By district</button>
-    <button class="tab" role="tab" id="tab-map" data-view="map">District map</button>
-    <button class="tab" role="tab" id="tab-power" data-view="power">Budget Committee</button>
-    <button class="tab" role="tab" id="tab-bills" data-view="bills">Bills &amp; votes</button>
-    <button class="tab" role="tab" id="tab-records" data-view="records">Voting records</button>
-    <button class="tab" role="tab" id="tab-calendar" data-view="calendar">Committee calendar</button>
-    <button class="tab" role="tab" id="tab-centers" data-view="centers">SBDC centers</button>
-    <button class="tab" role="tab" id="tab-updates" data-view="updates">Updates</button>
-    <button class="tab" role="tab" id="tab-leadership" data-view="leadership">Leadership</button>
+    <button class="tab" role="tab" id="tab-group-members" data-group="members" data-view="members">Members</button>
+    <button class="tab" role="tab" id="tab-group-bills" data-group="bills" data-view="bills">Bills</button>
+    <button class="tab" role="tab" id="tab-group-districts" data-group="districts" data-view="map">Districts</button>
+    <button class="tab" role="tab" id="tab-group-capitol" data-group="capitol" data-view="calendar">Capitol activity</button>
     <button class="tab" role="tab" id="tab-advisor" data-view="advisor">Advisor</button>
   </nav>
 
 <main>
+  <div class="subtabs" id="sub-members" role="tablist" aria-label="Members views">
+    <button class="subtab" role="tab" id="tab-members" data-view="members">All members</button>
+    <button class="subtab" role="tab" id="tab-districts" data-view="districts">By district</button>
+    <button class="subtab" role="tab" id="tab-power" data-view="power">Budget Committee</button>
+    <button class="subtab" role="tab" id="tab-leadership" data-view="leadership">Leadership</button>
+  </div>
+  <div class="subtabs" id="sub-bills" role="tablist" aria-label="Bills views" hidden>
+    <button class="subtab" role="tab" id="tab-bills" data-view="bills">Bills &amp; votes</button>
+    <button class="subtab" role="tab" id="tab-records" data-view="records">Voting records</button>
+  </div>
+  <div class="subtabs" id="sub-districts" role="tablist" aria-label="Districts views" hidden>
+    <button class="subtab" role="tab" id="tab-map" data-view="map">District map</button>
+    <button class="subtab" role="tab" id="tab-centers" data-view="centers">SBDC centers</button>
+  </div>
+  <div class="subtabs" id="sub-capitol" role="tablist" aria-label="Capitol activity views" hidden>
+    <button class="subtab" role="tab" id="tab-calendar" data-view="calendar">Committee calendar</button>
+    <button class="subtab" role="tab" id="tab-updates" data-view="updates">Updates</button>
+  </div>
   <section id="view-members" role="tabpanel" aria-labelledby="tab-members">
     <div class="toolbar">
       <label class="search">
@@ -2343,11 +2360,20 @@ Do not guess or add anything the statement doesn't say.`;
   }
 
   const VIEWS = ["members", "districts", "map", "power", "bills", "records", "calendar", "centers", "updates", "leadership", "advisor"];
+  const VIEW_GROUPS = { members: ["members", "districts", "power", "leadership"], bills: ["bills", "records"], districts: ["map", "centers"], capitol: ["calendar", "updates"] };
   function showView() {
     const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "members";
     VIEWS.forEach((name) => {
       $("view-" + name).hidden = name !== v;
       $("tab-" + name).setAttribute("aria-selected", String(name === v));
+    });
+    // Sidebar groups: each opens the sub-view used last in that group.
+    Object.entries(VIEW_GROUPS).forEach(([g, views]) => {
+      const on = views.includes(v);
+      $("sub-" + g).hidden = !on;
+      const btn = $("tab-group-" + g);
+      btn.setAttribute("aria-selected", String(on));
+      if (on) btn.dataset.view = v;
     });
   }
   function goDistrict(d) {
@@ -2406,7 +2432,7 @@ Do not guess or add anything the statement doesn't say.`;
       const emails = filtered().map((m) => m.email).filter(Boolean);
       copy(emails.join("; "), `Copied ${emails.length} email addresses`);
     });
-    document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => { location.hash = t.dataset.view; showView(); }));
+    document.querySelectorAll(".tab, .subtab").forEach((t) => t.addEventListener("click", () => { location.hash = t.dataset.view; showView(); }));
     window.addEventListener("hashchange", showView);
     $("keyOnly").addEventListener("change", renderCalendar);
     $("mapSvg").addEventListener("click", (e) => { const p = e.target.closest("path[data-d]"); if (p) { mapSel = +p.dataset.d; renderMap(); $("mapHint").textContent = `LD ${mapSel} selected`; } });
