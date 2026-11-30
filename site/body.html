@@ -364,6 +364,29 @@ table.narrow { min-width: 620px; }
 .mtg .rm { grid-column: 2; font-size: 12px; color: var(--muted); }
 .mtg .ch { font-family: var(--font-mono); font-size: 11px; font-weight: 500; margin-right: 6px; color: var(--muted); }
 .mtg.key { background: var(--accent-soft); }
+.mtg-btn { all: unset; box-sizing: border-box; grid-column: 1 / -1; display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 2px 6px; cursor: pointer; width: 100%; }
+.mtg:has(.mtg-btn) { cursor: pointer; }
+.mtg:hover { outline: 1px solid var(--accent); }
+.mtg.sel { outline: 2px solid var(--accent); }
+.mtg:focus-within { outline: 2px solid var(--accent); }
+.mtg .who { grid-column: 2; font-size: 11.5px; color: var(--muted); }
+.mtg-card { margin-top: 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 16px 18px; display: grid; gap: 12px; scroll-margin-top: 16px; }
+.mtg-card header { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+.mtg-card h3 { margin: 0; font-size: 18px; }
+.mtg-card .when { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
+.mtg-card .close { margin-left: auto; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 3px 10px; cursor: pointer; color: var(--muted); font-size: 13px; }
+.mtg-card .summary p { margin: 0 0 6px; max-width: 90ch; }
+.mtg-card .summary .sb { color: var(--muted); font-size: 14px; }
+.mtg-card .split { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.mtg-roster { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 6px 16px; }
+.mtg-roster li { display: grid; grid-template-columns: 76px minmax(0, 1fr) 28px 40px 50px; gap: 8px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.mtg-roster .role { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.mtg-roster .role.lead { color: var(--accent); }
+.mtg-roster .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.mtg-roster .nm a { color: inherit; }
+.mtg-roster .ld { font-family: var(--font-mono); font-size: 12px; color: var(--muted); text-align: right; }
+.mtg-card .centers-line { font-size: 13px; color: var(--muted); }
+.mtg-card .fine { font-size: 12px; color: var(--muted); margin: 0; }
 .mtg.key .cm { color: var(--accent); font-weight: 600; }
 .mtg.key .ch { color: var(--accent); }
 .day .none { padding: 12px; color: var(--muted); font-size: 13px; }
@@ -587,6 +610,7 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
       <label class="check"><input type="checkbox" id="keyOnly"> Budget, tax &amp; commerce committees only</label>
     </div>
     <div class="week" id="week"></div>
+    <div id="mtgDetail"></div>
     <p class="section-note src" id="calSources"></p>
   </section>
 
@@ -937,14 +961,65 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
       const ms = list.filter((m) => m.day === d).sort((a, b) => toMin(a.time) - toMin(b.time) || a.chamber.localeCompare(b.chamber));
       return `<div class="day"><h3>${d}</h3>${ms.length ? `<ol>${ms.map((m) => {
         const k = KEY_LABEL[`${m.chamber}:${m.committee}`];
-        return `<li class="mtg${k ? " key" : ""}"><span class="tm">${esc(m.time)}</span>
+        const c = committeeFor(m.chamber, m.committee), id = `${m.chamber}|${m.committee}`;
+        const chair = c && (c.members || []).find((x) => x.role === "Chair");
+        const chairName = chair && state.data.members.find((x) => x.id === chair.id)?.name;
+        return `<li class="mtg${k ? " key" : ""}${calSel === id ? " sel" : ""}"><button type="button" class="mtg-btn" data-mtg="${esc(id)}" aria-label="${esc(m.committee)}: members and summary"><span class="tm">${esc(m.time)}</span>
           <span class="cm"><span class="ch">${m.chamber === "S" ? "SEN" : "HSE"}</span>${esc(m.committee)}</span>
-          <span class="rm">${esc(m.room)}${m.note ? " · " + esc(m.note) : ""}</span></li>`;
+          <span class="rm">${esc(m.room)}${m.note ? " · " + esc(m.note) : ""}</span>
+          ${c ? `<span class="who">${(c.members || []).length} members${chairName ? ` · Chair ${esc(lastName(chairName))}` : ""}</span>` : ""}</button></li>`;
       }).join("")}</ol>` : `<div class="none">No standing committees</div>`}</div>`;
     }).join("");
     const floating = list.filter((m) => !m.day);
-    $("calSources").innerHTML = (floating.length ? `${floating.map((m) => esc(m.committee)).join(", ")}: day and time announced on the Senate floor. ` : "") +
+    if (floating.length) $("week").insertAdjacentHTML("beforeend", `<div class="day"><h3>Called as needed</h3><ol>${floating.map((m) => {
+      const id = `${m.chamber}|${m.committee}`, c = committeeFor(m.chamber, m.committee);
+      return `<li class="mtg${calSel === id ? " sel" : ""}"><button type="button" class="mtg-btn" data-mtg="${esc(id)}"><span class="tm">TBA</span><span class="cm"><span class="ch">${m.chamber === "S" ? "SEN" : "HSE"}</span>${esc(m.committee)}</span><span class="rm">${esc(m.note || "")}</span>${c ? `<span class="who">${(c.members || []).length} members</span>` : ""}</button></li>`;
+    }).join("")}</ol></div>`);
+    renderMeeting();
+    $("calSources").innerHTML = "Click a meeting to see who sits on the committee and what it handles. " +
       `Sources: <a href="${esc(sc.sources.S.url)}" target="_blank" rel="noopener">Senate list (rev. ${esc(sc.sources.S.revised)})</a>, <a href="${esc(sc.sources.H.url)}" target="_blank" rel="noopener">House schedule (rev. ${esc(sc.sources.H.revised)})</a>.`;
+  }
+
+  let calSel = "";
+  const committeeFor = (ch, name) => (state.committees || []).find((c) => c.chamber === ch && c.name === name);
+  function renderMeeting() {
+    const box = $("mtgDetail");
+    if (!calSel) { box.innerHTML = ""; return; }
+    const [ch, ...rest] = calSel.split("|"), name = rest.join("|");
+    const m = (state.schedule?.meetings || []).find((x) => x.chamber === ch && x.committee === name);
+    const c = committeeFor(ch, name);
+    const info = (state.committeeInfo?.committees || []).find((x) => x.chamber === ch && x.name === name);
+    const byId = Object.fromEntries((state.data?.members || []).map((x) => [x.id, x]));
+    const order = { "Chair": 0, "Vice Chair": 1 };
+    const roster = (c?.members || []).map((x) => ({ ...x, m: byId[x.id] })).filter((x) => x.m)
+      .sort((a, b) => (order[a.role] ?? 2) - (order[b.role] ?? 2) || lastName(a.m.name).localeCompare(lastName(b.m.name)));
+    const parties = {};
+    roster.forEach((x) => { if (x.m.status === "active") parties[x.m.party] = (parties[x.m.party] || 0) + 1; });
+    const centers = state.centers?.centers || [], cname = Object.fromEntries(centers.map((x) => [x.id, x.name.replace(/ SBDC$/, "")]));
+    const served = {};
+    roster.filter((x) => x.m.status === "active").forEach((x) => (state.districtCenters?.districts?.[x.m.district] || []).forEach((d) => {
+      (served[d.center] ||= new Set()).add(x.m.district);
+    }));
+    const centerLine = Object.entries(served).sort((a, b) => b[1].size - a[1].size)
+      .map(([id, ds]) => `${esc(cname[id] || id)} (LD${[...ds].sort((a, b) => a - b).join(", LD")})`).join("; ");
+    const when = m ? (m.day ? `${m.day}s, ${m.time} · ${m.room}` : (m.note || "Called as needed")) : "";
+    const isKey = KEY_LABEL[`${ch}:${name}`];
+    box.innerHTML = `<article class="mtg-card" id="mtgCard">
+      <header><span class="ch mono">${ch === "S" ? "SENATE" : ch === "H" ? "HOUSE" : "JOINT"}</span><h3>${esc(name)}</h3>
+        <span class="when">${esc(when)}</span>${isKey ? `<span class="bill-tag">On the Budget Committee tab</span>` : ""}
+        <button type="button" class="close" id="mtgClose">Close</button></header>
+      ${info ? `<div class="summary"><p>${esc(info.summary)}</p>${info.small_business ? `<p class="sb"><strong>For small business:</strong> ${esc(info.small_business)}</p>` : ""}</div>` : ""}
+      ${roster.length ? `<div class="split"><strong style="color:var(--fg)">Who's on it</strong> ${roster.length} members:
+          ${Object.entries(parties).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<span class="chip ${esc(p)}">${n} ${esc(p)}</span>`).join(" ")}</div>
+        <ul class="mtg-roster">${roster.map((x) => `<li>
+          <span class="role${x.role !== "Member" ? " lead" : ""}">${esc(x.role)}</span>
+          <span class="nm"><a href="${esc(x.m.profile_url || "#")}" target="_blank" rel="noopener">${esc(x.m.name)}</a>${x.m.status !== "active" ? ' <span class="title">(left office)</span>' : ""}</span>
+          <span class="chip ${esc(x.m.party)}">${esc(x.m.party)}</span>
+          <span class="ld">LD${x.m.district}</span>
+          <span>${state.vr?.byMember[x.id]?.records.length ? `<button class="vr-link" data-vr="${x.id}" title="Votes on tracked bills">Votes</button>` : ""}</span></li>`).join("")}</ul>` : `<p class="fine">No member list on file for this committee.</p>`}
+      ${centerLine ? `<div class="centers-line"><strong style="color:var(--fg)">SBDC centers in members' districts:</strong> ${centerLine}</div>` : ""}
+      <p class="fine">Members are the 2026 assignments. Committees and members change when the 58th Legislature organizes in January 2027. Each meeting's agenda is posted on azleg.gov before the meeting. ${info ? "Summaries are general descriptions, not official statements of jurisdiction." : ""}</p>
+    </article>`;
   }
 
   const KIND = { left: "Left office", joined: "Joined", updated: "Updated", committee: "Committee", baseline: "Baseline", new_legislature: "New legislature" };
@@ -1718,6 +1793,17 @@ Rules:
     document.querySelectorAll("#view-members th[data-sort]").forEach((th) => th.addEventListener("click", () => {
       state.dir = state.sort === th.dataset.sort ? -state.dir : 1; state.sort = th.dataset.sort; renderTable();
     }));
+    $("week").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-mtg]"); if (!b) return;
+      calSel = calSel === b.dataset.mtg ? "" : b.dataset.mtg;
+      renderCalendar();
+      if (calSel) $("mtgCard")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    $("mtgDetail").addEventListener("click", (e) => {
+      if (e.target.closest("#mtgClose")) { calSel = ""; renderCalendar(); return; }
+      const v = e.target.closest("[data-vr]");
+      if (v) { location.hash = "records"; showView(); pickMember(v.dataset.vr); }
+    });
     $("rows").addEventListener("click", (e) => {
       const b = e.target.closest("[data-copy]"); if (b) copy(b.dataset.copy, "Copied " + b.dataset.copy);
       const v = e.target.closest("[data-vr]");
@@ -1768,9 +1854,9 @@ Rules:
 
   }
 
-  function init([data, committees, centers, districtCenters, schedule, changes, elect, geo, impact, bills, esop, sources, triage, feed, summaries]) {
+  function init([data, committees, centers, districtCenters, schedule, changes, elect, geo, impact, bills, esop, sources, triage, feed, summaries, committeeInfo]) {
     state.sources = sources;
-    state.bills = bills; state.esop = esop; state.triage = triage; state.feed = feed; state.summaries = summaries;
+    state.bills = bills; state.esop = esop; state.triage = triage; state.feed = feed; state.summaries = summaries; state.committeeInfo = committeeInfo;
     state.geo = geo; state.impact = impact;
     state.pop = Object.fromEntries((geo?.features || []).map((f) => [f.properties.district, f.properties.population]));
     state.schedule = schedule; state.changes = changes; state.elect = elect;
@@ -1810,6 +1896,7 @@ Rules:
     getJSON("data/bill_triage.json", true),
     getJSON("data/updates_feed.json", true),
     getJSON("data/bill_summaries.json", true),
+    getJSON("data/committee_info.json", true),
   ]).then(init).catch(() => {
     $("rows").innerHTML = `<tr><td colspan="8" class="empty">Couldn't load data/legislators.json. Check that the file is in the repo's data folder, then reload.</td></tr>`;
   });

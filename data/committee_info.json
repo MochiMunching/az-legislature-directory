@@ -1,0 +1,204 @@
+{
+ "note": "General descriptions written for this directory from each committee's name and usual role, not official statements of jurisdiction. Edit freely.",
+ "updated": "2026-11-30",
+ "committees": [
+  {
+   "chamber": "S",
+   "name": "Appropriations, Transportation and Technology",
+   "summary": "The Senate's budget committee. It reviews the state budget and spending bills, and also hears transportation and technology policy.",
+   "small_business": "State funding for programs like the SBDC network passes through here, so it's a top priority for outreach."
+  },
+  {
+   "chamber": "S",
+   "name": "Director Nominations",
+   "summary": "Reviews the Governor's nominees to lead state agencies before the full Senate votes on confirming them.",
+   "small_business": "Agency directors shape how regulations and programs that affect businesses are run."
+  },
+  {
+   "chamber": "S",
+   "name": "Education",
+   "summary": "Hears bills on K-12 schools, community colleges and universities.",
+   "small_business": "Workforce training and community college programs affect the talent pipeline for small businesses."
+  },
+  {
+   "chamber": "S",
+   "name": "Federalism and Family Law",
+   "summary": "Hears bills on the state's relationship with the federal government and on family law matters.",
+   "small_business": "Usually limited direct impact on small business."
+  },
+  {
+   "chamber": "S",
+   "name": "Finance",
+   "summary": "The Senate's tax committee. It hears bills on income, sales (transaction privilege) and property taxes and tax credits.",
+   "small_business": "Tax changes directly affect what small businesses owe and how they file."
+  },
+  {
+   "chamber": "S",
+   "name": "Government",
+   "summary": "Hears bills on how state and local governments operate, including cities, counties and state agencies.",
+   "small_business": "Local rules, permits and fees often start as government bills."
+  },
+  {
+   "chamber": "S",
+   "name": "Health and Human Services",
+   "summary": "Hears bills on health care, public health and social services programs.",
+   "small_business": "Affects health care employers, child care providers and employee benefits."
+  },
+  {
+   "chamber": "S",
+   "name": "Judiciary and Elections",
+   "summary": "Hears bills on courts, civil and criminal law, and elections.",
+   "small_business": "Civil liability and contract law changes can affect business owners."
+  },
+  {
+   "chamber": "S",
+   "name": "Military Affairs and Border Security",
+   "summary": "Hears bills on the National Guard, veterans and border-related issues.",
+   "small_business": "Relevant to veteran-owned businesses and border-region economies."
+  },
+  {
+   "chamber": "S",
+   "name": "Natural Resources",
+   "summary": "Hears bills on water, land, energy, environment and agriculture.",
+   "small_business": "Water and energy rules matter for farms, manufacturers and rural businesses."
+  },
+  {
+   "chamber": "S",
+   "name": "Public Safety",
+   "summary": "Hears bills on law enforcement, corrections and emergency services.",
+   "small_business": "Usually limited direct impact on small business."
+  },
+  {
+   "chamber": "S",
+   "name": "Regulatory Affairs and Government Efficiency",
+   "summary": "Hears bills on licensing, regulations and how efficiently state government works.",
+   "small_business": "Licensing and regulatory reform directly affects the cost of starting and running a business."
+  },
+  {
+   "chamber": "S",
+   "name": "Rules",
+   "summary": "Reviews bills for constitutionality and proper form before they go to the full Senate, and helps manage the floor schedule.",
+   "small_business": "Every bill passes through Rules, so its members have broad influence over what reaches a vote."
+  },
+  {
+   "chamber": "H",
+   "name": "Appropriations",
+   "summary": "The House's budget committee. It reviews the state budget and spending bills.",
+   "small_business": "State funding for programs like the SBDC network passes through here, so it's a top priority for outreach."
+  },
+  {
+   "chamber": "H",
+   "name": "Artificial Intelligence & Innovation",
+   "summary": "Hears bills on artificial intelligence, emerging technology and innovation policy.",
+   "small_business": "New technology rules can affect how small businesses use AI and digital tools."
+  },
+  {
+   "chamber": "H",
+   "name": "Commerce",
+   "summary": "Hears bills on business regulation, licensing, consumer protection, insurance and economic development.",
+   "small_business": "The House committee most directly focused on business; a key audience for SBDC's work."
+  },
+  {
+   "chamber": "H",
+   "name": "Education",
+   "summary": "Hears bills on K-12 schools, community colleges and universities.",
+   "small_business": "Workforce training and community college programs affect the talent pipeline for small businesses."
+  },
+  {
+   "chamber": "H",
+   "name": "Federalism, Military Affairs & Elections",
+   "summary": "Hears bills on state-federal relations, the military and veterans, and elections.",
+   "small_business": "Relevant to veteran-owned businesses; otherwise limited direct impact."
+  },
+  {
+   "chamber": "H",
+   "name": "Government",
+   "summary": "Hears bills on how state and local governments operate, including cities, counties and state agencies.",
+   "small_business": "Local rules, permits and fees often start as government bills."
+  },
+  {
+   "chamber": "H",
+   "name": "Health & Human Services",
+   "summary": "Hears bills on health care, public health and social services programs.",
+   "small_business": "Affects health care employers, child care providers and employee benefits."
+  },
+  {
+   "chamber": "H",
+   "name": "International Trade",
+   "summary": "Hears bills on international trade, exports and Arizona's trade relationships.",
+   "small_business": "Relevant to small businesses that export or depend on cross-border trade."
+  },
+  {
+   "chamber": "H",
+   "name": "Judiciary",
+   "summary": "Hears bills on courts and civil and criminal law.",
+   "small_business": "Civil liability and contract law changes can affect business owners."
+  },
+  {
+   "chamber": "H",
+   "name": "Land, Agriculture & Rural Affairs",
+   "summary": "Hears bills on state land, agriculture and rural communities.",
+   "small_business": "Matters for farms, ranches and rural small businesses."
+  },
+  {
+   "chamber": "H",
+   "name": "Natural Resources, Energy & Water",
+   "summary": "Hears bills on water, energy, mining and the environment.",
+   "small_business": "Water and energy rules matter for farms, manufacturers and rural businesses."
+  },
+  {
+   "chamber": "H",
+   "name": "Public Safety & Law Enforcement",
+   "summary": "Hears bills on law enforcement, corrections and emergency services.",
+   "small_business": "Usually limited direct impact on small business."
+  },
+  {
+   "chamber": "H",
+   "name": "Regulatory Oversight",
+   "summary": "Reviews state regulations and agency rulemaking.",
+   "small_business": "A route for easing rules that burden small businesses."
+  },
+  {
+   "chamber": "H",
+   "name": "Rules",
+   "summary": "Reviews bills for constitutionality and proper form before they go to the full House.",
+   "small_business": "Every bill passes through Rules, so its members have broad influence over what reaches a vote."
+  },
+  {
+   "chamber": "H",
+   "name": "Rural Economic Development",
+   "summary": "Hears bills on economic growth, jobs and infrastructure in rural Arizona.",
+   "small_business": "Directly relevant to rural SBDC centers and the businesses they serve."
+  },
+  {
+   "chamber": "H",
+   "name": "Science & Technology",
+   "summary": "Hears bills on science, technology and research policy.",
+   "small_business": "Affects tech startups and businesses adopting new technology."
+  },
+  {
+   "chamber": "H",
+   "name": "Transportation & Infrastructure",
+   "summary": "Hears bills on roads, transit, vehicles and infrastructure.",
+   "small_business": "Affects trucking, delivery and businesses that rely on roads and freight."
+  },
+  {
+   "chamber": "H",
+   "name": "Ways & Means",
+   "summary": "The House's tax committee. It hears bills on income, sales and property taxes and tax credits.",
+   "small_business": "Tax changes directly affect what small businesses owe and how they file."
+  },
+  {
+   "chamber": "J",
+   "name": "Joint Legislative Budget Committee",
+   "summary": "A joint House and Senate committee that oversees the budget between sessions, reviews agency spending and staffs the budget process.",
+   "small_business": "Its staff (JLBC) publish the budget analyses lawmakers rely on."
+  },
+  {
+   "chamber": "J",
+   "name": "Joint Legislative Audit Committee",
+   "summary": "A joint committee that oversees the Auditor General's audits of state agencies and programs.",
+   "small_business": "Audits can lead to changes in how state business programs are run."
+  }
+ ]
+}
