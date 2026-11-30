@@ -1758,8 +1758,10 @@ Rules:
   // ---------------------------------------------------------------- financial disclosure statements -> business ties
   // Statements are read once with Gemini into small structured records kept in this browser (IndexedDB "fds").
   // Only business-related entries are kept; the PDFs themselves are not stored.
-  const FDS_FILE = /^[a-z'.]+(?:-[a-z'.]+)*-\d{4,6}-\d{4,6}\.pdf$/i;   // Secretary of State naming: last-first-12345-67890.pdf
-  const FDS_TYPES = { ownership: "Owns or has an interest in", office_role: "Officer, director or partner of", income_source: "Income from", business_license: "License" };
+  // Secretary of State naming: last-first-12345-67890.pdf (also with an upload prefix like "61937ed3-" or a " (1)" duplicate suffix)
+  const FDS_FILE = /^(?:[0-9a-f]{6,}-)?[a-z'.]+(?:-[a-z'.]+)*-\d{4,6}-\d{4,6}(?: ?\(\d+\))?\.pdf$/i;
+  const fdsBaseName = (n) => n.replace(/^[0-9a-f]{6,}-(?=[a-z])/i, "").replace(/ ?\(\d+\)(?=\.pdf$)/i, "");
+  const FDS_TYPES = { ownership: "Owns or has an interest in", office_role: "Holds a position with", income_source: "Paid by", business_license: "License" };
   const FDS_SCHEMA = {
     type: "OBJECT",
     properties: {
@@ -1778,19 +1780,20 @@ Rules:
     },
     required: ["is_financial_disclosure", "filer_name", "none_reported", "entries"],
   };
-  const FDS_PROMPT = `This PDF should be an Arizona public officer's annual Financial Disclosure Statement (A.R.S. 38-542 / 18-444).
+  const FDS_PROMPT = `This PDF should be an Arizona Public Officer and Candidate Financial Disclosure Statement (Secretary of State form, 17 numbered questions).
 Extract ONLY what the statement itself reports, as JSON matching the schema:
-- is_financial_disclosure: false if this isn't a financial disclosure statement.
-- filer_name, office (e.g. "State Senator"), legislative_district if stated, year_covered (the calendar year the statement covers).
-- entries: business-related items only:
-  ownership = a business in which the filer or a household member holds an ownership interest or stock;
-  office_role = a business where they serve as officer, director, partner, trustee or other fiduciary;
-  income_source = a private business or organization that paid them compensation; skip government employers (the State of Arizona, the Legislature, cities, counties, school and community college districts, state universities, federal agencies);
-  business_license = a professional or business license held.
-  business = the business or license name as written; description = its nature of business or role, as written (short).
-  who = "filer" or "household member". Never include household members' names.
-- Do NOT include home or other real property, debts or creditors, gifts, honoraria, bank accounts, addresses of residences, or anything not business-related.
-- none_reported = true if the statement lists no business-related items.
+- is_financial_disclosure: false if this isn't such a statement.
+- filer_name; office (e.g. "State Representative"); legislative_district if stated; year_covered = the calendar year the statement covers (page 1).
+- entries, taken only from these questions:
+  Question 2 (Sources of Personal Compensation) -> income_source: the paying business or organization and its nature of business; skip government employers (the State of Arizona, the Legislature, cities, counties, school and community college districts, state universities, tribal and federal governments).
+  Question 3 (Professional, Occupational and Business Licenses) -> business_license: the license type and who holds it.
+  Question 7 (Office, Position or Fiduciary Relationship in Businesses, Nonprofit Organizations or Trusts) -> office_role: the business or nonprofit and the position; skip personal or family trusts.
+  Question 8 (Ownership or Financial Interests in Businesses...) -> ownership: privately held businesses, LLCs and partnerships only; skip mutual funds, index funds, retirement accounts, publicly traded stock and personal or family trusts.
+  Questions 12-14 (Business Names, Controlled Business, Dependent Business) -> ownership: the business name, with "business name", "controlled business" or "dependent business" and its nature in the description.
+  business = the business, organization or license name as written; description = short nature of business or role, as written.
+  who = "filer" or "household member" (spouse, children). Never include household members' names.
+- Ignore rows that say NA, N/A or none. Do NOT include anything from questions 1, 4, 5, 6, 9, 10, 11, 15, 16 or 17, or any home address.
+- none_reported = true if no entries remain.
 Do not guess or add anything the statement doesn't say.`;
 
   const fdsTx = (mode, fn) => new Promise((resolve, reject) => {
@@ -1817,14 +1820,21 @@ Do not guess or add anything the statement doesn't say.`;
     return out;
   }
   function fdsMatch(filer, fileName, district) {
-    const fromFile = fileName.replace(/-\d+-\d+\.pdf$/i, "").split("-").map(plain);          // last-first
-    const want = nameKeys(filer || "");
-    if (fromFile.length >= 2) { want.lasts.add(fromFile[0].replace(/[^a-z]/g, "")); want.firsts.add(fromFile.slice(1).join("").replace(/[^a-z]/g, "")); }
+    const parts = fdsBaseName(fileName).replace(/-\d+-\d+(?: ?\(\d+\))?\.pdf$/i, "").split("-").map((x) => plain(x).replace(/[^a-z]/g, "")).filter(Boolean);
+    const pairs = [];                                       // file names are last-first; surnames can span several parts
+    for (let k = 1; k < parts.length; k++) pairs.push({ last: parts.slice(0, k).join(""), first: parts.slice(k).join(""), firstTok: parts[k] });
+    const fk = filer ? nameKeys(filer) : null;
+    const NICK = { patty: "patricia", patti: "patricia", pat: "patricia", nick: "nicholas", nickolas: "nicholas", chris: "christopher", bill: "william", will: "william",
+      bob: "robert", rob: "robert", mike: "michael", jim: "james", tony: "anthony", liz: "elizabeth", beth: "elizabeth", lupe: "guadalupe", tj: "thomas",
+      tom: "thomas", ken: "kenneth", dave: "david", dan: "daniel", joe: "joseph", steve: "steven", matt: "matthew", stacey: "anastasia", becky: "rebecca", vince: "venden" };
+    const canon = (x) => NICK[x] || x;
+    const firstOk = (cands, w) => w && [...cands].some((f) => f && (w === f || w.startsWith(f) || f.startsWith(w) || canon(w) === canon(f) || canon(w).startsWith(canon(f))));
+    const lastOk = (lasts, l) => [...lasts].some((x) => x === l || (x.length >= 4 && l.endsWith(x)));   // "chaviracontreras" ends with roster's "contreras"
     const hits = fdsCandidates().filter((c) => {
       const k = nameKeys(c.name);
-      const lastOk = [...k.lasts].some((l) => want.lasts.has(l));
-      const firstOk = [...k.firsts].some((f) => [...want.firsts].some((w) => w && f && (w === f || w.startsWith(f) || f.startsWith(w) || w[0] === f[0])));
-      return lastOk && firstOk;
+      const byFile = pairs.some((p) => lastOk(k.lasts, p.last) && (firstOk(k.firsts, p.first) || firstOk(k.firsts, p.firstTok)));
+      const byFiler = fk && [...k.lasts].some((l) => fk.lasts.has(l)) && [...fk.firsts].some((w) => firstOk(k.firsts, w));
+      return byFile || byFiler;
     });
     const narrowed = hits.length > 1 && district ? hits.filter((c) => String(c.district) === String(district)) : hits;
     const uniq = narrowed.length > 1 ? narrowed.filter((c) => c.current) : narrowed;
@@ -1838,6 +1848,22 @@ Do not guess or add anything the statement doesn't say.`;
     if (!store.get(ADV.keyName)) { advAddMsg("error", "<p>Add your Gemini API key in step 1 before adding financial disclosure statements.</p>"); return; }
     if (!ADV.db || !ADV.db.objectStoreNames.contains("fds")) { advAddMsg("error", "<p>This browser isn't saving data (private mode?), so statements can't be kept.</p>"); return; }
     ADV.fdsStop = false;
+    // Keep only statements whose file name matches a legislator or member-elect, newest filing per person
+    // (the Secretary of State's list includes judges, statewide officials and other filers).
+    const newest = {}, others = [];
+    files.forEach((f) => {
+      const c = fdsMatch(null, f.name, null);
+      if (!c || (!c.current && !c.elect)) { others.push(f); return; }   // former members are skipped
+      const seq = Number((fdsBaseName(f.name).match(/-(\d+)(?: ?\(\d+\))?\.pdf$/i) || [])[1] || 0);
+      if (!newest[c.key] || seq > newest[c.key].seq) newest[c.key] = { f, seq };
+    });
+    const picked = Object.values(newest).map((x) => x.f), older = files.length - picked.length - others.length;
+    if (others.length || older) {
+      advAddMsg("model", `<p>Found ${picked.length} statement${picked.length === 1 ? "" : "s"} for current legislators and members-elect. Skipped ${others.length ? `${others.length} from other officeholders and former members` : ""}${others.length && older ? " and " : ""}${older ? `${older} older filing${older === 1 ? "" : "s"} replaced by a newer one` : ""}.</p>`);
+    }
+    // Nothing matched by name (renamed files?): read them all and identify the filer from the statement itself.
+    files = picked.length ? picked : others;
+    if (!files.length) return;
     const bar = $("fdsBar"), txt = $("fdsProgText"); $("fdsProgress").hidden = false; $("fdsStop").hidden = false; bar.max = files.length; bar.value = 0;
     let done = 0, skipped = 0, failed = 0;
     for (const f of files) {
