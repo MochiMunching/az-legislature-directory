@@ -158,6 +158,20 @@ select { padding: 9px 30px 9px 10px; border: 1px solid var(--line); border-radiu
 .adv-ask textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); resize: vertical; }
 .adv-usage { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-left: auto; }
 
+.fds-box { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+.fds-head { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.adv-drop.small { padding: 12px; }
+.fds-progress { display: flex; gap: 10px; align-items: center; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.fds-progress[hidden], #fdsTable[hidden], .fds-progress [hidden] { display: none; }
+.fds-progress progress { flex: 1 1 160px; }
+.fds-issues { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+.fds-issues li { background: var(--warn-bg); color: var(--warn-fg); border-radius: 6px; padding: 6px 8px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.fds-issues select { font: inherit; max-width: 100%; }
+#fdsTable { margin-top: 10px; max-height: 420px; overflow: auto; border: 1px solid var(--line); border-radius: 6px; }
+#fdsTable table { width: 100%; border-collapse: collapse; font-size: 13px; }
+#fdsTable th, #fdsTable td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+#fdsTable th { position: sticky; top: 0; background: var(--sunk); }
+#fdsTable .none { color: var(--muted); font-style: italic; }
 .drf-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; align-items: end; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 6px 14px 12px; margin-bottom: 12px; }
 .drf-form select, .drf-form .adv-field input { font: inherit; font-weight: 400; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); width: 100%; box-sizing: border-box; }
 .drf-form .drf-notes { grid-column: 1 / -1; }
@@ -704,7 +718,23 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
           <button type="button" class="btn ghost" id="advExport">Export document set</button>
           <label class="btn ghost">Import document set<input type="file" id="advImport" accept=".json,application/json" hidden></label>
         </div>
-        <p class="adv-help">To share with colleagues, export the set and send them the file (for example through Google Drive). They import it here. Don't post the file anywhere public.</p>
+        <p class="adv-help">To share with colleagues, export the set and send them the file (for example through Google Drive). They import it here; business ties from statements are included. Don't post the file anywhere public.</p>
+        <div class="fds-box" id="fdsBox">
+          <div class="fds-head"><b>Financial disclosure statements</b> <span class="adv-state" id="fdsState"></span></div>
+          <p class="adv-help">Each January, save legislators' statements from the Secretary of State's <a href="https://azsos.gov/elections/campaign-finance/officeholder-fds" target="_blank" rel="noopener">Financial Disclosure page</a> into one folder, then drop them all here or in the box above. Statements are recognized by their file names, read once, and turned into a list of reported business ties: businesses owned, business offices held, business income sources and licenses. Newer statements replace older ones. Home property, debts, gifts and household members' names are skipped.</p>
+          <label class="adv-drop small" id="fdsDrop">
+            <input type="file" id="fdsFiles" multiple accept=".pdf,application/pdf">
+            <span>Drop statements here or <u>choose files</u></span>
+          </label>
+          <div class="fds-progress" id="fdsProgress" hidden><progress id="fdsBar" max="1" value="0"></progress><span id="fdsProgText"></span><button type="button" class="btn ghost" id="fdsStop">Stop</button></div>
+          <ul class="fds-issues" id="fdsIssues"></ul>
+          <div class="adv-row">
+            <button type="button" class="btn ghost" id="fdsView">Show business ties</button>
+            <button type="button" class="btn ghost" id="fdsCsv">Export for private profiles (CSV)</button>
+            <button type="button" class="btn ghost" id="fdsClear">Clear statements</button>
+          </div>
+          <div id="fdsTable" hidden></div>
+        </div>
       </details>
     </div>
 
@@ -1380,8 +1410,12 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
   function advOpenDb() {
     return new Promise((resolve) => {
       try {
-        const req = indexedDB.open("sbdc-advisor", 1);
-        req.onupgradeneeded = () => req.result.createObjectStore("docs", { keyPath: "id" });
+        const req = indexedDB.open("sbdc-advisor", 2);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains("docs")) db.createObjectStore("docs", { keyPath: "id" });
+          if (!db.objectStoreNames.contains("fds")) db.createObjectStore("fds", { keyPath: "id" });
+        };
         req.onsuccess = () => resolve(req.result);
         req.onerror = () => resolve(null);
       } catch { resolve(null); }
@@ -1511,7 +1545,7 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
         L.push([m.name, n("yes"), n("no"), r.length - n("yes") - n("no"), r.filter((v) => v.broke).length, [...new Set(x.sponsored)].join(", ") || "none"].join(" | "));
       });
     }
-    return L.join("\n");
+    return L.join("\n") + fdsDirectoryText();
   }
   const ADV_SYSTEM = `You are the outreach advisor for the Arizona Small Business Development Center (AZ SBDC) network.
 Staff ask you which Arizona legislators or members-elect to contact, about what, and why.
@@ -1520,6 +1554,7 @@ Rules:
 - When you recommend people to contact, rank them and give the reason for each: the district overlaps an SBDC center's area, committee jurisdiction or leadership, sponsorship, or recorded votes. Name the SBDC documents or facts that support the outreach.
 - Remember that the 58th Legislature takes office on January 11, 2027. For outreach about 2027, prefer members-elect and flag current members who are departing.
 - Copy contact details only from the reference material. Never invent emails, phone numbers, figures or quotes.
+- Business ties come only from legislators' own financial disclosure statements. Use them as staff background (for example, why a center visit or an industry topic may interest them), say which year's statement they come from, and never suggest using them as leverage.
 - Stay nonpartisan and factual. SBDC is federally funded through the SBA, so frame outreach as education about SBDC's work and impact, not lobbying for or against legislation, and suggest checking SBDC policy when a request is near that line.
 - Be concise: lead with the recommendation, then the reasons, then suggested talking points.`;
 
@@ -1586,14 +1621,14 @@ Rules:
   }
 
   // --- calling Gemini
-  async function advCall(contents, system = ADV_SYSTEM) {
+  async function advCall(contents, system = ADV_SYSTEM, generationConfig = null) {
     const key = store.get(ADV.keyName);
     if (!key) throw new Error("Add your Gemini API key in step 1 first.");
     const model = (store.get(ADV.modelName) || $("advModel").value || "gemini-flash-latest").trim();
     const res = await fetch(ADV.endpoint(model), {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents }),
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents, ...(generationConfig ? { generationConfig } : {}) }),
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) {
@@ -1631,6 +1666,13 @@ Rules:
   }
 
   async function advAddFiles(files) {
+    const statements = files.filter((f) => FDS_FILE.test(f.name));
+    if (statements.length) {
+      advAddMsg("model", `<p>${statements.length} file${statements.length === 1 ? " looks" : "s look"} like financial disclosure statement${statements.length === 1 ? "" : "s"}, so ${statements.length === 1 ? "it's" : "they're"} being read into business ties instead of added as documents.</p>`);
+      fdsProcess(statements);
+      files = files.filter((f) => !FDS_FILE.test(f.name));
+      if (!files.length) return;
+    }
     for (const f of files) {
       try { const d = await advReadFile(f); await advSaveDoc(d); ADV.docs.push(d); }
       catch (e) { advAddMsg("error", `<p>${esc(f.name)}: ${esc(e.message || String(e))}</p>`); }
@@ -1641,6 +1683,7 @@ Rules:
   async function initAdvisor() {
     ADV.db = await advOpenDb();
     await advLoadDocs().catch(() => {});
+    await fdsLoad().catch(() => {});
     $("advModel").value = store.get(ADV.modelName) || "gemini-flash-latest";
     $("advRemember").checked = !!(() => { try { return localStorage.getItem(ADV.keyName); } catch { return null; } })();
     renderAdvisorState();
@@ -1673,8 +1716,8 @@ Rules:
       ADV.docs = ADV.docs.filter((d) => d.id !== b.dataset.advdel); renderAdvisorState();
     });
     $("advExport").addEventListener("click", () => {
-      if (!ADV.docs.length) return advAddMsg("error", "<p>There are no documents to export yet.</p>");
-      const blob = new Blob([JSON.stringify({ format: "sbdc-advisor-documents", version: 1, exported: new Date().toISOString(), docs: ADV.docs })], { type: "application/json" });
+      if (!ADV.docs.length && !ADV.fds.length) return advAddMsg("error", "<p>There are no documents or statements to export yet.</p>");
+      const blob = new Blob([JSON.stringify({ format: "sbdc-advisor-documents", version: 2, exported: new Date().toISOString(), docs: ADV.docs, statements: ADV.fds })], { type: "application/json" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
       a.download = `sbdc-advisor-documents-${new Date().toISOString().slice(0, 10)}.json`; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
@@ -1691,15 +1734,237 @@ Rules:
             mime: d.kind === "pdf" ? "application/pdf" : "text/plain", ...(d.kind === "pdf" ? { data: String(d.data || "") } : { text: String(d.text || "") }) };
           await advSaveDoc(clean); ADV.docs.push(clean); added++;
         }
+        let ties = 0;
+        for (const r of Array.isArray(pack.statements) ? pack.statements : []) {
+          if (!r || !r.id || ADV.fds.some((x) => x.id === r.id) || !Array.isArray(r.entries)) continue;
+          const clean = { id: String(r.id), file: String(r.file || ""), size: Number(r.size) || 0, processed: String(r.processed || ""), model: String(r.model || ""),
+            filer_name: String(r.filer_name || ""), office: String(r.office || ""), district: r.district || null, year: Number(r.year) || null, none_reported: !!r.none_reported,
+            entries: r.entries.filter((x) => x && FDS_TYPES[x.type]).map((x) => ({ type: x.type, business: String(x.business || ""), description: String(x.description || ""), who: x.who === "household member" ? "household member" : "filer" })),
+            member_key: r.member_key ? String(r.member_key) : null };
+          await fdsTx("readwrite", (os) => os.put(clean)); ADV.fds.push(clean); ties++;
+        }
         ADV.docs.sort((a, b) => a.added.localeCompare(b.added) || a.name.localeCompare(b.name));
-        renderAdvisorState();
-        advAddMsg("model", `<p>Imported ${added} document${added === 1 ? "" : "s"}${pack.docs.length - added ? ` (${pack.docs.length - added} already here or unreadable)` : ""}.</p>`);
+        ADV.dirTokens = 0; renderAdvisorState(); renderFds();
+        advAddMsg("model", `<p>Imported ${added} document${added === 1 ? "" : "s"}${ties ? ` and ${ties} financial disclosure statement${ties === 1 ? "" : "s"}` : ""}${pack.docs.length - added ? ` (${pack.docs.length - added} documents already here or unreadable)` : ""}.</p>`);
       } catch (err) { advAddMsg("error", `<p>Couldn't import ${esc(f.name)}: ${esc(err.message || String(err))}</p>`); }
     });
     $("advExamples").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { $("advQ").value = b.textContent; $("advQ").focus(); } });
     $("advForm").addEventListener("submit", (e) => { e.preventDefault(); advAsk($("advQ").value); });
     $("advQ").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); advAsk($("advQ").value); } });
     $("advClear").addEventListener("click", () => { ADV.history = []; $("advChat").innerHTML = ""; $("advUsage").textContent = ""; });
+    initFds();
+  }
+
+  // ---------------------------------------------------------------- financial disclosure statements -> business ties
+  // Statements are read once with Gemini into small structured records kept in this browser (IndexedDB "fds").
+  // Only business-related entries are kept; the PDFs themselves are not stored.
+  const FDS_FILE = /^[a-z'.]+(?:-[a-z'.]+)*-\d{4,6}-\d{4,6}\.pdf$/i;   // Secretary of State naming: last-first-12345-67890.pdf
+  const FDS_TYPES = { ownership: "Owns or has an interest in", office_role: "Officer, director or partner of", income_source: "Income from", business_license: "License" };
+  const FDS_SCHEMA = {
+    type: "OBJECT",
+    properties: {
+      is_financial_disclosure: { type: "BOOLEAN" },
+      filer_name: { type: "STRING" },
+      office: { type: "STRING" },
+      legislative_district: { type: "INTEGER" },
+      year_covered: { type: "INTEGER" },
+      none_reported: { type: "BOOLEAN" },
+      entries: { type: "ARRAY", items: { type: "OBJECT", properties: {
+        type: { type: "STRING", enum: ["ownership", "office_role", "income_source", "business_license"] },
+        business: { type: "STRING" },
+        description: { type: "STRING" },
+        who: { type: "STRING", enum: ["filer", "household member"] },
+      }, required: ["type", "business", "who"] } },
+    },
+    required: ["is_financial_disclosure", "filer_name", "none_reported", "entries"],
+  };
+  const FDS_PROMPT = `This PDF should be an Arizona public officer's annual Financial Disclosure Statement (A.R.S. 38-542 / 18-444).
+Extract ONLY what the statement itself reports, as JSON matching the schema:
+- is_financial_disclosure: false if this isn't a financial disclosure statement.
+- filer_name, office (e.g. "State Senator"), legislative_district if stated, year_covered (the calendar year the statement covers).
+- entries: business-related items only:
+  ownership = a business in which the filer or a household member holds an ownership interest or stock;
+  office_role = a business where they serve as officer, director, partner, trustee or other fiduciary;
+  income_source = a private business or organization that paid them compensation; skip government employers (the State of Arizona, the Legislature, cities, counties, school and community college districts, state universities, federal agencies);
+  business_license = a professional or business license held.
+  business = the business or license name as written; description = its nature of business or role, as written (short).
+  who = "filer" or "household member". Never include household members' names.
+- Do NOT include home or other real property, debts or creditors, gifts, honoraria, bank accounts, addresses of residences, or anything not business-related.
+- none_reported = true if the statement lists no business-related items.
+Do not guess or add anything the statement doesn't say.`;
+
+  const fdsTx = (mode, fn) => new Promise((resolve, reject) => {
+    if (!ADV.db || !ADV.db.objectStoreNames.contains("fds")) return resolve(null);
+    const tx = ADV.db.transaction("fds", mode), r = fn(tx.objectStore("fds"));
+    tx.oncomplete = () => resolve(r?.result ?? null); tx.onerror = () => reject(tx.error);
+  });
+  ADV.fds = []; ADV.fdsStop = false;
+  async function fdsLoad() { ADV.fds = (await fdsTx("readonly", (os) => os.getAll())) || []; }
+
+  // --- matching a statement to a legislator
+  const plain = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  function nameKeys(full) {
+    const nick = [...String(full).matchAll(/["“'‘]([^"”'’]+)["”'’]/g)].map((m) => plain(m[1]).replace(/[^a-z]/g, ""));
+    const toks = plain(full).replace(/["“”'‘’][^"“”'‘’]*["“”'‘’]/g, " ").replace(/,?\s+(sr|jr|ii|iii|iv)\.?\b/g, " ").replace(/[^a-z\s-]/g, " ").split(/[\s-]+/).filter(Boolean);
+    if (!toks.length) return { firsts: new Set(), lasts: new Set() };
+    const lasts = new Set(); for (let i = 1; i < toks.length; i++) lasts.add(toks.slice(i).join(""));
+    if (toks.length === 1) lasts.add(toks[0]);
+    return { firsts: new Set([toks[0], ...nick].filter(Boolean)), lasts };
+  }
+  function fdsCandidates() {
+    const out = (state.data?.members || []).map((m) => ({ key: `m:${m.id}`, name: m.name, chamber: m.chamber, district: m.district, party: m.party, current: m.status === "active" }));
+    (state.elect?.members_elect || []).filter((e) => e.status !== "returning").forEach((e) => out.push({ key: `e:${e.name}|${e.chamber}|${e.district}`, name: e.name, chamber: e.chamber, district: e.district, party: e.party, current: false, elect: true }));
+    return out;
+  }
+  function fdsMatch(filer, fileName, district) {
+    const fromFile = fileName.replace(/-\d+-\d+\.pdf$/i, "").split("-").map(plain);          // last-first
+    const want = nameKeys(filer || "");
+    if (fromFile.length >= 2) { want.lasts.add(fromFile[0].replace(/[^a-z]/g, "")); want.firsts.add(fromFile.slice(1).join("").replace(/[^a-z]/g, "")); }
+    const hits = fdsCandidates().filter((c) => {
+      const k = nameKeys(c.name);
+      const lastOk = [...k.lasts].some((l) => want.lasts.has(l));
+      const firstOk = [...k.firsts].some((f) => [...want.firsts].some((w) => w && f && (w === f || w.startsWith(f) || f.startsWith(w) || w[0] === f[0])));
+      return lastOk && firstOk;
+    });
+    const narrowed = hits.length > 1 && district ? hits.filter((c) => String(c.district) === String(district)) : hits;
+    const uniq = narrowed.length > 1 ? narrowed.filter((c) => c.current) : narrowed;
+    return uniq.length === 1 ? uniq[0] : null;
+  }
+
+  // --- reading statements
+  async function sha256(buf) { const h = await crypto.subtle.digest("SHA-256", buf); return [...new Uint8Array(h)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function fdsProcess(files) {
+    if (!store.get(ADV.keyName)) { advAddMsg("error", "<p>Add your Gemini API key in step 1 before adding financial disclosure statements.</p>"); return; }
+    if (!ADV.db || !ADV.db.objectStoreNames.contains("fds")) { advAddMsg("error", "<p>This browser isn't saving data (private mode?), so statements can't be kept.</p>"); return; }
+    ADV.fdsStop = false;
+    const bar = $("fdsBar"), txt = $("fdsProgText"); $("fdsProgress").hidden = false; $("fdsStop").hidden = false; bar.max = files.length; bar.value = 0;
+    let done = 0, skipped = 0, failed = 0;
+    for (const f of files) {
+      if (ADV.fdsStop) break;
+      txt.textContent = `Reading ${done + skipped + failed + 1} of ${files.length}: ${f.name}`;
+      try {
+        const buf = await f.arrayBuffer(), id = await sha256(buf);
+        if (ADV.fds.some((r) => r.id === id)) { skipped++; bar.value++; continue; }
+        let res = null;
+        for (let attempt = 0; attempt < 4 && !res; attempt++) {
+          try {
+            res = await advCall([{ role: "user", parts: [{ inline_data: { mime_type: "application/pdf", data: bytesToB64(buf) } }, { text: FDS_PROMPT }] }],
+              "You extract structured facts from Arizona financial disclosure statements. Output only JSON that matches the schema.",
+              { responseMimeType: "application/json", responseSchema: FDS_SCHEMA, temperature: 0 });
+          } catch (e) {
+            if (/rate|quota|429/i.test(e.message) && attempt < 3) { txt.textContent = `Rate limit reached; waiting before retrying ${f.name}…`; await sleep(20000 * (attempt + 1)); continue; }
+            throw e;
+          }
+        }
+        let j; try { j = JSON.parse(res.text); } catch { throw new Error("Gemini's reply wasn't valid JSON"); }
+        if (!j.is_financial_disclosure) throw new Error("doesn't look like a financial disclosure statement");
+        const match = fdsMatch(j.filer_name, f.name, j.legislative_district);
+        const rec = {
+          id, file: f.name, size: f.size, processed: new Date().toISOString(), model: res.model,
+          filer_name: String(j.filer_name || ""), office: String(j.office || ""), district: j.legislative_district || null,
+          year: Number(j.year_covered) || null, none_reported: !!j.none_reported,
+          entries: (j.entries || []).filter((x) => FDS_TYPES[x.type] && x.business).map((x) => ({ type: x.type, business: String(x.business).slice(0, 200), description: String(x.description || "").slice(0, 200), who: x.who === "household member" ? "household member" : "filer" })),
+          member_key: match?.key || null,
+        };
+        await fdsTx("readwrite", (os) => os.put(rec)); ADV.fds.push(rec); done++;
+      } catch (e) {
+        failed++; fdsIssue(`${f.name}: ${e.message || e}`);
+      }
+      bar.value++;
+      ADV.dirTokens = 0; renderFds();
+      if (!ADV.fdsStop) await sleep(4500);   // stay under free-tier request limits
+    }
+    txt.textContent = `${ADV.fdsStop ? "Stopped. " : ""}Read ${done} new statement${done === 1 ? "" : "s"}${skipped ? `, ${skipped} already read` : ""}${failed ? `, ${failed} couldn't be read` : ""}.`;
+    $("fdsStop").hidden = true;
+    renderFds();
+  }
+  function fdsIssue(msg) { $("fdsIssues").insertAdjacentHTML("beforeend", `<li>${esc(msg)}</li>`); }
+
+  // --- the knowledge base: the newest statement per legislator
+  function fdsLatest() {
+    const best = {};
+    ADV.fds.filter((r) => r.member_key).forEach((r) => {
+      const cur = best[r.member_key];
+      if (!cur || (r.year || 0) > (cur.year || 0) || ((r.year || 0) === (cur.year || 0) && r.processed > cur.processed)) best[r.member_key] = r;
+    });
+    return best;
+  }
+  const fdsWho = (key) => fdsCandidates().find((c) => c.key === key);
+  function fdsLines(r) {
+    if (r.none_reported && !r.entries.length) return ["no business interests reported"];
+    return r.entries.map((x) => `${FDS_TYPES[x.type]} ${x.business}${x.description ? ` (${x.description})` : ""}${x.who === "household member" ? " [household member]" : ""}`);
+  }
+  function fdsContextFor(key) {
+    const r = fdsLatest()[key];
+    if (!r) return null;
+    return `Business ties reported on the legislator's own financial disclosure statement covering ${r.year || "an unknown year"} (staff background; verify before relying on it):\n${fdsLines(r).map((l) => `- ${l}`).join("\n")}`;
+  }
+  function fdsDirectoryText() {
+    const latest = fdsLatest(), keys = Object.keys(latest);
+    if (!keys.length) return "";
+    const L = [`\n## Business ties reported on financial disclosure statements (from legislators' own filings; staff background only)`];
+    keys.map((k) => ({ k, w: fdsWho(k), r: latest[k] })).filter((x) => x.w).sort((a, b) => lastName(a.w.name).localeCompare(lastName(b.w.name)))
+      .forEach(({ w, r }) => L.push(`${w.name} (${w.chamber === "S" ? "Senate" : "House"}, LD${w.district}), statement for ${r.year || "?"}: ${fdsLines(r).slice(0, 10).join("; ")}`));
+    return L.join("\n");
+  }
+
+  function renderFds() {
+    const latest = fdsLatest(), n = Object.keys(latest).length, unmatched = ADV.fds.filter((r) => !r.member_key);
+    const years = [...new Set(Object.values(latest).map((r) => r.year).filter(Boolean))].sort();
+    $("fdsState").textContent = ADV.fds.length ? `${n} legislator${n === 1 ? "" : "s"}${years.length ? `, statements for ${years.join(", ")}` : ""}${unmatched.length ? ` · ${unmatched.length} need matching` : ""}` : "None yet";
+    $("fdsState").className = "adv-state" + (n ? " ok" : "") + (unmatched.length ? " bad" : "");
+    // unmatched statements: let staff pick the legislator
+    const opts = fdsCandidates().sort((a, b) => lastName(a.name).localeCompare(lastName(b.name)))
+      .map((c) => `<option value="${esc(c.key)}">${esc(c.name)} (${c.chamber === "S" ? "Sen" : "Rep"}, LD${c.district}${c.elect ? ", member-elect" : c.current ? "" : ", former"})</option>`).join("");
+    $("fdsIssues").querySelectorAll("li[data-unmatched]").forEach((li) => li.remove());
+    unmatched.forEach((r) => $("fdsIssues").insertAdjacentHTML("beforeend",
+      `<li data-unmatched="${esc(r.id)}">Couldn't tell who filed ${esc(r.file)} ("${esc(r.filer_name)}"). Who is it? <select data-fdsmatch="${esc(r.id)}"><option value="">Choose…</option>${opts}</select></li>`));
+    if (!$("fdsTable").hidden) renderFdsTable();
+  }
+  function renderFdsTable() {
+    const latest = fdsLatest();
+    const rows = Object.entries(latest).map(([k, r]) => ({ w: fdsWho(k), r })).filter((x) => x.w).sort((a, b) => lastName(a.w.name).localeCompare(lastName(b.w.name)));
+    $("fdsTable").innerHTML = rows.length ? `<table><thead><tr><th>Legislator</th><th>Year</th><th>Reported business ties</th></tr></thead><tbody>${rows.map(({ w, r }) => `<tr>
+      <td>${esc(w.name)}<br><span class="adv-state">${w.chamber === "S" ? "Senate" : "House"} · LD${w.district}</span></td><td>${esc(r.year || "?")}</td>
+      <td>${r.entries.length ? `<ul style="margin:0;padding-left:16px">${fdsLines(r).map((l) => `<li>${esc(l)}</li>`).join("")}</ul>` : `<span class="none">None reported</span>`}</td></tr>`).join("")}</tbody></table>`
+      : `<p class="adv-help" style="padding:8px">No statements read yet.</p>`;
+  }
+  function fdsCsv() {
+    const latest = fdsLatest(), today = new Date().toISOString().slice(0, 10);
+    const head = ["member_id", "legislator", "chamber", "district", "interest_type", "business_name", "role_or_description", "disclosure_year", "disclosure_url", "acc_entity_number", "acc_status", "acc_formed", "acc_url", "researched_by", "researched_on", "notes"];
+    const q = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`, out = [head.join(",")];
+    Object.entries(latest).forEach(([k, r]) => {
+      if (!k.startsWith("m:")) return;               // business_research.py covers current legislators
+      const w = fdsWho(k); if (!w) return;
+      const base = [k.slice(2), w.name, w.chamber, w.district];
+      const tail = (desc, who) => [r.year || "", "https://azsos.gov/elections/campaign-finance/officeholder-fds", "", "", "", "", "Advisor (Gemini), needs review", today, `From ${r.file}${who === "household member" ? "; household member" : ""}`];
+      if (!r.entries.length) out.push([...base, "none_reported", "", "", ...tail()].map(q).join(","));
+      r.entries.forEach((x) => out.push([...base, x.type, x.business, x.description, ...tail(x.description, x.who)].map(q).join(",")));
+    });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + out.join("\r\n")], { type: "text/csv" }));
+    a.download = "business_background.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  function initFds() {
+    renderFds();
+    $("fdsFiles").addEventListener("change", (e) => { const fs = [...e.target.files]; e.target.value = ""; fdsProcess(fs); });
+    const drop = $("fdsDrop");
+    ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); e.stopPropagation(); drop.classList.add("over"); }));
+    ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); e.stopPropagation(); drop.classList.remove("over"); }));
+    drop.addEventListener("drop", (e) => fdsProcess([...(e.dataTransfer?.files || [])].filter((f) => /\.pdf$/i.test(f.name))));
+    $("fdsStop").addEventListener("click", () => { ADV.fdsStop = true; $("fdsProgText").textContent = "Stopping after this statement…"; });
+    $("fdsView").addEventListener("click", () => { const t = $("fdsTable"); t.hidden = !t.hidden; $("fdsView").textContent = t.hidden ? "Show business ties" : "Hide business ties"; if (!t.hidden) renderFdsTable(); });
+    $("fdsCsv").addEventListener("click", () => { if (!Object.keys(fdsLatest()).length) return advAddMsg("error", "<p>No statements have been read yet.</p>"); fdsCsv(); });
+    $("fdsClear").addEventListener("click", async () => {
+      if (!ADV.fds.length || !confirm(`Remove all ${ADV.fds.length} statements and their business ties from this browser?`)) return;
+      await fdsTx("readwrite", (os) => os.clear()); ADV.fds = []; ADV.dirTokens = 0; $("fdsIssues").innerHTML = ""; renderFds();
+    });
+    $("fdsIssues").addEventListener("change", async (e) => {
+      const s = e.target.closest("[data-fdsmatch]"); if (!s || !s.value) return;
+      const r = ADV.fds.find((x) => x.id === s.dataset.fdsmatch); if (!r) return;
+      r.member_key = s.value; await fdsTx("readwrite", (os) => os.put(r)); ADV.dirTokens = 0; renderFds();
+    });
   }
 
   // ---------------------------------------------------------------- document drafter
@@ -1780,7 +2045,9 @@ Rules:
     }
     const esopBills = state.esop?.bills || [];
     L.push(`ESOP-related bills in the current watch (${sessionLabel(state.esop?.session)}): ${esopBills.length ? esopBills.map((b) => `${b.identifier} ${b.title}${b.status ? ` (${b.status})` : ""}`).join("; ") : "none found"}`);
-    L.push(`Campaign finance and financial-disclosure business ties: not available in the public directory (omit staff-only background, or leave a [VERIFY] note).`);
+    const tiesKey = m ? `m:${m.id}` : `e:${e.name}|${e.chamber}|${e.district}`;
+    L.push(fdsContextFor(tiesKey) || `Business ties: no financial disclosure statement has been read for this legislator (leave a [VERIFY] note if the template asks for them).`);
+    L.push(`Campaign finance: not available in the public directory (omit it, or leave a [VERIFY] note).`);
     return { text: L.join("\n"), name: who.name };
   }
   let BILL_DOCS = null;

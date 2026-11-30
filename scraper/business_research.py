@@ -11,6 +11,10 @@ financial disclosure index on azsos.gov. Then verify each business in ACC eCorp
     python scraper/business_research.py init     # create private/business_background.csv
     python scraper/business_research.py check    # validate and build private/business_background.json
 
+The Advisor tab can fill this sheet for you: drop the year's statements into its
+"Financial disclosure statements" box, click "Export for private profiles (CSV)",
+and save the file as private/business_background.csv. Then run `check`.
+
 The CSV starts with one row per legislator. Add one row per business interest
 (repeat the member_id). If a statement lists no business interests, leave
 business_name blank and set interest_type to none_reported.
@@ -62,7 +66,7 @@ def check():
     members = roster()
     if not CSV_PATH.exists():
         sys.exit("Run `python scraper/business_research.py init` first.")
-    with CSV_PATH.open(encoding="utf-8") as f:
+    with CSV_PATH.open(encoding="utf-8-sig") as f:      # utf-8-sig: also reads files saved by Excel or the Advisor
         rows = list(csv.DictReader(f))
 
     problems, by_member = [], {}
