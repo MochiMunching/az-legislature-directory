@@ -70,6 +70,9 @@ h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 800; lett
 .composition { display: grid; gap: 14px; }
 .chamber-bar h2 { font-size: 13px; font-weight: 600; margin: 0 0 6px; display: flex; justify-content: space-between; gap: 8px; }
 .chamber-bar h2 span { font-family: var(--font-mono); font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
+.comp-asof { margin: 0 0 6px; font-size: 12px; letter-spacing: .02em; opacity: .8; text-align: right; }
+.comp-asof time { font-weight: 600; }
+.comp-asof .yr { font-size: 20px; font-weight: 700; margin-right: 6px; vertical-align: -2px; opacity: 1; }
 .seats { display: grid; gap: 3px; }
 .seats.s { grid-template-columns: repeat(30, 1fr); }
 .seats.h { grid-template-columns: repeat(30, 1fr); }
@@ -885,7 +888,8 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
       return `<div class="chamber-bar"><h2>${label} <span>${ms.length} seats · ${r} R · ${d} D</span></h2>
         <div class="seats ${c.toLowerCase()}">${ms.map((m) => `<div class="seat ${esc(m.party)}" title="${esc(m.name)} (${m.party}-LD${m.district})"></div>`).join("")}</div></div>`;
     });
-    $("composition").innerHTML = parts.join("") + `<div class="legend"><span><i style="background:var(--rep)"></i>Republican</span><span><i style="background:var(--dem)"></i>Democratic</span></div>`;
+    const asOf = (() => { const r = state.data?.retrieved; if (!r) return ""; const [y, mo, da] = r.split("-").map(Number); const dt = new Date(y, mo - 1, da); return isNaN(dt) ? r : dt.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }); })();
+    $("composition").innerHTML = (asOf ? `<p class="comp-asof"><span class="yr">${esc(state.data.retrieved.slice(0, 4))}</span> Current as of <time datetime="${esc(state.data.retrieved)}">${esc(asOf)}</time></p>` : "") + parts.join("") + `<div class="legend"><span><i style="background:var(--rep)"></i>Republican</span><span><i style="background:var(--dem)"></i>Democratic</span></div>`;
   }
 
   function renderTable() {
