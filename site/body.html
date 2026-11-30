@@ -164,6 +164,11 @@ select { padding: 9px 30px 9px 10px; border: 1px solid var(--line); border-radiu
 .adv-msg p { margin: 0 0 8px; } .adv-msg p:last-child { margin-bottom: 0; }
 .adv-msg ul, .adv-msg ol { margin: 4px 0 8px; padding-left: 22px; }
 .adv-msg h4 { margin: 10px 0 4px; font-size: 15px; }
+.md-table { overflow-x: auto; margin: 6px 0 10px; }
+.md-table table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.md-table th, .md-table td { border: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+.md-table th { background: var(--surface); font-weight: 700; }
+.adv-msg blockquote, .drf-body blockquote { margin: 6px 0; padding-left: 10px; border-left: 3px solid var(--line); color: var(--muted); }
 .adv-msg .who { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 4px; }
 .adv-msg .thinking { color: var(--muted); font-style: italic; }
 .adv-ask textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); resize: vertical; }
@@ -198,6 +203,7 @@ select { padding: 9px 30px 9px 10px; border: 1px solid var(--line); border-radiu
 .drf-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .drf-actions { display: flex; gap: 6px; }
 .drf-actions .btn { padding: 4px 10px; font-size: 13px; }
+.drf-body .md-table table { border-collapse: collapse; width: 100%; font-size: 13px; }
 .drf-body { border-top: 1px solid var(--line); padding-top: 10px; }
 /* Voting records */
 .vr-link { border: 1px solid var(--line); background: var(--surface); border-radius: 4px; font-size: 11px; padding: 1px 6px; margin-left: 6px; cursor: pointer; color: var(--muted); vertical-align: 1px; }
@@ -1599,7 +1605,8 @@ Rules:
 - Copy contact details only from the reference material. Never invent emails, phone numbers, figures or quotes.
 - Business ties come only from legislators' own financial disclosure statements. Use them as staff background (for example, why a center visit or an industry topic may interest them), say which year's statement they come from, and never suggest using them as leverage.
 - Stay nonpartisan and factual. SBDC is federally funded through the SBA, so frame outreach as education about SBDC's work and impact, not lobbying for or against legislation, and suggest checking SBDC policy when a request is near that line.
-- Be concise: lead with the recommendation, then the reasons, then suggested talking points.`;
+- Be concise: lead with the recommendation, then the reasons, then suggested talking points.
+- Format a ranked contact list as a Markdown table with the columns Rank | Legislator | Why contact them | Suggested talking point. Every row must have a specific reason drawn from the reference material (district, committee, leadership, sponsorship, votes or SBDC center overlap); never leave a cell empty. Put each row on one line, and don't use line breaks or pipes inside a cell.`;
 
   function advContents(question) {
     const parts = [{ text: advDirectoryText() }];
@@ -1623,20 +1630,55 @@ Rules:
 
   // --- rendering
   function mdLite(s) {
-    const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
+    const inline = (t) => esc(t)
+      .replace(/&lt;br\s*\/?&gt;/gi, "<br>")
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/__(.+?)__/g, "<strong>$1</strong>")
+      .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
       .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
       .replace(/`([^`]+)`/g, "<code>$1</code>");
-    const out = []; let list = null;
-    const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
-    String(s || "").split(/\r?\n/).forEach((line) => {
-      let m;
-      if ((m = line.match(/^\s*[-*•]\s+(.*)/))) { if (list !== "ul") { close(); out.push("<ul>"); list = "ul"; } out.push(`<li>${inline(m[1])}</li>`); }
-      else if ((m = line.match(/^\s*\d+[.)]\s+(.*)/))) { if (list !== "ol") { close(); out.push("<ol>"); list = "ol"; } out.push(`<li>${inline(m[1])}</li>`); }
-      else if ((m = line.match(/^#{1,4}\s+(.*)/))) { close(); out.push(`<h4>${inline(m[1])}</h4>`); }
-      else if (line.trim()) { close(); out.push(`<p>${inline(line)}</p>`); }
-      else close();
-    });
-    close();
+    const lines = String(s || "").replace(/\t/g, "    ").split(/\r?\n/);
+    const out = [], stack = [];   // open lists: { tag, indent }
+    const closeTo = (indent) => { while (stack.length && stack[stack.length - 1].indent > indent) out.push(`</li></${stack.pop().tag}>`); };
+    const closeAll = () => closeTo(-1);
+    const cells = (row) => { let r = row.trim(); if (r.startsWith("|")) r = r.slice(1); if (r.endsWith("|") && !r.endsWith("\\|")) r = r.slice(0, -1); return r.split(/(?<!\\)\|/).map((c) => c.replace(/\\\|/g, "|").trim()); };
+    const isSep = (row) => /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(row);
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i]; let m;
+      // table: header row, separator row, then body rows
+      if (/\|/.test(line) && i + 1 < lines.length && isSep(lines[i + 1])) {
+        closeAll();
+        const head = cells(line), body = [];
+        i += 2;
+        while (i < lines.length && /\|/.test(lines[i]) && lines[i].trim()) { body.push(cells(lines[i])); i++; }
+        i--;
+        out.push(`<div class="md-table"><table><thead><tr>${head.map((h) => `<th>${inline(h)}</th>`).join("")}</tr></thead><tbody>${body.map((r) =>
+          `<tr>${head.map((_, k) => `<td>${r[k] ? inline(r[k]) : '<span class="muted">—</span>'}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+        continue;
+      }
+      if ((m = line.match(/^(\s*)([-*•+]|\d+[.)])\s+(.*)/))) {
+        const indent = m[1].length, tag = /\d/.test(m[2]) ? "ol" : "ul";
+        closeTo(indent);
+        const top = stack[stack.length - 1];
+        if (top && top.indent === indent && top.tag !== tag) { out.push(`</li></${stack.pop().tag}>`); }
+        const cur = stack[stack.length - 1];
+        if (!cur || cur.indent < indent) { out.push(`<${tag}>`); stack.push({ tag, indent }); }
+        else out.push("</li>");
+        out.push(`<li>${inline(m[3])}`);
+        continue;
+      }
+      if ((m = line.match(/^#{1,6}\s+(.*)/))) { closeAll(); out.push(`<h4>${inline(m[1])}</h4>`); continue; }
+      if (/^\s*([-*_])\s*\1\s*\1[\s\-*_]*$/.test(line)) { closeAll(); out.push("<hr>"); continue; }
+      if ((m = line.match(/^\s*>\s?(.*)/))) { closeAll(); out.push(`<blockquote>${inline(m[1])}</blockquote>`); continue; }
+      if (line.trim()) {
+        // an indented line under a list item continues that item
+        if (stack.length && /^\s+/.test(line)) { out.push(`<br>${inline(line.trim())}`); continue; }
+        closeAll(); out.push(`<p>${inline(line)}</p>`); continue;
+      }
+      // blank line: keep the list open if the next non-blank line is still part of it
+      let j = i + 1; while (j < lines.length && !lines[j].trim()) j++;
+      if (!(stack.length && j < lines.length && /^(\s+\S|\s*([-*•+]|\d+[.)])\s+)/.test(lines[j]))) closeAll();
+    }
+    closeAll();
     return out.join("");
   }
   function fdsMsg(kind, html) {
@@ -2276,7 +2318,7 @@ Do not guess or add anything the statement doesn't say.`;
         try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; } catch { b.textContent = "Copy failed"; }
         setTimeout(() => (b.textContent = "Copy"), 1500);
       } else {
-        const html = `<html><head><meta charset="utf-8"><title>${esc(title)}</title></head><body style="font-family:Calibri,Arial,sans-serif;font-size:11pt">${mdLite(text)}</body></html>`;
+        const html = `<html><head><meta charset="utf-8"><title>${esc(title)}</title><style>table{border-collapse:collapse}th,td{border:1px solid #999;padding:4px 6px;vertical-align:top;text-align:left}th{background:#eee}</style></head><body style="font-family:Calibri,Arial,sans-serif;font-size:11pt">${mdLite(text)}</body></html>`;
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob(["﻿", html], { type: "application/msword" }));
         a.download = `${title.replace(/[^A-Za-z0-9 ._-]+/g, "").replace(/\s+/g, "_")}_${new Date().toISOString().slice(0, 10)}.doc`;
