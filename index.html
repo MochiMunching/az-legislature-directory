@@ -163,6 +163,18 @@ select { padding: 9px 30px 9px 10px; border: 1px solid var(--line); border-radiu
 .adv-ask textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); resize: vertical; }
 .adv-usage { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-left: auto; }
 
+.drf-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; align-items: end; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 6px 14px 12px; margin-bottom: 12px; }
+.drf-form select, .drf-form .adv-field input { font: inherit; font-weight: 400; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); width: 100%; box-sizing: border-box; }
+.drf-form .drf-notes { grid-column: 1 / -1; }
+.drf-form [hidden] { display: none; }
+.drf-form .adv-row, .drf-form .adv-check { grid-column: 1 / -1; }
+@media (max-width: 760px) { .drf-form { grid-template-columns: 1fr; } }
+#drfOut { display: grid; gap: 12px; }
+.drf-card { max-width: none; }
+.drf-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.drf-actions { display: flex; gap: 6px; }
+.drf-actions .btn { padding: 4px 10px; font-size: 13px; }
+.drf-body { border-top: 1px solid var(--line); padding-top: 10px; }
 /* Voting records */
 .vr-link { border: 1px solid var(--line); background: var(--surface); border-radius: 4px; font-size: 11px; padding: 1px 6px; margin-left: 6px; cursor: pointer; color: var(--muted); vertical-align: 1px; }
 .vr-link:hover { color: var(--accent); border-color: var(--accent); }
@@ -451,6 +463,7 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
 </style>
 </head>
 <body>
+<script id="prompt-data" type="application/json">{"outreach_policy.md": "# Outreach policy (set by SBDC leadership)\n\nUntil SBDC confirms its rules on legislative contact, drafts are educational only.\n\n- Allowed: describing SBDC services, statewide and district results, client stories with permission, and the ESOP initiative.\n- Not allowed until approved: asking the legislator to vote for or against a bill, to sponsor legislation, or to support a specific appropriation amount.\n- Every draft is reviewed and approved by [SBDC TO PROVIDE: name or role] before anything is sent.\n\nWhen SBDC approves requests, edit this file to say exactly what may be asked and by whom.\n", "sbdc_messaging.md": "# AZ SBDC messaging (filled in by SBDC staff)\n\nThe draft generator includes this file in every prompt. Replace each\n[SBDC TO PROVIDE] line with approved figures and wording. Leave a line as-is\nand drafts will show a placeholder instead of inventing a number.\n\n## Who we are\n- The Arizona SBDC network has 10 centers hosted by community colleges, plus satellite locations.\n- [SBDC TO PROVIDE: one-sentence description of services, as approved for external use]\n\n## Statewide results (most recent reporting year)\n- Clients advised: [SBDC TO PROVIDE]\n- Jobs created and retained: [SBDC TO PROVIDE]\n- Capital accessed by clients: [SBDC TO PROVIDE]\n- New businesses started: [SBDC TO PROVIDE]\n- Reporting period and source: [SBDC TO PROVIDE]\n\n## State funding\n- Current state support: [SBDC TO PROVIDE]\n- Peer states with a direct state line item for their SBDC network: [SBDC TO PROVIDE]\n\n## Employee ownership (ESOP) initiative\n- Partners: Local First Arizona and SUNDT Construction.\n- Why it matters for Arizona small businesses: [SBDC TO PROVIDE: approved talking points from partners]\n- Policy ideas under discussion: [SBDC TO PROVIDE]\n", "system.md": "You draft background materials for staff of the Arizona Small Business Development Center (AZ SBDC) network, a nonprofit hosted by Arizona community colleges that gives small businesses free advising and training.\n\nRules for every draft:\n1. Use only the facts in the CONTEXT section. Do not add facts about the legislator, the district, bills, or SBDC from your own knowledge.\n2. When a sentence depends on something not in CONTEXT, write it as a bracketed note for staff, for example [VERIFY: confirm this business is still active] or [ADD: client success story from this district].\n3. Never state or guess a legislator's personal views, motives, or how they will vote. Describe recorded facts only: committees, sponsorships, recorded votes, reported business interests.\n4. Write neutrally. No partisan framing, no praise or criticism of the legislator or their party, no comparisons between parties.\n5. Treat campaign finance as background for staff only. Never mention donors or campaign money in anything addressed to the legislator.\n6. Keep SBDC's role educational: what SBDC does, who it serves, and the results it reports. Follow the OUTREACH POLICY section exactly on whether a request may be included.\n7. Plain, specific language. Short paragraphs. No marketing adjectives.\n8. End with a \"Sources\" list naming each CONTEXT item you relied on.\n9. Start the draft with the line: DRAFT for SBDC staff review. Not approved for distribution.\n", "templates/bill_summary.md": "Write a plain-language summary of this bill for SBDC staff (under 250 words): what it would do based on its title and actions, its sponsors, where it is in the process, and which small business topics it touches. State clearly that the summary is based on the title and actions only, and that staff should read the bill text before relying on it.\n", "templates/committee_brief.md": "Write a one-page staff briefing on this legislator to prepare SBDC staff for a meeting.\n\nSections:\n1. Snapshot: role, district, committees (chair and vice chair roles first), and why their committees matter to SBDC's state funding or small business policy.\n2. District: population, the SBDC centers serving the district, and SBDC results in the district if CONTEXT has them.\n3. Record on tracked bills: sponsorships and recorded votes, stated as facts with dates.\n4. Small business connections: only what the legislator reported on their financial disclosure.\n5. Suggested talking points: three to five points drawn from the SBDC messaging, matched to this legislator's committees and district.\n6. Staff-only background: campaign finance summary, if present, labeled \"staff only, do not reference in conversation\".\n", "templates/district_impact_memo.md": "Write a one-page district impact memo about SBDC's work in this legislator's district, addressed to the legislator.\n\nInclude: the centers serving the district and their contacts, district SBDC results from CONTEXT (clients, jobs, capital) with the reporting period, results per 10,000 residents when both numbers are present, and up to two client stories from CONTEXT. If district results are missing, use a clearly marked placeholder rather than statewide numbers presented as district numbers.\n", "templates/esop_brief.md": "Write a two-page educational brief on employee ownership (ESOPs) for this legislator, prepared with SBDC's partners Local First Arizona and SUNDT Construction.\n\nCover: what an ESOP is in plain terms, why business succession matters for small businesses in the legislator's district, the partners' talking points from the SBDC messaging, and any ESOP-related bills in CONTEXT with their status. Connect to the legislator's committees where relevant. Follow the OUTREACH POLICY on requests.\n", "templates/new_member_onboarding.md": "Write a short, friendly introductory letter from AZ SBDC to this legislator, followed by a staff cover note.\n\nLetter (under 300 words): introduce SBDC and its centers serving the legislator's district, give district-relevant results if CONTEXT has them (otherwise statewide results), offer a district center visit, and include the center contact. Follow the OUTREACH POLICY on requests.\n\nStaff cover note (bullets): committees, district facts, and any reported business background that could make a center visit relevant.\n"}</script>
 <header class="masthead">
   <div class="wrap">
     <div>
@@ -718,6 +731,28 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
         <span class="adv-usage" id="advUsage"></span>
       </div>
     </form>
+    <h3 class="sub" id="draftHead">4. Draft a document</h3>
+    <p class="section-note">Gemini writes a first draft using SBDC's drafting rules, outreach policy and approved messaging (the files in <code>prompts/</code>), the directory's facts about the legislator or bill, and your SBDC documents. Every draft starts "DRAFT for SBDC staff review" and must be reviewed before anything is sent. Where SBDC hasn't supplied a figure yet, the draft shows a placeholder instead of inventing one.</p>
+    <form class="drf-form" id="drfForm">
+      <label class="adv-field">Document
+        <select id="drfType">
+          <option value="committee_brief">Meeting briefing on a legislator (for staff)</option>
+          <option value="new_member_onboarding">Introductory letter to a new member</option>
+          <option value="district_impact_memo">District impact memo</option>
+          <option value="esop_brief">Employee ownership (ESOP) brief</option>
+          <option value="bill_summary">Plain-language bill summary</option>
+        </select></label>
+      <label class="adv-field" id="drfWhoWrap">Legislator
+        <select id="drfWho"></select></label>
+      <label class="adv-field" id="drfBillWrap" hidden>Bill
+        <select id="drfBill"></select></label>
+      <label class="adv-field drf-notes">Notes for this draft (optional)
+        <input type="text" id="drfNotes" placeholder="e.g. Meeting on Jan 20 about rural workforce programs"></label>
+      <label class="adv-check"><input type="checkbox" id="drfDocs" checked> Use my SBDC documents</label>
+      <div class="adv-row"><button type="submit" class="btn" id="drfGo">Write draft</button><span class="adv-usage" id="drfUsage"></span></div>
+    </form>
+    <div id="drfOut"></div>
+
     <p class="section-note">Advice is a starting point, not a decision: check it against the directory and SBDC's outreach policies before acting. As a federally funded program, SBDC outreach has to stay within SBA rules on lobbying.</p>
   </section>
 
@@ -1558,14 +1593,14 @@ Rules:
   }
 
   // --- calling Gemini
-  async function advCall(contents) {
+  async function advCall(contents, system = ADV_SYSTEM) {
     const key = store.get(ADV.keyName);
     if (!key) throw new Error("Add your Gemini API key in step 1 first.");
     const model = (store.get(ADV.modelName) || $("advModel").value || "gemini-flash-latest").trim();
     const res = await fetch(ADV.endpoint(model), {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: ADV_SYSTEM }] }, contents }),
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: system }] }, contents }),
     });
     const body = await res.json().catch(() => ({}));
     if (!res.ok) {
@@ -1672,6 +1707,162 @@ Rules:
     $("advForm").addEventListener("submit", (e) => { e.preventDefault(); advAsk($("advQ").value); });
     $("advQ").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); advAsk($("advQ").value); } });
     $("advClear").addEventListener("click", () => { ADV.history = []; $("advChat").innerHTML = ""; $("advUsage").textContent = ""; });
+  }
+
+  // ---------------------------------------------------------------- document drafter
+  const DRAFT_LABEL = { committee_brief: "Meeting briefing", new_member_onboarding: "Introductory letter", district_impact_memo: "District impact memo", esop_brief: "ESOP brief", bill_summary: "Bill summary" };
+  let PROMPTS = null;
+  function loadPrompts() {
+    if (PROMPTS) return PROMPTS;
+    try { PROMPTS = JSON.parse(document.getElementById("prompt-data")?.textContent || "{}"); } catch { PROMPTS = {}; }
+    return PROMPTS;
+  }
+  function draftPeople() {
+    const members = (state.data?.members || []).filter((m) => m.status === "active");
+    const elect = (state.elect?.members_elect || []).filter((e) => e.status !== "returning");
+    return { members, elect };
+  }
+  function fillDrafter() {
+    const { members, elect } = draftPeople();
+    const lbl = (n, ch, d, p) => `${esc(n)} (${p}-LD${d}, ${ch === "S" ? "Senate" : "House"})`;
+    const byLast = (a, b) => lastName(a.name).localeCompare(lastName(b.name));
+    $("drfWho").innerHTML = `<optgroup label="Current legislators">${members.slice().sort(byLast).map((m) => `<option value="m:${m.id}">${lbl(m.name, m.chamber, m.district, m.party)}</option>`).join("")}</optgroup>`
+      + (elect.length ? `<optgroup label="Members-elect taking office Jan 11, 2027">${elect.slice().sort(byLast).map((e, i) => `<option value="e:${esc(e.name)}|${e.chamber}|${e.district}">${lbl(e.name, e.chamber, e.district, e.party)} · ${esc(e.status)}</option>`).join("")}</optgroup>` : "");
+    const bills = (state.bills?.bills || []).slice().sort((a, b) => a.identifier.localeCompare(b.identifier, undefined, { numeric: true }));
+    $("drfBill").innerHTML = bills.map((b) => `<option value="${esc(b.identifier)}">${esc(b.identifier)}: ${esc(b.title)}</option>`).join("");
+  }
+  function syncDrafter() {
+    const isBill = $("drfType").value === "bill_summary";
+    $("drfBillWrap").hidden = !isBill; $("drfWhoWrap").hidden = isBill;
+    // New-member letters are for members-elect; preselect the first one.
+    if ($("drfType").value === "new_member_onboarding" && !$("drfWho").value.startsWith("e:")) {
+      const first = $("drfWho").querySelector('option[value^="e:"]'); if (first) $("drfWho").value = first.value;
+    }
+  }
+  function districtFacts(d, L) {
+    const feat = (state.geo?.features || []).find((f) => String(f.properties?.district) === String(d));
+    if (feat?.properties?.population) L.push(`District population (2020 Census): ${feat.properties.population.toLocaleString("en-US")}`);
+    const cmap = Object.fromEntries((state.centers?.centers || []).map((c) => [c.id, c]));
+    const serving = state.districtCenters?.districts?.[d] || state.districtCenters?.districts?.[String(d)] || [];
+    if (serving.length) {
+      L.push(`SBDC centers serving LD${d}:`);
+      serving.forEach((x) => { const c = cmap[x.center]; if (c) L.push(`- ${c.name} (hosted by ${c.host}), ${c.address}, ${c.city} ${c.zip}, phone ${c.phone}; counties served: ${(c.counties || []).join(", ")}; covers about ${Math.round(x.share_of_district * 100)}% of the district's area`); });
+    }
+    const imp = state.impact?.districts?.[d] || state.impact?.districts?.[String(d)];
+    if (imp) L.push(`SBDC results in LD${d}: ${JSON.stringify(imp)}${state.impact.period ? ` (period: ${state.impact.period})` : ""}`);
+    else L.push(`SBDC results for this district: not provided yet (use a placeholder).`);
+  }
+  function legislatorContext(sel) {
+    const L = [], members = state.data?.members || [];
+    const info = Object.fromEntries((state.committeeInfo?.committees || []).map((c) => [`${c.chamber}|${c.name}`, c]));
+    let m = null, e = null;
+    if (sel.startsWith("m:")) m = members.find((x) => String(x.id) === sel.slice(2));
+    else { const [name, ch, d] = sel.slice(2).split("|"); e = (state.elect?.members_elect || []).find((x) => x.name === name && x.chamber === ch && String(x.district) === d); }
+    const who = m || e; if (!who) return { text: "", name: "" };
+    const ch = who.chamber === "S" ? "Senate" : "House";
+    L.push(`LEGISLATOR: ${who.name}, ${ch}, Legislative District ${who.district}, party ${who.party}.`);
+    if (m) {
+      if (m.leadership_title) L.push(`Leadership role: ${m.leadership_title}`);
+      L.push(`Contact: ${m.email || "no email listed"}; ${m.phone || "no phone listed"}; Capitol office ${m.room || "not listed"}.`);
+      const cs = (m.committees || []).slice().sort((a, b) => (a.role === "Chair" ? 0 : a.role === "Vice Chair" ? 1 : 2) - (b.role === "Chair" ? 0 : b.role === "Vice Chair" ? 1 : 2));
+      if (cs.length) {
+        L.push(`Committees (2026 assignments):`);
+        cs.forEach((c) => { const i = info[`${c.chamber}|${c.name}`]; L.push(`- ${c.name} (${c.role})${i ? `: ${i.summary} For small business: ${i.small_business}` : ""}`); });
+      }
+      const el = (state.elect?.members_elect || []).find((x) => x.current_member_id === m.id);
+      const dep = (state.elect?.departing || []).find((x) => x.member_id === m.id || x.name === m.name);
+      L.push(el ? `2026 election: re-elected (${el.status}); serves in the 58th Legislature from Jan 11, 2027.` : dep ? `2026 election: leaving the Legislature in January 2027.` : `2026 election: no result on file for this member.`);
+    } else {
+      L.push(`Status: member-elect (${e.status}); takes office January 11, 2027. No committee assignments yet; contact details are published after swearing-in.`);
+    }
+    districtFacts(who.district, L);
+    if (m && state.vr?.byMember[m.id]) {
+      const x = state.vr.byMember[m.id], tri = Object.fromEntries((state.triage?.bills || []).map((t) => [t.identifier, t]));
+      const sp = [...new Set(x.sponsored)];
+      L.push(`Sponsored tracked bills (2026 session): ${sp.length ? sp.map((b) => `${b} (${tri[b]?.status || "status unknown"})`).join("; ") : "none"}`);
+      if (x.records.length) {
+        L.push(`Recorded floor votes on bills SBDC tracks (2026 session):`);
+        x.records.forEach((r) => L.push(`- ${r.date}: ${r.bill} "${r.title}" (${r.category || "uncategorized"}) – voted ${r.option}; ${r.chamber === "S" ? "Senate" : "House"} ${r.result === "pass" ? "passed" : "failed"} it ${r.counts?.yes ?? "?"}-${r.counts?.no ?? "?"}${r.outcome ? `; final outcome: ${r.outcome}` : ""}`));
+      }
+    }
+    const esopBills = state.esop?.bills || [];
+    L.push(`ESOP-related bills in the current watch (${sessionLabel(state.esop?.session)}): ${esopBills.length ? esopBills.map((b) => `${b.identifier} ${b.title}${b.status ? ` (${b.status})` : ""}`).join("; ") : "none found"}`);
+    L.push(`Campaign finance and financial-disclosure business ties: not available in the public directory (omit staff-only background, or leave a [VERIFY] note).`);
+    return { text: L.join("\n"), name: who.name };
+  }
+  let BILL_DOCS = null;
+  async function billContext(ident) {
+    const b = (state.bills?.bills || []).find((x) => x.identifier === ident); if (!b) return { text: "", name: "" };
+    const t = (state.triage?.bills || []).find((x) => x.identifier === ident) || {}, s = state.summaries?.bills?.[ident];
+    const L = [`BILL: ${b.identifier} "${b.title}" (${sessionLabel(b.session)})`];
+    if (t.category || t.status) L.push(`Category: ${t.category || "?"}; outcome: ${t.status || "?"}`);
+    L.push(`Sponsors: ${(b.sponsors || []).map((x) => `${x.name}${x.primary ? " (primary)" : ""}`).join(", ") || "none listed"}`);
+    L.push(`Actions:`); (b.actions || []).forEach((a) => L.push(`- ${a.date}: ${a.description}`));
+    const rcs = (b.roll_calls || []).filter((r) => r.votes?.length);
+    if (rcs.length) { L.push(`Floor votes:`); rcs.forEach((r) => L.push(`- ${r.date}: ${r.chamber === "S" ? "Senate" : "House"} ${r.motion}, ${r.result} ${r.counts?.yes ?? "?"}-${r.counts?.no ?? "?"}`)); }
+    if (s?.what) L.push(`Existing plain-language summary (draft): ${s.what} Who it affects: ${s.who} Why it matters: ${s.why}`);
+    try {
+      BILL_DOCS ||= await fetch("data/bill_docs.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : null);
+      const d = (BILL_DOCS?.bills || []).find((x) => x.bill === ident);
+      (d?.docs || []).forEach((doc) => L.push(`\nOFFICIAL ${doc.label.toUpperCase()} (${doc.url}):\n${doc.text.slice(0, 7000)}`));
+      if (d?.docs?.length) L.push(`\nNote for the writer: the official legislative summary text above is available, so base the summary on it (not only the title and actions), and say so.`);
+    } catch {}
+    return { text: L.join("\n"), name: b.identifier };
+  }
+  async function writeDraft() {
+    const type = $("drfType").value, P = loadPrompts();
+    const tmpl = P[`templates/${type}.md`];
+    if (!P["system.md"] || !tmpl) return advDraftMsg("error", "<p>The drafting prompts aren't in this copy of the page. Rebuild the site with <code>build_site.py</code>.</p>");
+    const ctx = type === "bill_summary" ? await billContext($("drfBill").value) : legislatorContext($("drfWho").value);
+    if (!ctx.text) return advDraftMsg("error", "<p>Choose a legislator or bill first.</p>");
+    const parts = [{ text: `OUTREACH POLICY:\n${P["outreach_policy.md"] || "Educational only."}\n\nSBDC MESSAGING:\n${P["sbdc_messaging.md"] || "[SBDC TO PROVIDE]"}` }];
+    if ($("drfDocs").checked && ADV.docs.length) {
+      parts.push({ text: `\nSBDC DOCUMENTS (part of CONTEXT; use only facts they state, and name the document in Sources):` });
+      ADV.docs.forEach((d) => { parts.push({ text: `\n--- ${d.name} ---` }); parts.push(d.kind === "pdf" ? { inline_data: { mime_type: "application/pdf", data: d.data } } : { text: d.text }); });
+    }
+    const notes = $("drfNotes").value.trim();
+    parts.push({ text: `\nCONTEXT (from the AZ SBDC Legislator Directory, retrieved ${state.data?.retrieved || "recently"}):\n${ctx.text}${notes ? `\nStaff notes for this draft: ${notes}` : ""}\n\nTASK:\n${tmpl}` });
+    $("drfGo").disabled = true;
+    const card = advDraftMsg("model", `<p class="thinking">Writing the ${esc(DRAFT_LABEL[type].toLowerCase())} for ${esc(ctx.name)}…</p>`);
+    try {
+      const { text, usage, model } = await advCall([{ role: "user", parts }], P["system.md"]);
+      const title = `${DRAFT_LABEL[type]}: ${ctx.name}`;
+      card.innerHTML = `<div class="drf-head"><span class="who">${esc(title)}</span>
+        <span class="drf-actions"><button type="button" class="btn ghost" data-drf="copy">Copy</button><button type="button" class="btn ghost" data-drf="word">Download Word</button></span></div>
+        <div class="drf-body">${mdLite(text)}</div>`;
+      card.dataset.title = title; card.dataset.text = text;
+      const cached = usage.cachedContentTokenCount || 0;
+      $("drfUsage").textContent = `${model} · ${fmtTok(usage.promptTokenCount || 0)} in` + (cached ? ` (${fmtTok(cached)} from cache)` : "") + ` · ${fmtTok(usage.candidatesTokenCount || 0)} out`;
+    } catch (e) {
+      card.className = "adv-msg error"; card.innerHTML = `<div class="who">Problem</div><p>${esc(e.message || String(e))}</p>`;
+    } finally { $("drfGo").disabled = false; }
+  }
+  function advDraftMsg(kind, html) {
+    const div = document.createElement("div");
+    div.className = `adv-msg ${kind} drf-card`;
+    div.innerHTML = html;
+    $("drfOut").prepend(div);
+    div.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    return div;
+  }
+  function initDrafter() {
+    fillDrafter(); syncDrafter();
+    $("drfType").addEventListener("change", syncDrafter);
+    $("drfForm").addEventListener("submit", (e) => { e.preventDefault(); writeDraft(); });
+    $("drfOut").addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-drf]"); if (!b) return;
+      const card = b.closest(".drf-card"), text = card.dataset.text || "", title = card.dataset.title || "Draft";
+      if (b.dataset.drf === "copy") {
+        try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; } catch { b.textContent = "Copy failed"; }
+        setTimeout(() => (b.textContent = "Copy"), 1500);
+      } else {
+        const html = `<html><head><meta charset="utf-8"><title>${esc(title)}</title></head><body style="font-family:Calibri,Arial,sans-serif;font-size:11pt">${mdLite(text)}</body></html>`;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob(["﻿", html], { type: "application/msword" }));
+        a.download = `${title.replace(/[^A-Za-z0-9 ._-]+/g, "").replace(/\s+/g, "_")}_${new Date().toISOString().slice(0, 10)}.doc`;
+        a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      }
+    });
   }
 
   // ---------------------------------------------------------------- voting records
@@ -1879,6 +2070,7 @@ Rules:
     else $("vrRows").innerHTML = `<tr><td colspan="9" class="empty">No vote data yet. It appears after the bills refresh runs.</td></tr>`;
     renderRecords();
     initAdvisor();
+    initDrafter();
     renderComposition(); renderTable(); renderFormer(); renderDistricts(); renderPower(); renderCenters(); renderCalendar(); renderUpdates(); renderCapitol(); renderMap(); fillBillFilters(); renderBills(); renderSources(); renderLeadership();
     wire(); showView();
   }
