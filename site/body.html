@@ -118,6 +118,46 @@ select { padding: 9px 30px 9px 10px; border: 1px solid var(--line); border-radiu
 .btn:hover { background: var(--accent-soft); }
 .count { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin-left: auto; font-variant-numeric: tabular-nums; }
 
+/* Advisor */
+.btn.ghost { border-color: var(--line); color: var(--fg); }
+.btn:disabled { opacity: .55; cursor: default; }
+.adv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+@media (max-width: 1000px) { .adv-grid { grid-template-columns: 1fr; } }
+.adv-card { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 12px 14px; font-size: 14px; }
+.adv-card summary { cursor: pointer; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.adv-state { font-size: 12px; color: var(--muted); }
+.adv-state.ok { color: var(--accent); }
+.adv-state.bad { color: var(--warn-fg); background: var(--warn-bg); padding: 1px 6px; border-radius: 4px; }
+.adv-help { color: var(--muted); font-size: 13px; margin: 8px 0; }
+.adv-field { display: grid; gap: 4px; margin: 8px 0; font-weight: 600; font-size: 13px; }
+.adv-field input { font: inherit; font-weight: 400; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.adv-check { display: flex; gap: 6px; align-items: center; margin: 6px 0; }
+.adv-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+.adv-drop { display: block; border: 2px dashed var(--line); border-radius: 8px; padding: 18px; text-align: center; color: var(--muted); cursor: pointer; }
+.adv-drop.over { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.adv-drop input { display: none; }
+.adv-docs { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
+.adv-docs li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 6px; background: var(--sunk); }
+.adv-docs .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.adv-docs .meta { font-family: var(--font-mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.adv-docs button { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 13px; }
+.adv-docs button:hover { color: var(--rep); }
+.adv-examples { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 12px; }
+.adv-examples button { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 12px; font-size: 13px; cursor: pointer; color: var(--fg); text-align: left; }
+.adv-examples button:hover { border-color: var(--accent); color: var(--accent); }
+.adv-chat { display: grid; gap: 12px; margin-bottom: 12px; }
+.adv-msg { border-radius: 8px; padding: 10px 14px; font-size: 14px; max-width: 90ch; overflow-wrap: anywhere; }
+.adv-msg.user { background: var(--accent-soft); justify-self: end; }
+.adv-msg.model { background: var(--surface); border: 1px solid var(--line); }
+.adv-msg.error { background: var(--warn-bg); color: var(--warn-fg); }
+.adv-msg p { margin: 0 0 8px; } .adv-msg p:last-child { margin-bottom: 0; }
+.adv-msg ul, .adv-msg ol { margin: 4px 0 8px; padding-left: 22px; }
+.adv-msg h4 { margin: 10px 0 4px; font-size: 15px; }
+.adv-msg .who { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 4px; }
+.adv-msg .thinking { color: var(--muted); font-style: italic; }
+.adv-ask textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); resize: vertical; }
+.adv-usage { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-left: auto; }
+
 /* Voting records */
 .vr-link { border: 1px solid var(--line); background: var(--surface); border-radius: 4px; font-size: 11px; padding: 1px 6px; margin-left: 6px; cursor: pointer; color: var(--muted); vertical-align: 1px; }
 .vr-link:hover { color: var(--accent); border-color: var(--accent); }
@@ -399,6 +439,7 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
     <button class="tab" role="tab" id="tab-centers" data-view="centers">SBDC centers</button>
     <button class="tab" role="tab" id="tab-updates" data-view="updates">Updates</button>
     <button class="tab" role="tab" id="tab-leadership" data-view="leadership">Leadership</button>
+    <button class="tab" role="tab" id="tab-advisor" data-view="advisor">Advisor</button>
   </nav>
 
 <main>
@@ -581,6 +622,60 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
   <section id="view-centers" role="tabpanel" aria-labelledby="tab-centers" hidden>
     <p class="section-note" id="centersNote">The 10 AZ SBDC centers and the counties each serves, from arizonasbdc.com.</p>
     <div class="center-grid" id="centerGrid"></div>
+  </section>
+
+  <section id="view-advisor" role="tabpanel" aria-labelledby="tab-advisor" hidden>
+    <p class="section-note">Ask for outreach advice, such as who to contact about a bill or which legislators represent the communities an SBDC center serves. The advisor uses everything in this directory (legislators, members-elect, committees, SBDC centers, tracked bills, summaries and votes) plus any SBDC documents you add below. It runs on your organization's own Gemini API key.</p>
+
+    <div class="adv-grid">
+      <details class="adv-card" id="advSetup" open>
+        <summary><b>1. Gemini API key</b> <span class="adv-state" id="advKeyState"></span></summary>
+        <p class="adv-help">Create a key at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a>, preferably in a Google Cloud project with billing turned on. On Google's free tier, what you send may be used to improve Google's products and read by human reviewers, so don't add client or other confidential documents with a free-tier key.</p>
+        <label class="adv-field">API key
+          <input type="password" id="advKey" autocomplete="off" spellcheck="false" placeholder="Paste your Gemini API key"></label>
+        <label class="adv-field">Model
+          <input type="text" id="advModel" spellcheck="false" value="gemini-flash-latest"></label>
+        <label class="adv-check"><input type="checkbox" id="advRemember"> Remember the key on this device</label>
+        <div class="adv-row">
+          <button type="button" class="btn" id="advSaveKey">Save and test</button>
+          <button type="button" class="btn ghost" id="advForgetKey">Forget key</button>
+        </div>
+        <p class="adv-help">The key stays in this browser. It is sent only to Google's Gemini API, never to this website or GitHub.</p>
+      </details>
+
+      <details class="adv-card" id="advDocsCard" open>
+        <summary><b>2. SBDC documents</b> <span class="adv-state" id="advDocState"></span></summary>
+        <p class="adv-help">Add reports, success stories, impact numbers, past outreach notes or anything else about SBDC's work. PDF, Word (.docx), text, Markdown, CSV and JSON files work. Documents are saved in this browser only, and go to Gemini with each question.</p>
+        <label class="adv-drop" id="advDrop">
+          <input type="file" id="advFiles" multiple accept=".pdf,.docx,.txt,.md,.csv,.json,.html,.htm,application/pdf,text/*">
+          <span>Drop files here or <u>choose files</u></span>
+        </label>
+        <ul class="adv-docs" id="advDocList"></ul>
+        <div class="adv-row">
+          <button type="button" class="btn ghost" id="advExport">Export document set</button>
+          <label class="btn ghost">Import document set<input type="file" id="advImport" accept=".json,application/json" hidden></label>
+        </div>
+        <p class="adv-help">To share with colleagues, export the set and send them the file (for example through Google Drive). They import it here. Don't post the file anywhere public.</p>
+      </details>
+    </div>
+
+    <h3 class="sub">3. Ask</h3>
+    <div class="adv-examples" id="advExamples">
+      <button type="button">Which legislators should we contact first about workforce bills, and why?</button>
+      <button type="button">Who represents the communities our Yuma center serves, and what should we tell them about our impact?</button>
+      <button type="button">Which incoming 2027 members should we brief first, and what should we bring?</button>
+      <button type="button">Who on the budget committees has supported small business bills?</button>
+    </div>
+    <div class="adv-chat" id="advChat" aria-live="polite"></div>
+    <form class="adv-ask" id="advForm">
+      <textarea id="advQ" rows="3" placeholder="Ask who to contact, about what, and why…"></textarea>
+      <div class="adv-row">
+        <button type="submit" class="btn" id="advSend">Ask</button>
+        <button type="button" class="btn ghost" id="advClear">New conversation</button>
+        <span class="adv-usage" id="advUsage"></span>
+      </div>
+    </form>
+    <p class="section-note">Advice is a starting point, not a decision: check it against the directory and SBDC's outreach policies before acting. As a federally funded program, SBDC outreach has to stay within SBA rules on lobbying.</p>
   </section>
 
   <section id="view-leadership" role="tabpanel" aria-labelledby="tab-leadership" hidden>
@@ -1125,6 +1220,349 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
     }).join("") || `<tr><td colspan="4" class="empty">Run scraper/update_sources.py to list data sources.</td></tr>`;
   }
 
+  // ---------------------------------------------------------------- advisor (Gemini)
+  // Runs entirely in the visitor's browser: the API key and documents are kept in this
+  // browser (localStorage / IndexedDB) and sent only to Google's Gemini API.
+  const ADV = {
+    db: null, docs: [], history: [], busy: false,
+    keyName: "sbdcAdvisorKey", modelName: "sbdcAdvisorModel",
+    endpoint: (model) => `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
+    maxInlineBytes: 18 * 1024 * 1024,   // Gemini's inline request limit is about 20 MB
+  };
+  const store = {
+    get(k) { try { return localStorage.getItem(k) ?? sessionStorage.getItem(k); } catch { return null; } },
+    set(k, v, remember) {
+      try { (remember ? localStorage : sessionStorage).setItem(k, v); (remember ? sessionStorage : localStorage).removeItem(k); } catch {}
+    },
+    del(k) { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch {} },
+  };
+
+  // --- IndexedDB: documents persist in this browser only
+  function advOpenDb() {
+    return new Promise((resolve) => {
+      try {
+        const req = indexedDB.open("sbdc-advisor", 1);
+        req.onupgradeneeded = () => req.result.createObjectStore("docs", { keyPath: "id" });
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      } catch { resolve(null); }
+    });
+  }
+  function advTx(mode, fn) {
+    return new Promise((resolve, reject) => {
+      if (!ADV.db) return resolve(null);
+      const tx = ADV.db.transaction("docs", mode), os = tx.objectStore("docs");
+      const r = fn(os);
+      tx.oncomplete = () => resolve(r?.result ?? null);
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+  async function advLoadDocs() {
+    const all = (await advTx("readonly", (os) => os.getAll())) || [];
+    ADV.docs = all.sort((a, b) => a.added.localeCompare(b.added) || a.name.localeCompare(b.name));
+  }
+  const advSaveDoc = (d) => advTx("readwrite", (os) => os.put(d));
+  const advDeleteDoc = (id) => advTx("readwrite", (os) => os.delete(id));
+
+  // --- reading files
+  const bytesToB64 = (buf) => {
+    let s = ""; const b = new Uint8Array(buf);
+    for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+    return btoa(s);
+  };
+  async function unzipEntry(buf, wanted) {
+    // Minimal ZIP reader: finds one entry by name via the central directory.
+    const v = new DataView(buf), u8 = new Uint8Array(buf);
+    let eocd = -1;
+    for (let i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 66000); i--) if (v.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    if (eocd < 0) throw new Error("not a valid .docx file");
+    let p = v.getUint32(eocd + 16, true);
+    const n = v.getUint16(eocd + 10, true), dec = new TextDecoder();
+    for (let k = 0; k < n; k++) {
+      const method = v.getUint16(p + 10, true), csize = v.getUint32(p + 20, true);
+      const nlen = v.getUint16(p + 28, true), xlen = v.getUint16(p + 30, true), clen = v.getUint16(p + 32, true);
+      const local = v.getUint32(p + 42, true), name = dec.decode(u8.subarray(p + 46, p + 46 + nlen));
+      if (name === wanted) {
+        const start = local + 30 + v.getUint16(local + 26, true) + v.getUint16(local + 28, true);
+        const data = u8.subarray(start, start + csize);
+        if (method === 0) return dec.decode(data);
+        if (method !== 8 || typeof DecompressionStream === "undefined") throw new Error("this browser can't read .docx files; save it as PDF");
+        const out = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+        return await new Response(out).text();
+      }
+      p += 46 + nlen + xlen + clen;
+    }
+    throw new Error("no document text found in this .docx");
+  }
+  function docxXmlToText(xml) {
+    return xml.replace(/<w:tab\/>/g, "\t").replace(/<w:br[^>]*\/>/g, "\n").replace(/<\/w:p>/g, "\n")
+      .replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"')
+      .replace(/&apos;/g, "'").replace(/&amp;/g, "&").replace(/\n{3,}/g, "\n\n").trim();
+  }
+  async function advReadFile(file) {
+    const name = file.name, lower = name.toLowerCase();
+    const base = { id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, name, size: file.size, added: new Date().toISOString() };
+    if (lower.endsWith(".pdf") || file.type === "application/pdf") {
+      return { ...base, kind: "pdf", mime: "application/pdf", data: bytesToB64(await file.arrayBuffer()) };
+    }
+    if (lower.endsWith(".docx")) {
+      return { ...base, kind: "text", mime: "text/plain", text: docxXmlToText(await unzipEntry(await file.arrayBuffer(), "word/document.xml")) };
+    }
+    if (/\.(txt|md|csv|json|html?|tsv)$/.test(lower) || (file.type || "").startsWith("text/")) {
+      return { ...base, kind: "text", mime: "text/plain", text: await file.text() };
+    }
+    throw new Error("unsupported file type (use PDF, .docx, text, Markdown, CSV or JSON)");
+  }
+  const advDocBytes = (d) => d.kind === "pdf" ? Math.ceil(d.data.length * 0.75) : new Blob([d.text]).size;
+  const advDocTokens = (d) => d.kind === "pdf" ? Math.round(advDocBytes(d) / 1024 * 70) : Math.round(d.text.length / 4);
+  const fmtBytes = (n) => n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(0)} KB` : `${(n / 1048576).toFixed(1)} MB`;
+  const fmtTok = (n) => n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n);
+
+  // --- the directory as reference text (stable order, so repeated requests share a cacheable prefix)
+  function advDirectoryText() {
+    const L = [], members = state.data?.members || [];
+    const byId = Object.fromEntries(members.map((m) => [m.id, m]));
+    const ch = (c) => (c === "S" ? "Senate" : "House");
+    L.push(`# AZ Legislature directory (built from public data, retrieved ${state.data?.retrieved || "?"})`);
+    L.push(`Current legislature: 57th, 2nd Regular Session (2026). The 58th Legislature takes office January 11, 2027.`);
+    L.push(`\n## Current members (id | name | chamber | district | party | leadership | committees | email | phone | status)`);
+    members.forEach((m) => L.push([m.id, m.name, ch(m.chamber), `LD${m.district}`, m.party, m.leadership_title || "",
+      (m.committees || []).map((c) => c.name + (c.role && c.role !== "Member" ? ` (${c.role})` : "")).join("; "),
+      m.email || "", m.phone || "", m.status + (m.status_note ? ` (${m.status_note})` : "")].join(" | ")));
+    const el = state.elect;
+    if (el?.members_elect?.length) {
+      L.push(`\n## Members-elect for the 58th Legislature (from the ${el.election || "2026 general election"}; ${el.results_status || "status unknown"})`);
+      L.push(`name | chamber | district | party | status (new / returning / switching chamber)`);
+      el.members_elect.forEach((e) => L.push([e.name, ch(e.chamber), `LD${e.district}`, e.party, e.status].join(" | ")));
+      if (el.departing?.length) L.push(`Departing current members: ${el.departing.map((d) => d.name || byId[d.member_id]?.name || d).join(", ")}`);
+    }
+    L.push(`\n## Committees (chamber | name | focus | chair | vice chair | members)`);
+    (state.committees || []).forEach((c) => {
+      const role = (r) => (c.members || []).filter((x) => x.role === r).map((x) => byId[x.id]?.name).filter(Boolean).join(", ");
+      L.push([ch(c.chamber), c.name, c.focus || "", role("Chair") || (c.chair_vacant ? "vacant" : ""), role("Vice Chair"),
+        (c.members || []).filter((x) => x.role === "Member").map((x) => byId[x.id]?.name).filter(Boolean).join(", ")].join(" | "));
+    });
+    const centers = state.centers?.centers || [];
+    if (centers.length) {
+      L.push(`\n## SBDC centers (name | city | counties served | legislative districts served | home district | phone)`);
+      centers.forEach((c) => L.push([c.name, c.city, (c.counties || []).join(", "), (c.legislative_districts || []).map((d) => `LD${d}`).join(", "), `LD${c.home_district}`, c.phone || ""].join(" | ")));
+    }
+    const dc = state.districtCenters?.districts;
+    if (dc) {
+      const nm = Object.fromEntries(centers.map((c) => [c.id, c.name]));
+      L.push(`\n## Which SBDC center covers each legislative district (share of the district's area)`);
+      Object.keys(dc).sort((a, b) => a - b).forEach((d) => L.push(`LD${d}: ${dc[d].map((x) => `${nm[x.center] || x.center} (${Math.round(x.share_of_district * 100)}%)`).join(", ")}`));
+    }
+    const tri = Object.fromEntries((state.triage?.bills || []).map((t) => [t.identifier, t]));
+    const sums = state.summaries?.bills || {};
+    const bills = state.bills?.bills || [];
+    if (bills.length) {
+      L.push(`\n## Tracked small-business bills, 2026 session (bill | title | category | outcome | sponsors | plain-language summary)`);
+      bills.forEach((b) => {
+        const t = tri[b.identifier] || {}, s = sums[b.identifier];
+        L.push([b.identifier, b.title, t.category || "", t.status || "", (b.sponsors || []).map((x) => `${x.name}${x.primary ? " (primary)" : ""}`).join(", "),
+          s ? `${s.what} Affects: ${s.who} Why it matters: ${s.why}` : ""].join(" | "));
+      });
+    }
+    if (state.vr?.byMember) {
+      L.push(`\n## Floor votes on tracked bills, per member (name | yes | no | not voting | votes against own party | tracked bills sponsored)`);
+      members.filter((m) => m.status === "active").forEach((m) => {
+        const x = state.vr.byMember[m.id]; if (!x) return;
+        const r = x.records, n = (o) => r.filter((v) => v.option === o).length;
+        L.push([m.name, n("yes"), n("no"), r.length - n("yes") - n("no"), r.filter((v) => v.broke).length, [...new Set(x.sponsored)].join(", ") || "none"].join(" | "));
+      });
+    }
+    return L.join("\n");
+  }
+  const ADV_SYSTEM = `You are the outreach advisor for the Arizona Small Business Development Center (AZ SBDC) network.
+Staff ask you which Arizona legislators or members-elect to contact, about what, and why.
+Rules:
+- Base facts about legislators, committees, bills, votes and SBDC centers only on the reference material provided. Base claims about SBDC's work only on the SBDC documents provided. If the material doesn't say, say that it doesn't.
+- When you recommend people to contact, rank them and give the reason for each: the district overlaps an SBDC center's area, committee jurisdiction or leadership, sponsorship, or recorded votes. Name the SBDC documents or facts that support the outreach.
+- Remember that the 58th Legislature takes office on January 11, 2027. For outreach about 2027, prefer members-elect and flag current members who are departing.
+- Copy contact details only from the reference material. Never invent emails, phone numbers, figures or quotes.
+- Stay nonpartisan and factual. SBDC is federally funded through the SBA, so frame outreach as education about SBDC's work and impact, not lobbying for or against legislation, and suggest checking SBDC policy when a request is near that line.
+- Be concise: lead with the recommendation, then the reasons, then suggested talking points.`;
+
+  function advContents(question) {
+    const parts = [{ text: advDirectoryText() }];
+    if (ADV.docs.length) {
+      parts.push({ text: `\n# SBDC documents (${ADV.docs.length}), provided by AZ SBDC staff` });
+      ADV.docs.forEach((d) => {
+        parts.push({ text: `\n## Document: ${d.name}` });
+        parts.push(d.kind === "pdf" ? { inline_data: { mime_type: "application/pdf", data: d.data } } : { text: d.text });
+      });
+    } else {
+      parts.push({ text: "\n# SBDC documents: none have been added yet." });
+    }
+    parts.push({ text: "\nEnd of reference material." });
+    return [
+      { role: "user", parts },
+      { role: "model", parts: [{ text: "Understood. I'll use this reference material to advise on outreach." }] },
+      ...ADV.history,
+      { role: "user", parts: [{ text: question }] },
+    ];
+  }
+
+  // --- rendering
+  function mdLite(s) {
+    const inline = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/`([^`]+)`/g, "<code>$1</code>");
+    const out = []; let list = null;
+    const close = () => { if (list) { out.push(`</${list}>`); list = null; } };
+    String(s || "").split(/\r?\n/).forEach((line) => {
+      let m;
+      if ((m = line.match(/^\s*[-*•]\s+(.*)/))) { if (list !== "ul") { close(); out.push("<ul>"); list = "ul"; } out.push(`<li>${inline(m[1])}</li>`); }
+      else if ((m = line.match(/^\s*\d+[.)]\s+(.*)/))) { if (list !== "ol") { close(); out.push("<ol>"); list = "ol"; } out.push(`<li>${inline(m[1])}</li>`); }
+      else if ((m = line.match(/^#{1,4}\s+(.*)/))) { close(); out.push(`<h4>${inline(m[1])}</h4>`); }
+      else if (line.trim()) { close(); out.push(`<p>${inline(line)}</p>`); }
+      else close();
+    });
+    close();
+    return out.join("");
+  }
+  function advAddMsg(kind, html) {
+    const div = document.createElement("div");
+    div.className = `adv-msg ${kind}`;
+    div.innerHTML = `<div class="who">${kind === "user" ? "You" : kind === "model" ? "Advisor" : "Problem"}</div>${html}`;
+    $("advChat").appendChild(div);
+    div.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    return div;
+  }
+  function renderAdvisorState() {
+    const key = store.get(ADV.keyName);
+    $("advKeyState").textContent = key ? "Key saved" : "No key yet";
+    $("advKeyState").className = "adv-state " + (key ? "ok" : "bad");
+    if (key && !$("advKey").value) $("advKey").placeholder = "Key saved (paste a new one to replace it)";
+    ADV.dirTokens ||= Math.round(advDirectoryText().length / 4);
+    const tokens = ADV.dirTokens + ADV.docs.reduce((t, d) => t + advDocTokens(d), 0);
+    $("advDocState").textContent = ADV.docs.length ? `${ADV.docs.length} document${ADV.docs.length === 1 ? "" : "s"}, about ${fmtTok(tokens)} tokens of reference with the directory` : "None yet";
+    $("advDocState").className = "adv-state" + (ADV.docs.length ? " ok" : "");
+    $("advDocList").innerHTML = ADV.docs.map((d) => `<li><span class="nm" title="${esc(d.name)}">${esc(d.name)}</span>
+      <span class="meta">${d.kind === "pdf" ? "PDF" : "text"} · ${fmtBytes(advDocBytes(d))} · ~${fmtTok(advDocTokens(d))} tok</span>
+      <button type="button" data-advdel="${esc(d.id)}" title="Remove">Remove</button></li>`).join("");
+    const pdfBytes = ADV.docs.filter((d) => d.kind === "pdf").reduce((t, d) => t + advDocBytes(d), 0);
+    if (pdfBytes > ADV.maxInlineBytes) $("advDocState").textContent += ` (PDFs total ${fmtBytes(pdfBytes)}; keep them under ${fmtBytes(ADV.maxInlineBytes)} or Gemini will refuse the request)`;
+  }
+
+  // --- calling Gemini
+  async function advCall(contents) {
+    const key = store.get(ADV.keyName);
+    if (!key) throw new Error("Add your Gemini API key in step 1 first.");
+    const model = (store.get(ADV.modelName) || $("advModel").value || "gemini-flash-latest").trim();
+    const res = await fetch(ADV.endpoint(model), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: ADV_SYSTEM }] }, contents }),
+    });
+    const body = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const msg = body?.error?.message || `HTTP ${res.status}`;
+      const hint = res.status === 400 && /API key/i.test(msg) ? " Check the key in step 1."
+        : res.status === 403 ? " The key may not have the Gemini API enabled, or it's restricted."
+        : res.status === 404 ? " Check the model name in step 1."
+        : res.status === 429 ? " You've hit the key's rate or quota limit; wait a minute or use a key with billing."
+        : res.status === 413 || /too large|exceeds/i.test(msg) ? " The documents are too large for one request; remove some." : "";
+      throw new Error(msg + hint);
+    }
+    const cand = body.candidates?.[0];
+    const text = (cand?.content?.parts || []).map((p) => p.text || "").join("").trim();
+    if (!text) throw new Error(cand?.finishReason ? `No answer (finish reason: ${cand.finishReason}).` : "Gemini returned an empty answer.");
+    return { text, usage: body.usageMetadata || {}, model: body.modelVersion || model };
+  }
+  async function advAsk(q) {
+    q = q.trim(); if (!q || ADV.busy) return;
+    ADV.busy = true; $("advSend").disabled = true;
+    advAddMsg("user", mdLite(q));
+    const pending = advAddMsg("model", `<p class="thinking">Reading the directory and your documents…</p>`);
+    try {
+      const { text, usage, model } = await advCall(advContents(q));
+      pending.innerHTML = `<div class="who">Advisor</div>${mdLite(text)}`;
+      ADV.history.push({ role: "user", parts: [{ text: q }] }, { role: "model", parts: [{ text }] });
+      const cached = usage.cachedContentTokenCount || 0;
+      $("advUsage").textContent = `${model} · ${fmtTok(usage.promptTokenCount || 0)} in` + (cached ? ` (${fmtTok(cached)} from cache)` : "") + ` · ${fmtTok(usage.candidatesTokenCount || 0)} out`;
+      $("advQ").value = "";
+    } catch (e) {
+      pending.remove();
+      advAddMsg("error", `<p>${esc(e.message || String(e))}</p>`);
+    } finally {
+      ADV.busy = false; $("advSend").disabled = false;
+    }
+  }
+
+  async function advAddFiles(files) {
+    for (const f of files) {
+      try { const d = await advReadFile(f); await advSaveDoc(d); ADV.docs.push(d); }
+      catch (e) { advAddMsg("error", `<p>${esc(f.name)}: ${esc(e.message || String(e))}</p>`); }
+    }
+    if (!ADV.db) advAddMsg("error", "<p>This browser isn't saving documents (private mode?). They'll be used until you close the page.</p>");
+    renderAdvisorState();
+  }
+  async function initAdvisor() {
+    ADV.db = await advOpenDb();
+    await advLoadDocs().catch(() => {});
+    $("advModel").value = store.get(ADV.modelName) || "gemini-flash-latest";
+    $("advRemember").checked = !!(() => { try { return localStorage.getItem(ADV.keyName); } catch { return null; } })();
+    renderAdvisorState();
+    if (store.get(ADV.keyName)) $("advSetup").open = false;
+
+    $("advSaveKey").addEventListener("click", async () => {
+      const k = $("advKey").value.trim(), model = $("advModel").value.trim() || "gemini-flash-latest";
+      if (k) store.set(ADV.keyName, k, $("advRemember").checked);
+      else if (store.get(ADV.keyName)) store.set(ADV.keyName, store.get(ADV.keyName), $("advRemember").checked);
+      store.set(ADV.modelName, model, true);
+      $("advKey").value = "";
+      renderAdvisorState();
+      $("advKeyState").textContent = "Testing…";
+      try {
+        const r = await advCall([{ role: "user", parts: [{ text: "Reply with the single word OK." }] }]);
+        $("advKeyState").textContent = `Key works (${r.model})`; $("advKeyState").className = "adv-state ok";
+      } catch (e) {
+        $("advKeyState").textContent = "Test failed: " + (e.message || e); $("advKeyState").className = "adv-state bad";
+      }
+    });
+    $("advForgetKey").addEventListener("click", () => { store.del(ADV.keyName); $("advKey").value = ""; $("advKey").placeholder = "Paste your Gemini API key"; renderAdvisorState(); });
+    $("advFiles").addEventListener("change", (e) => { advAddFiles([...e.target.files]); e.target.value = ""; });
+    const drop = $("advDrop");
+    ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+    ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+    drop.addEventListener("drop", (e) => advAddFiles([...(e.dataTransfer?.files || [])]));
+    $("advDocList").addEventListener("click", async (e) => {
+      const b = e.target.closest("[data-advdel]"); if (!b) return;
+      await advDeleteDoc(b.dataset.advdel).catch(() => {});
+      ADV.docs = ADV.docs.filter((d) => d.id !== b.dataset.advdel); renderAdvisorState();
+    });
+    $("advExport").addEventListener("click", () => {
+      if (!ADV.docs.length) return advAddMsg("error", "<p>There are no documents to export yet.</p>");
+      const blob = new Blob([JSON.stringify({ format: "sbdc-advisor-documents", version: 1, exported: new Date().toISOString(), docs: ADV.docs })], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = `sbdc-advisor-documents-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    });
+    $("advImport").addEventListener("change", async (e) => {
+      const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+      try {
+        const pack = JSON.parse(await f.text());
+        if (pack.format !== "sbdc-advisor-documents" || !Array.isArray(pack.docs)) throw new Error("not an exported document set");
+        let added = 0;
+        for (const d of pack.docs) {
+          if (!d || !d.id || !d.name || !["pdf", "text"].includes(d.kind) || ADV.docs.some((x) => x.id === d.id)) continue;
+          const clean = { id: String(d.id), name: String(d.name), size: Number(d.size) || 0, added: String(d.added || new Date().toISOString()), kind: d.kind,
+            mime: d.kind === "pdf" ? "application/pdf" : "text/plain", ...(d.kind === "pdf" ? { data: String(d.data || "") } : { text: String(d.text || "") }) };
+          await advSaveDoc(clean); ADV.docs.push(clean); added++;
+        }
+        ADV.docs.sort((a, b) => a.added.localeCompare(b.added) || a.name.localeCompare(b.name));
+        renderAdvisorState();
+        advAddMsg("model", `<p>Imported ${added} document${added === 1 ? "" : "s"}${pack.docs.length - added ? ` (${pack.docs.length - added} already here or unreadable)` : ""}.</p>`);
+      } catch (err) { advAddMsg("error", `<p>Couldn't import ${esc(f.name)}: ${esc(err.message || String(err))}</p>`); }
+    });
+    $("advExamples").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { $("advQ").value = b.textContent; $("advQ").focus(); } });
+    $("advForm").addEventListener("submit", (e) => { e.preventDefault(); advAsk($("advQ").value); });
+    $("advQ").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); advAsk($("advQ").value); } });
+    $("advClear").addEventListener("click", () => { ADV.history = []; $("advChat").innerHTML = ""; $("advUsage").textContent = ""; });
+  }
+
   // ---------------------------------------------------------------- voting records
   const normName = (n) => String(n || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
     .replace(/,?\s+(sr|jr|ii|iii|iv)\.?$/, "").replace(/[^a-z ]/g, "").replace(/\s+/g, " ").trim();
@@ -1219,7 +1657,7 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
     if (vr.member) $("vrDetail").scrollIntoView({ block: "start", behavior: "smooth" });
   }
 
-  const VIEWS = ["members", "districts", "map", "power", "bills", "records", "calendar", "centers", "updates", "leadership"];
+  const VIEWS = ["members", "districts", "map", "power", "bills", "records", "calendar", "centers", "updates", "leadership", "advisor"];
   function showView() {
     const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "members";
     VIEWS.forEach((name) => {
@@ -1318,6 +1756,7 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
     if (state.vr) fillVrFilters();
     else $("vrRows").innerHTML = `<tr><td colspan="9" class="empty">No vote data yet. It appears after the bills refresh runs.</td></tr>`;
     renderRecords();
+    initAdvisor();
     renderComposition(); renderTable(); renderFormer(); renderDistricts(); renderPower(); renderCenters(); renderCalendar(); renderUpdates(); renderCapitol(); renderMap(); fillBillFilters(); renderBills(); renderSources(); renderLeadership();
     wire(); showView();
   }
