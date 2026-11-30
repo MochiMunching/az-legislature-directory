@@ -164,6 +164,10 @@ select { padding: 9px 30px 9px 10px; border: 1px solid var(--line); border-radiu
 .adv-msg .who { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 4px; }
 .adv-msg .thinking { color: var(--muted); font-style: italic; }
 .adv-ask textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--fg); resize: vertical; }
+.adv-model { font: inherit; font-weight: 400; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); max-width: 100%; }
+.adv-model-quick { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.adv-model-quick .adv-model { padding: 5px 8px; font-size: 13px; max-width: 230px; }
+#advModelOtherWrap[hidden] { display: none; }
 .adv-usage { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-left: auto; }
 
 .fds-box { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
@@ -707,7 +711,10 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
         <label class="adv-field">API key
           <input type="password" id="advKey" autocomplete="off" spellcheck="false" placeholder="Paste your Gemini API key"></label>
         <label class="adv-field">Model
-          <input type="text" id="advModel" spellcheck="false" value="gemini-flash-latest"></label>
+          <select id="advModel" class="adv-model"></select></label>
+        <label class="adv-field" id="advModelOtherWrap" hidden>Model name
+          <input type="text" id="advModelOther" spellcheck="false" placeholder="e.g. gemini-2.5-flash"></label>
+        <p class="adv-help" id="advModelNote">If a model says it's busy or over its limit, pick another one here or next to the Ask button. The change takes effect right away.</p>
         <label class="adv-check"><input type="checkbox" id="advRemember"> Remember the key on this device</label>
         <div class="adv-row">
           <button type="button" class="btn" id="advSaveKey">Save and test</button>
@@ -763,6 +770,7 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
       <div class="adv-row">
         <button type="submit" class="btn" id="advSend">Ask</button>
         <button type="button" class="btn ghost" id="advClear">New conversation</button>
+        <label class="adv-model-quick">Model <select id="advModelQuick" class="adv-model" aria-label="Gemini model"></select></label>
         <span class="adv-usage" id="advUsage"></span>
       </div>
     </form>
@@ -1633,11 +1641,56 @@ Rules:
     if (pdfBytes > ADV.maxInlineBytes) $("advDocState").textContent += ` (PDFs total ${fmtBytes(pdfBytes)}; keep them under ${fmtBytes(ADV.maxInlineBytes)} or Gemini will refuse the request)`;
   }
 
+  // --- model choice
+  const ADV_DEFAULT_MODEL = "gemini-flash-latest";
+  const ADV_FALLBACK_MODELS = [
+    ["gemini-flash-latest", "Gemini Flash (latest)"],
+    ["gemini-flash-lite-latest", "Gemini Flash-Lite (latest)"],
+    ["gemini-pro-latest", "Gemini Pro (latest)"],
+    ["gemini-2.5-flash", "Gemini 2.5 Flash"],
+    ["gemini-2.5-flash-lite", "Gemini 2.5 Flash-Lite"],
+    ["gemini-2.5-pro", "Gemini 2.5 Pro"],
+  ];
+  ADV.models = ADV_FALLBACK_MODELS.slice();
+  function advCurrentModel() { return (store.get(ADV.modelName) || ADV_DEFAULT_MODEL).trim(); }
+  function advSetModel(m) { store.set(ADV.modelName, m, true); advFillModels(); }
+  function advFillModels() {
+    const cur = advCurrentModel();
+    const list = ADV.models.some(([id]) => id === cur) ? ADV.models : [[cur, cur], ...ADV.models];
+    const opts = list.map(([id, label]) => `<option value="${esc(id)}" title="${esc(id)}"${id === cur ? " selected" : ""}>${esc(label)}</option>`).join("");
+    $("advModel").innerHTML = opts + `<option value="__other">Other (type a model name)…</option>`;
+    $("advModelQuick").innerHTML = opts;
+    $("advModelOtherWrap").hidden = true;
+  }
+  // Ask Google which models this key can use, so the menus show the real list.
+  async function advLoadModelList() {
+    const key = store.get(ADV.keyName); if (!key) return;
+    try {
+      const out = []; let page = "";
+      do {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000${page ? "&pageToken=" + encodeURIComponent(page) : ""}`, { headers: { "x-goog-api-key": key } });
+        if (!res.ok) return;
+        const body = await res.json();
+        (body.models || []).forEach((m) => {
+          const id = (m.name || "").replace(/^models\//, "");
+          if (!/^gemini/i.test(id) || !(m.supportedGenerationMethods || []).includes("generateContent")) return;
+          if (/embed|tts|image|live|audio|native|robotics|computer-use|aqa/i.test(id)) return;
+          out.push([id, m.displayName || id]);
+        });
+        page = body.nextPageToken || "";
+      } while (page);
+      if (!out.length) return;
+      const rank = (id) => (/-latest$/.test(id) ? 0 : /preview|exp/.test(id) ? 2 : 1);
+      out.sort((a, b) => rank(a[0]) - rank(b[0]) || b[0].localeCompare(a[0], undefined, { numeric: true }));
+      ADV.models = out; advFillModels();
+    } catch { /* keep the built-in list */ }
+  }
+
   // --- calling Gemini
   async function advCall(contents, system = ADV_SYSTEM, generationConfig = null) {
     const key = store.get(ADV.keyName);
     if (!key) throw new Error("Add your Gemini API key in step 1 first.");
-    const model = (store.get(ADV.modelName) || $("advModel").value || "gemini-flash-latest").trim();
+    const model = advCurrentModel();
     const res = await fetch(ADV.endpoint(model), {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },
@@ -1648,8 +1701,9 @@ Rules:
       const msg = body?.error?.message || `HTTP ${res.status}`;
       const hint = res.status === 400 && /API key/i.test(msg) ? " Check the key in step 1."
         : res.status === 403 ? " The key may not have the Gemini API enabled, or it's restricted."
-        : res.status === 404 ? " Check the model name in step 1."
-        : res.status === 429 ? " You've hit the key's rate or quota limit; wait a minute or use a key with billing."
+        : res.status === 404 ? " That model isn't available to this key; pick another from the Model menu."
+        : res.status === 503 || /overloaded|unavailable|high demand/i.test(msg) ? ` ${model} is busy right now. Pick another model from the Model menu and try again.`
+        : res.status === 429 ? ` You've hit this key's limit for ${model}. Each model has its own free-tier limit, so picking another model from the Model menu often works right away.`
         : res.status === 413 || /too large|exceeds/i.test(msg) ? " The documents are too large for one request; remove some." : "";
       throw new Error(msg + hint);
     }
@@ -1697,16 +1751,17 @@ Rules:
     ADV.db = await advOpenDb();
     await advLoadDocs().catch(() => {});
     await fdsLoad().catch(() => {});
-    $("advModel").value = store.get(ADV.modelName) || "gemini-flash-latest";
+    advFillModels(); advLoadModelList();
     $("advRemember").checked = !!(() => { try { return localStorage.getItem(ADV.keyName); } catch { return null; } })();
     renderAdvisorState();
     if (store.get(ADV.keyName)) $("advSetup").open = false;
 
     $("advSaveKey").addEventListener("click", async () => {
-      const k = $("advKey").value.trim(), model = $("advModel").value.trim() || "gemini-flash-latest";
+      const k = $("advKey").value.trim();
       if (k) store.set(ADV.keyName, k, $("advRemember").checked);
       else if (store.get(ADV.keyName)) store.set(ADV.keyName, store.get(ADV.keyName), $("advRemember").checked);
-      store.set(ADV.modelName, model, true);
+      if ($("advModel").value === "__other") advSetModel($("advModelOther").value.trim() || ADV_DEFAULT_MODEL);
+      if (k) advLoadModelList();
       $("advKey").value = "";
       renderAdvisorState();
       $("advKeyState").textContent = "Testing…";
@@ -1717,6 +1772,12 @@ Rules:
         $("advKeyState").textContent = "Test failed: " + (e.message || e); $("advKeyState").className = "adv-state bad";
       }
     });
+    $("advModel").addEventListener("change", (e) => {
+      if (e.target.value === "__other") { $("advModelOtherWrap").hidden = false; $("advModelOther").focus(); return; }
+      advSetModel(e.target.value);
+    });
+    $("advModelOther").addEventListener("change", (e) => { const v = e.target.value.trim(); if (v) advSetModel(v); });
+    $("advModelQuick").addEventListener("change", (e) => advSetModel(e.target.value));
     $("advForgetKey").addEventListener("click", () => { store.del(ADV.keyName); $("advKey").value = ""; $("advKey").placeholder = "Paste your Gemini API key"; renderAdvisorState(); });
     $("advFiles").addEventListener("change", (e) => { advAddFiles([...e.target.files]); e.target.value = ""; });
     const drop = $("advDrop");
@@ -1893,6 +1954,7 @@ Do not guess or add anything the statement doesn't say.`;
               "You extract structured facts from Arizona financial disclosure statements. Output only JSON that matches the schema.",
               { responseMimeType: "application/json", responseSchema: FDS_SCHEMA, temperature: 0 });
           } catch (e) {
+            if (/busy|overloaded|high demand|503/i.test(e.message) && attempt < 3) { txt.textContent = `${advCurrentModel()} is busy; retrying ${f.name} shortly (or pick another model next to the Ask button)…`; await sleep(15000 * (attempt + 1)); continue; }
             if (/rate|quota|429/i.test(e.message) && attempt < 3) { txt.textContent = `Rate limit reached; waiting before retrying ${f.name}…`; await sleep(20000 * (attempt + 1)); continue; }
             throw e;
           }
