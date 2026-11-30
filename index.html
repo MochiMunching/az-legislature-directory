@@ -718,8 +718,9 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
         <p class="adv-help">Add reports, success stories, impact numbers, past outreach notes or anything else about SBDC's work. PDF, Word (.docx), text, Markdown, CSV and JSON files work. Documents are saved in this browser only, and go to Gemini with each question.</p>
         <label class="adv-drop" id="advDrop">
           <input type="file" id="advFiles" multiple accept=".pdf,.docx,.txt,.md,.csv,.json,.html,.htm,application/pdf,text/*">
-          <span>Drop files here or <u>choose files</u></span>
+          <span>Drop files or a folder here, or <u>choose files</u> · <u class="pick-folder" data-folder="advFolder">choose a folder</u></span>
         </label>
+        <input type="file" id="advFolder" webkitdirectory directory multiple hidden>
         <ul class="adv-docs" id="advDocList"></ul>
         <div class="adv-row">
           <button type="button" class="btn ghost" id="advExport">Export document set</button>
@@ -731,8 +732,9 @@ footer .wrap { padding-block: 20px 32px; display: flex; flex-wrap: wrap; gap: 8p
           <p class="adv-help">Each January, save legislators' statements from the Secretary of State's <a href="https://azsos.gov/elections/campaign-finance/officeholder-fds" target="_blank" rel="noopener">Financial Disclosure page</a> into one folder, then drop them all here or in the box above. Statements are recognized by their file names, read once, and turned into a list of reported business ties: businesses owned, business offices held, business income sources and licenses. Newer statements replace older ones. Home property, debts, gifts and household members' names are skipped.</p>
           <label class="adv-drop small" id="fdsDrop">
             <input type="file" id="fdsFiles" multiple accept=".pdf,application/pdf">
-            <span>Drop statements here or <u>choose files</u></span>
+            <span>Drop statements or a folder of them here, or <u>choose files</u> · <u class="pick-folder" data-folder="fdsFolder">choose a folder</u></span>
           </label>
+          <input type="file" id="fdsFolder" webkitdirectory directory multiple hidden>
           <div class="fds-progress" id="fdsProgress" hidden><progress id="fdsBar" max="1" value="0"></progress><span id="fdsProgText"></span><button type="button" class="btn ghost" id="fdsStop">Stop</button></div>
           <ul class="fds-issues" id="fdsIssues"></ul>
           <div class="adv-row">
@@ -1716,7 +1718,8 @@ Rules:
     const drop = $("advDrop");
     ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
     ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
-    drop.addEventListener("drop", (e) => advAddFiles([...(e.dataTransfer?.files || [])]));
+    drop.addEventListener("drop", async (e) => advAddFiles(advKeepSupported(await filesFromDrop(e))));
+    $("advFolder").addEventListener("change", (e) => { const fs = advKeepSupported([...e.target.files]); e.target.value = ""; if (!fs.length) return advAddMsg("error", "<p>That folder has no PDF, Word, or text files in it.</p>"); advAddFiles(fs); });
     $("advDocList").addEventListener("click", async (e) => {
       const b = e.target.closest("[data-advdel]"); if (!b) return;
       await advDeleteDoc(b.dataset.advdel).catch(() => {});
@@ -1979,13 +1982,41 @@ Do not guess or add anything the statement doesn't say.`;
     a.href = URL.createObjectURL(new Blob(["﻿" + out.join("\r\n")], { type: "text/csv" }));
     a.download = "business_background.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
+  // Folder support: picker (webkitdirectory) and dragged folders, walked recursively.
+  const isPdf = (f) => /\.pdf$/i.test(f.name);
+  const ADV_EXT = /\.(pdf|docx|txt|md|csv|json|html?)$/i;
+  function advKeepSupported(files) { return files.filter((f) => ADV_EXT.test(f.name) && !/^~\$|^\./.test(f.name)); }
+  async function filesFromDrop(e) {
+    const dt = e.dataTransfer; if (!dt) return [];
+    const entries = [...(dt.items || [])].map((it) => it.kind === "file" && it.webkitGetAsEntry ? it.webkitGetAsEntry() : null);
+    if (!entries.some((x) => x && x.isDirectory)) return [...(dt.files || [])];
+    const out = [];
+    const fileOf = (en) => new Promise((ok) => en.file(ok, () => ok(null)));
+    const readAll = async (dir) => {
+      const rd = dir.createReader(), all = [];
+      for (;;) { const batch = await new Promise((ok) => rd.readEntries(ok, () => ok([]))); if (!batch.length) break; all.push(...batch); }
+      return all;
+    };
+    const walk = async (en) => {
+      if (!en) return;
+      if (en.isFile) { const f = await fileOf(en); if (f) out.push(f); }
+      else if (en.isDirectory) { for (const c of await readAll(en)) await walk(c); }
+    };
+    for (const en of entries) await walk(en);
+    return out;
+  }
+  document.addEventListener("click", (e) => {
+    const u = e.target.closest(".pick-folder"); if (!u) return;
+    e.preventDefault(); e.stopPropagation(); $(u.dataset.folder).click();
+  }, true);
   function initFds() {
     renderFds();
     $("fdsFiles").addEventListener("change", (e) => { const fs = [...e.target.files]; e.target.value = ""; fdsProcess(fs); });
     const drop = $("fdsDrop");
     ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); e.stopPropagation(); drop.classList.add("over"); }));
     ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); e.stopPropagation(); drop.classList.remove("over"); }));
-    drop.addEventListener("drop", (e) => fdsProcess([...(e.dataTransfer?.files || [])].filter((f) => /\.pdf$/i.test(f.name))));
+    drop.addEventListener("drop", async (e) => { const fs = (await filesFromDrop(e)).filter(isPdf); if (!fs.length) return advAddMsg("error", "<p>No PDF files found in what was dropped.</p>"); fdsProcess(fs); });
+    $("fdsFolder").addEventListener("change", (e) => { const fs = [...e.target.files].filter(isPdf); e.target.value = ""; if (!fs.length) return advAddMsg("error", "<p>That folder has no PDF files in it.</p>"); fdsProcess(fs); });
     $("fdsStop").addEventListener("click", () => { ADV.fdsStop = true; $("fdsProgText").textContent = "Stopping after this statement…"; });
     $("fdsView").addEventListener("click", () => { const t = $("fdsTable"); t.hidden = !t.hidden; $("fdsView").textContent = t.hidden ? "Show business ties" : "Hide business ties"; if (!t.hidden) renderFdsTable(); });
     $("fdsCsv").addEventListener("click", () => { if (!Object.keys(fdsLatest()).length) return advAddMsg("error", "<p>No statements have been read yet.</p>"); fdsCsv(); });
