@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-01",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-11-29",
-      "last_ok": "2026-11-29"
+      "checked": "2026-12-01",
+      "last_ok": "2026-12-01"
     },
     {
       "id": "azmirror",
@@ -17,17 +17,17 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-11-29",
-      "last_ok": "2026-11-29"
+      "checked": "2026-12-01",
+      "last_ok": "2026-12-01"
     },
     {
       "id": "chamber",
       "name": "Chamber Business News",
       "url": "https://chamberbusinessnews.com",
       "ok": true,
-      "count": 9,
-      "checked": "2026-11-29",
-      "last_ok": "2026-11-29"
+      "count": 8,
+      "checked": "2026-12-01",
+      "last_ok": "2026-12-01"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-11-29",
-      "last_ok": "2026-11-29"
+      "checked": "2026-12-01",
+      "last_ok": "2026-12-01"
     },
     {
       "id": "bills",
@@ -44,11 +44,21 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-11-29",
-      "last_ok": "2026-11-29"
+      "checked": "2026-12-01",
+      "last_ok": "2026-12-01"
     }
   ],
   "items": [
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-11-30",
+      "title": "Reproductive health providers say workforce shortage worsened by abortion bans",
+      "url": "https://azmirror.com/2026/11/30/repub/reproductive-health-providers-say-workforce-shortage-worsened-by-abortion-bans/",
+      "summary": "Reproductive health providers around the country say state abortion bans and federal policy changes have exacerbated workforce shortages, according to a new report. Too few workers, especially in rural areas, as well as difficulty retaining",
+      "bills": []
+    },
     {
       "source": "news",
       "source_name": "Arizona Mirror",
@@ -224,16 +234,6 @@
       "bills": []
     },
     {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-11-10",
-      "title": "Here’s what we know about Democrats’ election agenda now that they are in power",
-      "url": "https://azmirror.com/2026/11/10/heres-what-we-know-about-democrats-election-agenda-now-that-they-are-in-power/",
-      "summary": "For decades, Arizona’s election and voting policies have been shaped largely by Republicans. After Democrats’ earth-shattering wins in the 2026 election, that’s about to change. Democrats have flipped the Arizona Legislature, with control o",
-      "bills": []
-    },
-    {
       "source": "governor",
       "source_name": "Governor's Office",
       "date": "2026-11-02",
@@ -374,16 +374,6 @@
       "title": "Resolution Copper project on track after Ninth Circuit decision",
       "url": "https://chamberbusinessnews.com/2026/10/02/resolution-copper-project-on-track-after-ninth-circuit-decision/?utm_source=rss&utm_medium=rss&utm_campaign=resolution-copper-project-on-track-after-ninth-circuit-decision",
       "summary": "A federal appeals court has left in place a ruling allowing the land exchange tied to the Resolution Copper project to move forward, rejecting a request to reconsider the case. The Sept. 29 decision means the Ninth Circuit will not rehear t",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Chamber Business News",
-      "feed": "chamber",
-      "date": "2026-10-01",
-      "title": "Arizona appeals court upholds rejection of Marana data center referenda",
-      "url": "https://chamberbusinessnews.com/2026/10/01/arizona-appeals-court-upholds-rejection-of-marana-data-center-referenda/?utm_source=rss&utm_medium=rss&utm_campaign=arizona-appeals-court-upholds-rejection-of-marana-data-center-referenda",
-      "summary": "The Arizona Court of Appeals, Division Two has upheld the rejection of two referendum petitions challenging zoning approvals for a proposed Marana data center project, ruling that the petitions failed to meet Arizona’s strict legal requirem",
       "bills": []
     }
   ]
