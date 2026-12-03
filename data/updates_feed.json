@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-02",
-      "last_ok": "2026-12-02"
+      "checked": "2026-12-03",
+      "last_ok": "2026-12-03"
     },
     {
       "id": "azmirror",
@@ -17,17 +17,17 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-02",
-      "last_ok": "2026-12-02"
+      "checked": "2026-12-03",
+      "last_ok": "2026-12-03"
     },
     {
       "id": "chamber",
       "name": "Chamber Business News",
       "url": "https://chamberbusinessnews.com",
       "ok": true,
-      "count": 7,
-      "checked": "2026-12-02",
-      "last_ok": "2026-12-02"
+      "count": 8,
+      "checked": "2026-12-03",
+      "last_ok": "2026-12-03"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-02",
-      "last_ok": "2026-12-02"
+      "checked": "2026-12-03",
+      "last_ok": "2026-12-03"
     },
     {
       "id": "bills",
@@ -44,11 +44,31 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-02",
-      "last_ok": "2026-12-02"
+      "checked": "2026-12-03",
+      "last_ok": "2026-12-03"
     }
   ],
   "items": [
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-02",
+      "title": "In a historic first, US population could shrink this year",
+      "url": "https://azmirror.com/2026/12/02/repub/in-a-historic-first-us-population-could-shrink-this-year/",
+      "summary": "U.S. population could fall this year for the first time in the nation’s history and continue dropping until 2028, putting a damper on economic growth, according to a Brookings Institution report released Tuesday. Lower immigration will cut ",
+      "bills": []
+    },
+    {
+      "source": "news",
+      "source_name": "Chamber Business News",
+      "feed": "chamber",
+      "date": "2026-12-02",
+      "title": "Grand Canyon University’s new law school to expand Arizona’s legal talent pipeline",
+      "url": "https://chamberbusinessnews.com/2026/12/02/grand-canyon-universitys-new-law-school-to-expand-arizonas-legal-talent-pipeline/?utm_source=rss&utm_medium=rss&utm_campaign=grand-canyon-universitys-new-law-school-to-expand-arizonas-legal-talent-pipeline",
+      "summary": "Grand Canyon University is poised to expand opportunities for aspiring attorneys and help meet Arizona’s growing demand for legal services following a landmark decision by the Arizona Supreme Court to approve the university’s new College of",
+      "bills": []
+    },
     {
       "source": "governor",
       "source_name": "Governor's Office",
@@ -229,16 +249,6 @@
       "title": "Veteran-owned defense manufacturer expands Mesa operations to meet growing military power demands",
       "url": "https://chamberbusinessnews.com/2026/11/11/veteran-owned-defense-manufacturer-expands-mesa-operations-to-meet-growing-military-power-demands/?utm_source=rss&utm_medium=rss&utm_campaign=veteran-owned-defense-manufacturer-expands-mesa-operations-to-meet-growing-military-power-demands",
       "summary": "An Arizona-based defense technology manufacturer is expanding its operations in Mesa as the U.S. military’s growing reliance on drones, artificial intelligence and other advanced battlefield systems drives demand for reliable, portable powe",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-11-10",
-      "title": "Arizona’s ‘new chapter’: Katie Hobbs celebrates a Democratic trifecta in Arizona",
-      "url": "https://azmirror.com/2026/11/10/arizonas-new-chapter-katie-hobbs-celebrates-a-democratic-trifecta-in-arizona/",
-      "summary": "Flanked by signs reading “trifecta together” and “the people’s majority,” Gov. Katie Hobbs vowed to deliver results for Arizonans now that voters have awarded her party control of state government. During a Tuesday morning news conference, ",
       "bills": []
     },
     {
