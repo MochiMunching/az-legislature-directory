@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-03",
-      "last_ok": "2026-12-03"
+      "checked": "2026-12-04",
+      "last_ok": "2026-12-04"
     },
     {
       "id": "azmirror",
@@ -17,8 +17,8 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-03",
-      "last_ok": "2026-12-03"
+      "checked": "2026-12-04",
+      "last_ok": "2026-12-04"
     },
     {
       "id": "chamber",
@@ -26,8 +26,8 @@
       "url": "https://chamberbusinessnews.com",
       "ok": true,
       "count": 8,
-      "checked": "2026-12-03",
-      "last_ok": "2026-12-03"
+      "checked": "2026-12-04",
+      "last_ok": "2026-12-04"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-03",
-      "last_ok": "2026-12-03"
+      "checked": "2026-12-04",
+      "last_ok": "2026-12-04"
     },
     {
       "id": "bills",
@@ -44,11 +44,31 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-03",
-      "last_ok": "2026-12-03"
+      "checked": "2026-12-04",
+      "last_ok": "2026-12-04"
     }
   ],
   "items": [
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-04",
+      "title": "Hoffman loses bid to block subpoena in Clean Elections probe, but can refile",
+      "url": "https://azmirror.com/2026/12/04/hoffman-loses-bid-to-block-subpoena-in-clean-elections-probe-but-can-refile/",
+      "summary": "A federal judge has dismissed Republican state Sen. Jake Hoffman’s lawsuit claiming a subpoena sent to him by regulators who oversee Arizona’s public campaign finance system unconstitutionally asked him to disclose information on his politi",
+      "bills": []
+    },
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-03",
+      "title": "New federal definition of ‘ultra-processed’ food could reshape nutrition policy and regulation",
+      "url": "https://azmirror.com/2026/12/03/repub/new-federal-definition-of-ultra-processed-food-could-reshape-nutrition-policy-and-regulation/",
+      "summary": "The Trump administration proposed the first federal definition for ultra-processed foods on Wednesday, meeting a long-standing goal of U.S. Health and Human Services Secretary Robert F. Kennedy Jr. and his Make America Healthy Again movemen",
+      "bills": []
+    },
     {
       "source": "news",
       "source_name": "Arizona Mirror",
@@ -220,26 +240,6 @@
       "title": "Governor Katie Hobbs Announces Chief Of Staff Transition, Appoints Chief Legal Officer Kori Lorick as Chief of Staff",
       "url": "https://azgovernor.gov/office-arizona-governor/news/2026/11/governor-katie-hobbs-announces-chief-staff-transition-appoints",
       "feed": "governor"
-    },
-    {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-11-12",
-      "title": "Hobbs chief of staff to leave administration, former state elections director to replace him",
-      "url": "https://azmirror.com/2026/11/12/hobbs-chief-of-staff-to-leave-administration-former-state-elections-director-to-replace-him/",
-      "summary": "Arizona Gov. Katie Hobbs’ Chief of Staff Chad Campbell announced Thursday that he will resign from the administration at the end of November. Campbell, a one-time Democratic leader of the Arizona House of Representatives, has been Hobbs’ ch",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-11-11",
-      "title": "Arizona Democrats’ sweep gives them room to govern — and reasons for caution",
-      "url": "https://azmirror.com/2026/11/11/arizona-democrats-sweep-gives-them-room-to-govern-and-reasons-for-caution/",
-      "summary": "At the start of next year, Arizona Democrats will have the kind of power they haven’t seen in the Grand Canyon State since the Baby Boom. In the midterm election, Democrats won majorities in both chambers of the state legislature for the fi",
-      "bills": []
     },
     {
       "source": "news",
