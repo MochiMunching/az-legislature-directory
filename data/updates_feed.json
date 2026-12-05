@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-04",
-      "last_ok": "2026-12-04"
+      "checked": "2026-12-05",
+      "last_ok": "2026-12-05"
     },
     {
       "id": "azmirror",
@@ -17,17 +17,17 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-04",
-      "last_ok": "2026-12-04"
+      "checked": "2026-12-05",
+      "last_ok": "2026-12-05"
     },
     {
       "id": "chamber",
       "name": "Chamber Business News",
       "url": "https://chamberbusinessnews.com",
       "ok": true,
-      "count": 8,
-      "checked": "2026-12-04",
-      "last_ok": "2026-12-04"
+      "count": 7,
+      "checked": "2026-12-05",
+      "last_ok": "2026-12-05"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-04",
-      "last_ok": "2026-12-04"
+      "checked": "2026-12-05",
+      "last_ok": "2026-12-05"
     },
     {
       "id": "bills",
@@ -44,11 +44,21 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-04",
-      "last_ok": "2026-12-04"
+      "checked": "2026-12-05",
+      "last_ok": "2026-12-05"
     }
   ],
   "items": [
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-05",
+      "title": "Trump celebrates Arizona chip boom, claiming credit the CHIPS Act earned",
+      "url": "https://azmirror.com/2026/12/04/trump-celebrates-arizona-chip-boom-claiming-credit-the-chips-act-earned/",
+      "summary": "A day after a congressional committee grilled Nvidia CEO Jensen Huang over whether his extramarital affair with a suspected Chinese spy jeopardized national security, President Donald Trump flew to Phoenix to celebrate the expansion of a Ta",
+      "bills": []
+    },
     {
       "source": "news",
       "source_name": "Arizona Mirror",
@@ -224,16 +234,6 @@
       "bills": []
     },
     {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-11-13",
-      "title": "Collections are coming for millions of student loans in default",
-      "url": "https://azmirror.com/2026/11/13/repub/collections-are-coming-for-millions-of-student-loans-in-default/",
-      "summary": "A long-postponed reckoning could be coming soon for millions of student loan borrowers who are now faced with garnished wages and seized tax refunds as soon as next year. Since pandemic forbearance finally expired last year, more than 9 mil",
-      "bills": []
-    },
-    {
       "source": "governor",
       "source_name": "Governor's Office",
       "date": "2026-11-12",
@@ -364,16 +364,6 @@
       "title": "Zeldin announces EPA proposal to support cleaner air and business growth in Arizona",
       "url": "https://chamberbusinessnews.com/2026/10/07/zeldin-announces-epa-proposal-to-support-cleaner-air-and-business-growth-in-arizona/?utm_source=rss&utm_medium=rss&utm_campaign=zeldin-announces-epa-proposal-to-support-cleaner-air-and-business-growth-in-arizona",
       "summary": "EPA Administrator Lee Zeldin visited Arizona Tuesday to announce proposed approval of Maricopa County Rule 204, an emissions-reduction program intended to help businesses invest and expand while improving air quality. The announcement follo",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Chamber Business News",
-      "feed": "chamber",
-      "date": "2026-10-05",
-      "title": "Arizona’s National Civics Bee representative heads to Washington with preparation, persistence and state pride",
-      "url": "https://chamberbusinessnews.com/2026/10/05/arizonas-national-civics-bee-representative-heads-to-washington-with-preparation-persistence-and-state-pride/?utm_source=rss&utm_medium=rss&utm_campaign=arizonas-national-civics-bee-representative-heads-to-washington-with-preparation-persistence-and-state-pride",
-      "summary": "Arizona has a champion headed to Washington, D.C., and he’s bringing three years of preparation, a passion for civics and a few ideas about making housing more affordable. Shaurya Arora, Arizona’s state Civics Bee champion, will represent t",
       "bills": []
     }
   ]
