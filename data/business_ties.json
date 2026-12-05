@@ -1,0 +1,3487 @@
+{
+ "built": "2026-12-04",
+ "source": "https://azsos.gov/elections/campaign-finance/officeholder-fds",
+ "statement_years": [
+  2025
+ ],
+ "note": "Read by machine from legislators' own financial disclosure statements (A.R.S. 38-542). Staff background only; verify against the original statement before relying on it.",
+ "records": [
+  {
+   "id": "e0a1ac4ff9721fed122af797b8ee5cb17371289aedaeae6d288c50c4d23b3e7f",
+   "file": "abeytia-anna-24227-28325.pdf",
+   "member_key": "m:2366",
+   "name": "Anna Abeytia",
+   "chamber": "H",
+   "district": 24,
+   "filer_name": "Anna Lynn Abeytia",
+   "office": "State Representative - District No. 24",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "ownership",
+     "business": "Abeytia Consulting",
+     "description": "controlled business: Political Consulting",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "33e44845efbd622719d2f41ef920b35eb58decdc73552f25b0962a25ae535ea1",
+   "file": "aguilar-cesar-24482-28613.pdf",
+   "member_key": "m:2293",
+   "name": "Cesar Aguilar",
+   "chamber": "H",
+   "district": 26,
+   "filer_name": "Cesar Aguilar",
+   "office": "State Representative - District No. 26",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "office_role",
+     "business": "The Arizona Students' Association",
+     "description": "Finance Director",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Cloud Cover Streets",
+     "description": "Board Member",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "A1 Insulation Mechanical, LLC",
+     "description": "dependent business: Mechanical Insulation",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "d87b8922570dfaad7d6916c55da319c28dbd0693f4c72f1d9caa462b383e1931",
+   "file": "allen-sylviatenney-24863-30202.pdf",
+   "member_key": "m:2419",
+   "name": "Sylvia Allen",
+   "chamber": "H",
+   "district": 7,
+   "filer_name": "Sylvia Tenney Allen",
+   "office": "State Representative - District No. 7",
+   "year": 2025,
+   "none_reported": true,
+   "entries": []
+  },
+  {
+   "id": "0ca87b63d3bc3e11bf41b206adfa143100ba2cc96b5d343c51648a9f65b58293",
+   "file": "alston-lela-24340-28445.pdf",
+   "member_key": "m:2371",
+   "name": "Lela Alston",
+   "chamber": "S",
+   "district": 5,
+   "filer_name": "Lela Alston",
+   "office": "State Senator - District No. 5",
+   "year": 2025,
+   "none_reported": true,
+   "entries": []
+  },
+  {
+   "id": "173f7b500ea8dfe11452debb1900188fddd808cbc5d9122c200aca4997c785ff",
+   "file": "angius-hildy-24701-28902.pdf",
+   "member_key": "m:2373",
+   "name": "Hildy Angius",
+   "chamber": "S",
+   "district": 30,
+   "filer_name": "Hildy Angius",
+   "office": "State Senator - District No. 30",
+   "year": 2025,
+   "none_reported": true,
+   "entries": []
+  },
+  {
+   "id": "64609bfbc05fa47f751baef83f693c3fad32a253411c4221bccd3555f9223032",
+   "file": "austin-lorena-24710-28910.pdf",
+   "member_key": "m:2343",
+   "name": "Lorena Austin",
+   "chamber": "H",
+   "district": 9,
+   "filer_name": "Lorena Austin",
+   "office": "State Representative - District No. 9",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "ownership",
+     "business": "Machete, LLC",
+     "description": "controlled business: Office space",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Altos Agency, LLC",
+     "description": "controlled business: Consulting",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "562aa0fabea75f54739c229d521d062dd6d7ca0c84059499862d07dd45d4e4ae",
+   "file": "biasiucci-leo-24397-28838.pdf",
+   "member_key": "m:2294",
+   "name": "Leo Biasiucci",
+   "chamber": "H",
+   "district": 30,
+   "filer_name": "Leo Biasiucci",
+   "office": "State Representative - District No. 30",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "Business License",
+     "description": "issued by City of Lake Havasu City",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Nursing License",
+     "description": "issued by Arizona Department of Nursing",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Mohave Traffic Survival School LLC",
+     "description": "Traffic School",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Telos Ventures Partners LLC",
+     "description": "business name",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "TAYLEO LLC",
+     "description": "Real Estate Investment",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "2bfac30e488f3d16a0f81f29d356ec2938d874eedf6dfb9908d194a5d5884b5c",
+   "file": "blackman-walter-24695-28893.pdf",
+   "member_key": "m:2356",
+   "name": "Walt Blackman",
+   "chamber": "H",
+   "district": 7,
+   "filer_name": "Walter \"Walt\" Blackman",
+   "office": "State Representative - District No. 7",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "L.Med",
+     "description": "issued by National",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "WB Consulting LLC.",
+     "description": "CEO & Founder",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "WB Consults LLC",
+     "description": "controlled business: Mediation",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "ef57afffc4f3960496cf1714bbe7caac602f1570295bd7adc366eb5c594e18ff",
+   "file": "blattman-seth-24689-28900.pdf",
+   "member_key": "m:2295",
+   "name": "Seth Blattman",
+   "chamber": "H",
+   "district": 9,
+   "filer_name": "Seth Blattman",
+   "office": "State Representative - District No. 9",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "office_role",
+     "business": "Home Furniture Factory",
+     "description": "Shareholder",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Oakarizona Wallbed",
+     "description": "Shareholder",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Home Furniture Factory",
+     "description": "business name",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Oakarizona Wallbed",
+     "description": "business name",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "b459569c4b90b8e184c000fa671b6f347251b626e75ce15d664240ae17d96011",
+   "file": "bliss-selina-24585-28854.pdf",
+   "member_key": "m:2296",
+   "name": "Selina Bliss",
+   "chamber": "H",
+   "district": 1,
+   "filer_name": "Selina Bliss",
+   "office": "State Representative - District No. 1",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "Registered Nurse",
+     "description": "issued by Arizona State Board of Nursing",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Emergency Medical Technician",
+     "description": "issued by Arizona Department of Health Services",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "f997bc8ea4e59055d208530ab21a8ea7bf38c0ea5f3a278ff6cb861f699ee482",
+   "file": "bolick-shawnna-24822-29733.pdf",
+   "member_key": "m:2400",
+   "name": "Shawnna Bolick",
+   "chamber": "S",
+   "district": 2,
+   "filer_name": "Shawnna Bolick",
+   "office": "State Senator - District No. 2",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Committee of 25",
+     "description": "Social club; lecture",
+     "who": "household member"
+    },
+    {
+     "type": "income_source",
+     "business": "John F. Kennedy School of Government",
+     "description": "university; lectures",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "State Bar Professional license",
+     "description": "issued by AZ, CA, and Washington, DC",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Arizonans for Government Efficiency",
+     "description": "Founder",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "0254bcd7dff5a855853e1016c82bbfd3be74d3e0b94d2cfc46dbdef3dd26339a",
+   "file": "bravo-flavio-24282-28385.pdf",
+   "member_key": "m:2399",
+   "name": "Flavio Bravo",
+   "chamber": "S",
+   "district": 26,
+   "filer_name": "Flavio Bravo",
+   "office": "State Senator - District No. 26",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Cavco Industries, Inc.",
+     "description": "Builder of Manufactured and Modular Homes; Program Management",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Open Hearts Family Wellness",
+     "description": "Board of Directors (Board service concluded October 2025)",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Kino Border Initiative",
+     "description": "Board of Directors",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Arizona Democratic Legislative Campaign Committee",
+     "description": "Board Member (Board service concluded April 2025)",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "d098b0f0c0e36607966790e58ea3324d43dbb7b23d06d7a2aae079f9c575a52d",
+   "file": "carbone-michael-24570-28719.pdf",
+   "member_key": "m:2298",
+   "name": "Michael Carbone",
+   "chamber": "H",
+   "district": 25,
+   "filer_name": "Michael Carbone",
+   "office": "State Representative - District No. 25",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "The Menta Education Group",
+     "description": "Education; K-",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "Real Estate Broker",
+     "description": "issued by Arizona Department of Real Estate",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Carbone Group Inc.",
+     "description": "held by Corporate Commission, issued by Corporate Commission",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Teaching Certification",
+     "description": "issued by Arizona Department of Education",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Carbone Group Inc.",
+     "description": "President",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Carbone Group Inc.",
+     "description": "controlled business: Consulting",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Michael Carbone",
+     "description": "controlled business: Real Estate",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "b4849c36d1eb81935dd4807b1ae00b6dc59af4689354fc13ab9442b6c9b3c1db",
+   "file": "carroll-frank-24571-28720.pdf",
+   "member_key": "m:2375",
+   "name": "Frank Carroll",
+   "chamber": "S",
+   "district": 28,
+   "filer_name": "Frank Carroll",
+   "office": "State Senator - District No. 28",
+   "year": 2025,
+   "none_reported": true,
+   "entries": []
+  },
+  {
+   "id": "080d6cc6aa20455b8bed7340410711fb4d96682c2be312ca3255a56ff5717e81",
+   "file": "carter-neal-24365-28466.pdf",
+   "member_key": "m:2297",
+   "name": "Neal Carter",
+   "chamber": "H",
+   "district": 15,
+   "filer_name": "Neal Carter",
+   "office": "State Representative - District No. 15",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Haystack",
+     "description": "Legal staffing agency; hourly employee-attorney services",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "Airbnb",
+     "description": "Online short-term rental provider",
+     "who": "household member"
+    },
+    {
+     "type": "income_source",
+     "business": "Kolodin Law Group, PLLC",
+     "description": "Law Firm; Employee - Lawyer",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "Beacon Hill Solutions Group, LLC",
+     "description": "Legal Staffing Agency; Employee - Lawyer",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "Robert Half, Inc.",
+     "description": "Legal Staffing Agency; Employee - Lawyer",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "License to practice law",
+     "description": "issued by New York",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Neal Carter, Esq.",
+     "description": "controlled business: Wills and Trusts",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "San Jose Realty, LLC",
+     "description": "controlled business: Manages my rental houses",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "8117581ed99cac18cc54b0fb894b2ae4cd698e71187a13cbc761040a104fd1d4",
+   "file": "carter-pamela-24237-28334.pdf",
+   "member_key": "m:2354",
+   "name": "Pamela Carter",
+   "chamber": "H",
+   "district": 4,
+   "filer_name": "Pamela Carter",
+   "office": "State Representative - District No. 4",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "office_role",
+     "business": "Creative Geniius Media NPO",
+     "description": "President",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "409 Investments LLC.",
+     "description": "Manager",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "409 Investments, L.L.C.",
+     "description": "controlled and dependent business: Investment",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "4016431c1807ae1d5b2dee758bf08461f47a41a072de02792d3d2ce3ffd7d110",
+   "file": "cavero-junelle-24694-28892.pdf",
+   "member_key": "m:2351",
+   "name": "Junelle Cavero",
+   "chamber": "H",
+   "district": 11,
+   "filer_name": "Junelle Cavero",
+   "office": "State Representative - District No. 11",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "H Code Media",
+     "description": "Digital Media; Advisor",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "Phoenix Committee on Foreign Relations",
+     "description": "House International Trade Committee to Guatemala, Costa Rica, Australia, Indonesia and Philippines; International Trade and Development",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Blue Knot Strategies",
+     "description": "Owner",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Junior League of Phoenix",
+     "description": "Active Member",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "My Code Media",
+     "description": "Head of Political",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Mundial Media",
+     "description": "Head of Political",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Blue Knot Strategies",
+     "description": "dependent business: Grant Writing Services, Business Development, Constituency Outreach, Event Management, Political Consulting",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "c2f08a7d8ef4c7134b976bfa55ec09059ba7aa4b54c8115810f3a1ce4220d334",
+   "file": "connolly-janeen-24515-28657.pdf",
+   "member_key": "m:2357",
+   "name": "Janeen Connolly",
+   "chamber": "H",
+   "district": 8,
+   "filer_name": "Janeen Connolly",
+   "office": "State Representative - District No. 8",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Airbnb",
+     "description": "Home share / Short Term Rental Organization",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "5206efa60f061f33f51bf9d35b664ed2c10f6d5dd46e746170aaf427cc46bdbe",
+   "file": "chaviracontreras-lupe-24620-28897.pdf",
+   "member_key": "m:2301",
+   "name": "Lupe Contreras",
+   "chamber": "H",
+   "district": 22,
+   "filer_name": "Lupe Chavira Contreras",
+   "office": "State Representative - District No. 22",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Pomerory & Associates",
+     "description": "Insurance; Director of New Business",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "b942677d9351cb072daa5aa39391240f40fcc26fdcf735af81aea850696a5bc9",
+   "file": "contreras-patricia-24642-28812.pdf",
+   "member_key": "m:2302",
+   "name": "Patty Contreras",
+   "chamber": "H",
+   "district": 12,
+   "filer_name": "Patricia \"Patty\" Contreras",
+   "office": "State Representative - District No. 12",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "Licensed Massage Therapist",
+     "description": "issued by Arizona",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "17c9de9242e6a0727419759d94f301226dbce7141054cf6d2e0109d0144528fa",
+   "file": "crews-quanta-24664-28840.pdf",
+   "member_key": "m:2345",
+   "name": "Quantá Crews",
+   "chamber": "H",
+   "district": 26,
+   "filer_name": "Quantá Crews",
+   "office": "State Representative - District No. 26",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Black Phoenix Organizing Collective",
+     "description": "Community Education Services",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "Strategic Asset Services",
+     "description": "Real Estate Services; Property Inspector",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Certified Residential Appraiser",
+     "description": "issued by Arizona Department of Financial Institutions",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Level II Property Appraiser",
+     "description": "issued by Arizona Department of Revenue",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Inspection Quests",
+     "description": "controlled business: Real Estate",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "968cfa2fe53c2e1321b9a7d69c14cb0157f1b0ec9b29e4606a126d007a21df76",
+   "file": "diaz-eva-24240-28336.pdf",
+   "member_key": "m:2376",
+   "name": "Eva Diaz",
+   "chamber": "S",
+   "district": 22,
+   "filer_name": "Eva Diaz",
+   "office": "State Senator - District No. 22",
+   "year": 2025,
+   "none_reported": true,
+   "entries": []
+  },
+  {
+   "id": "f437b9c755cdaea21a0da21aff7246d99fda694df0418c706a422826f71d7421",
+   "file": "diaz-lupe-24347-28460.pdf",
+   "member_key": "m:2304",
+   "name": "Lupe Diaz",
+   "chamber": "H",
+   "district": 19,
+   "filer_name": "Lupe Diaz",
+   "office": "State Representative - District No. 19",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Grace Christian Center Inc",
+     "description": "Religious; Pastor and Religious Services",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Grace Christian Inc",
+     "description": "President",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "8a151f1d61948e30793267127985b8e1243def28575e8d2ef563f98d61a4f348",
+   "file": "dunn-timothy-24652-28824.pdf",
+   "member_key": "m:2388",
+   "name": "Timothy \"Tim\" Dunn",
+   "chamber": "S",
+   "district": 25,
+   "filer_name": "Timothy \"Tim\" Dunn",
+   "office": "State Senator - District No. 25",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Dunn Grain Co. INC",
+     "description": "Agriculture seed and product wholesale; Accounting and reporting",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "City Business License",
+     "description": "held by Sundance Clips LLC, issued by City Of Goodyear",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Certified Public Accountant",
+     "description": "issued by Az. State Board of Accounting",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Dunn Farms Food Distributing LLC.",
+     "description": "Managing Members",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Dunn Grain Co. Inc.",
+     "description": "Vice President Secretary",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Dunn Property Holdings LLC.",
+     "description": "Managing Members",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Sundance Clips LLC.",
+     "description": "Managing Members",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Tim Dunn Farms Inc.",
+     "description": "Vice President Secretary",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Yuma Clips LLC.",
+     "description": "Managing Members",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Upstream Development",
+     "description": "President",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Champion Church",
+     "description": "Treasurer",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Tim Dunn Farms Inc.",
+     "description": "controlled business: Agricultue Production",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Sundance Clips LLC",
+     "description": "Holding and Operating Company of 2 SportClips franchise",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Yuma Clips LLC.",
+     "description": "Holding and Operating Company of 2 SportClips franchise",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Yuma Clips Management LLC.",
+     "description": "controlled business: Overheaad and advertising costs for own business",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Dunn Farms Food Distributing LLC.",
+     "description": "controlled business: Spices and Sauce BBQ Services",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Dunn Grain Co. INC",
+     "description": "controlled business: Agriculture seed and food production and sales",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Dunn Property Holdings LLC.",
+     "description": "controlled business: Rental Agriculture Property",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Upstream Development",
+     "description": "controlled business: Seed Varietal development",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "6794d90cc45b7777ea8da2b2d3743e6be1814b01c9b316dbd1011ada10dfa8c9",
+   "file": "epstein-denisemitzi-24708-28907.pdf",
+   "member_key": "m:2377",
+   "name": "Denise “Mitzi” Epstein",
+   "chamber": "S",
+   "district": 12,
+   "filer_name": "Denise \"Mitzi\" Epstein",
+   "office": "State Senator - District No. 12",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "office_role",
+     "business": "Custom Language Training, LLC",
+     "description": "President / owner",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Custom Language Training, LLC",
+     "description": "controlled and dependent business: communications consulting",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "057cf76188e001492d28a85fa18cc0b201d291004c50ddac740c07f3a830bf69",
+   "file": "farnsworth-david-24700-28901.pdf",
+   "member_key": "m:2378",
+   "name": "David C. Farnsworth",
+   "chamber": "S",
+   "district": 10,
+   "filer_name": "David Farnsworth",
+   "office": "State Senator - District No. 10",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "Real Estate Sales",
+     "description": "issued by AZ Department of Real Estate",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Farnsworth and Associates",
+     "description": "Sole Proprietor",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Farnsworth and Associates",
+     "description": "controlled business: Real Estate Management",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "054934e3b45afcd9c8993d0d67fe89ffdaecc044e287f1682ebdc9ad49f63e90",
+   "file": "fernandez-brian-24301-28740.pdf",
+   "member_key": "m:2379",
+   "name": "Brian Fernandez",
+   "chamber": "S",
+   "district": 23,
+   "filer_name": "Brian Fernandez",
+   "office": "State Senator - District No. 23",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "office_role",
+     "business": "Yuma Community Food Bank",
+     "description": "Board Member",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "YUMA CROSSING NATIONAL HERITAGE AREA CORPORATION",
+     "description": "Board Member",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Team Start, LLC",
+     "description": "controlled business: Software Development",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "960d7126631cb8aab602020bfa08042477652e0700daea3f51223a20de71ed94",
+   "file": "finchem-mark-24532-28675.pdf",
+   "member_key": "m:2372",
+   "name": "Mark Finchem",
+   "chamber": "S",
+   "district": 1,
+   "filer_name": "Mark Finchem",
+   "office": "State Senator - District No. 1",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "The Election Fairness Institute, Inc.",
+     "description": "Research & Publication; Executive Director",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "The. Election Fairness Institute, Inc.",
+     "description": "Chairman of the Board",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "United Prescious Metals Association",
+     "description": "Board Member",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Frontieras North America, Inc.",
+     "description": "Natural resource processing",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Clean Power Technologies, Inc.",
+     "description": "Natural resources processing",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Mark Finchem PLLC, dba ArizonaGB.com",
+     "description": "controlled business: Goldback bullion legal tender specie",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "28016cd356e12ca707a7c703641de5df1f3c59e0ba5c7ebae80f99e6f7f4f927",
+   "file": "fink-lisa-24384-29804.pdf",
+   "member_key": "m:2369",
+   "name": "Lisa Fink",
+   "chamber": "H",
+   "district": 27,
+   "filer_name": "Lisa Fink",
+   "office": "State Representative - District No. 27",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Dining RD",
+     "description": "Dining RD; Consultant Dietitians",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "Valley of the Sun Dentistiry",
+     "description": "Dentistry; Consultant",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "Sun City Post Acute",
+     "description": "Skilled nursing and rehabilitation; Registered Dietitian",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Registered Dietitian",
+     "description": "issued by Academy of Dietetics and Nutrition",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Licensed Dietitian Nutritionist",
+     "description": "issued by State of Louisiana Board of Examiners in Dietetics and Nutrition",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Dentist",
+     "description": "issued by Arizona State Board of Dental Examiners",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Choice Academies Inc.",
+     "description": "Board member",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Valley of the Sun Dentistry PLLC",
+     "description": "member",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Valley of the Sun Dentistry",
+     "description": "controlled business: Dental services",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Inner Balance Nutrition LLC",
+     "description": "controlled business: Nutrition consulting",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "c04aa81ef9ecb3ff891b004a5259ebe510bfe58d937c6a97e1bd6f29cc467047",
+   "file": "gabaldon-rosanna-24486-28619.pdf",
+   "member_key": "m:2380",
+   "name": "Rosanna Gabaldón",
+   "chamber": "S",
+   "district": 21,
+   "filer_name": "Rosanna Gabaldón",
+   "office": "State Senator - District No. 21",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Community Water Company of Green Valley",
+     "description": "Utility; Manager",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "Certified Public Accountant",
+     "description": "issued by Arizona",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Community Water Company of Green Valley",
+     "description": "President and Board Member",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Community Water Company of Green Valley Retirement Plan and Trust",
+     "description": "Trustee and Administrator",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Southern Arizona Water Users Association",
+     "description": "Board Member",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Water Users Association of Arizona",
+     "description": "Secretary, Treasurer and Board Member",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "AZWARN",
+     "description": "Board Member",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "a0f37b51e8d86be3ae6d72c12fb8b531655182f95f77e8d221d29a330e6e8dd3",
+   "file": "garcia-brian-24507-28890.pdf",
+   "member_key": "m:2358",
+   "name": "Brian Garcia",
+   "chamber": "H",
+   "district": 8,
+   "filer_name": "Brian Garcia",
+   "office": "State Representative - District No. 8",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "All Voting Is Local",
+     "description": "Non-profit organization; Employee",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "RePower Fund",
+     "description": "Non-profit organization; Trainer",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "License to Practice Law",
+     "description": "issued by State Bar of New Mexico",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "National Native American Bar Association",
+     "description": "Board Member",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "7f964067813d4b22c380e9ae567ccc626075ca3ba95a15092c9b9b2f8f96e52b",
+   "file": "gillette-john-24424-28546.pdf",
+   "member_key": "m:2306",
+   "name": "John Gillette",
+   "chamber": "H",
+   "district": 30,
+   "filer_name": "John Gillette",
+   "office": "State Representative - District No. 30",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Skin and Cancer Institute",
+     "description": "Heath Care; Dermatology and Skin Cancer",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "Real Estate",
+     "description": "issued by ADRE",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Heath Care Provider",
+     "description": "issued by State of AZ - DEA",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Black Canyon Stratagies LLC",
+     "description": "controlled business: Consultiong",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "8ef8434ca41890c55826c7fbf0f08a69dc63ecb316948de76cbd73a3d44b780a",
+   "file": "gonzales-sallyann-24686-28879.pdf",
+   "member_key": "m:2381",
+   "name": "Sally Ann Gonzales",
+   "chamber": "S",
+   "district": 20,
+   "filer_name": "Sally Ann Gonzales",
+   "office": "State Senator - District No. 20",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "office_role",
+     "business": "Guadalupe Community Development Corp.",
+     "description": "President",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Guadalupe Affordable Housing Inc.",
+     "description": "President",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "2c3e7b75859f86c14538d8e1b616c17fdea09d5d15543c1217eb3d5da0f7acaa",
+   "file": "gowan-david-24254-28351.pdf",
+   "member_key": "m:2382",
+   "name": "David Gowan",
+   "chamber": "S",
+   "district": 19,
+   "filer_name": "David Gowan",
+   "office": "State Senator - District No. 19",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "keller williams",
+     "description": "Real Estate; Realtor",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "TNT",
+     "description": "Fireworks; Sales",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Real Estate",
+     "description": "issued by Arizona",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "TSKD, LLC",
+     "description": "controlled business: Advising Services",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "5781d3a749cfead56b150af94f000dc7653c528442b698bae696090f928760f1",
+   "file": "gress-matt-24676-28855.pdf",
+   "member_key": "m:2308",
+   "name": "Matt Gress",
+   "chamber": "H",
+   "district": 4,
+   "filer_name": "Matt Gress",
+   "office": "State Representative - District No. 4",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Strategies Plus AZ, LLC",
+     "description": "Not-For-Profit and For-Profit Clients Seeking Consulting Services",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "Winged Victory LLC",
+     "description": "Communications",
+     "who": "household member"
+    },
+    {
+     "type": "income_source",
+     "business": "Americans For Fair Treatment",
+     "description": "Non-Profit; Offers educational materials and a free membership program to current and former public-sector employees.",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Strategies Plus AZ, LLC",
+     "description": "Sole Member",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Childhelp",
+     "description": "Member of Childhelp Arizona Advisory Board",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Phoenix Arcadia Rotary Club",
+     "description": "Treasurer",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Strategies Plus AZ, LLC",
+     "description": "controlled business: Consulting Services",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Winged Victory, LLC",
+     "description": "controlled business: Communications",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Clear Impact LLC",
+     "description": "controlled business: N/A - Dormant",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Peak Advisors LLC",
+     "description": "controlled business: N/A - Dormant",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "cd661713c30e23ed8fdb7b2b52dc3b274e5dd5ab3f1224d7257de1c8ab9c3bb6",
+   "file": "griffin-gail-24549-28692.pdf",
+   "member_key": "m:2309",
+   "name": "Gail Griffin",
+   "chamber": "H",
+   "district": 19,
+   "filer_name": "Gail Griffin",
+   "office": "State Representative - District No. 19",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "Real Estate Licence (Broker)",
+     "description": "issued by State of Arizona Department of Real Estate",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "76d1f9873007432d7b6d255e5668d7673132b01d3f643c844bc9b28a937e151a",
+   "file": "gutierrez-nancy-24400-28514.pdf",
+   "member_key": "m:2310",
+   "name": "Nancy Gutierrez",
+   "chamber": "H",
+   "district": 18,
+   "filer_name": "Nancy Gutierrez",
+   "office": "State Representative - District No. 18",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Lundbeck",
+     "description": "Pharmaceutical Company; Primary Employer",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "Arizona Standard Professional Elementary, K-8 Teaching Certificate",
+     "description": "issued by AZ Department of Education",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Yoga 4 Youth, LLC",
+     "description": "Co-Owner",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Yoga 4 Youth, LLC",
+     "description": "controlled business",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "b396d38d59304f59615f8567f9ea88f5b029ae0d6f82102bfe22d7b9e20306b7",
+   "file": "hatathlie-theresa-24705-28904.pdf",
+   "member_key": "m:2383",
+   "name": "Theresa Hatathlie",
+   "chamber": "S",
+   "district": 6,
+   "filer_name": "Theresa Hatathlie",
+   "office": "State Senator - District No. 6",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Business Resource Intelligence Center (BRIC)",
+     "description": "Corporation - Dine' Development Corporation; Community Outreach Network Liaison",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "Business License",
+     "description": "held by HD Consulting, issued by Navajo Nation Division of Economic Development",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "City Business License",
+     "description": "issued by City of Apache Junction, Arizona",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Teaching Certificate",
+     "description": "issued by Arizona Department of Education",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "AZ TPT License",
+     "description": "issued by Arizona",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Dine' College - Board of Regents",
+     "description": "Board of Regent - Vice President",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Dine' College Foundation",
+     "description": "Chair",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Dine' Studies Conference, Inc.",
+     "description": "Vice - Chair",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Deer Springs Creations",
+     "description": "Owner",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "HD Consulting, LLC",
+     "description": "Owner",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "HD Consulting, LLC.",
+     "description": "controlled business: Consulting",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Deer Springs Creations",
+     "description": "controlled business: Crafts",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "1dbea715c39553afe26523f97858c57eed3c3300b691a8e17f7b885942fdc6c6",
+   "file": "heap-ralph-24246-28615.pdf",
+   "member_key": "m:2360",
+   "name": "Ralph Heap",
+   "chamber": "H",
+   "district": 10,
+   "filer_name": "Ralph Heap",
+   "office": "State Representative - District No. 10",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "ownership",
+     "business": "Seasons Townhouse investments",
+     "description": "Limited Partnership, real estate investment",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "8317e767f72116292c1a03baf5402acedb26343521bca2398a79791cdee704d9",
+   "file": "hendrix-laurin-24247-28340.pdf",
+   "member_key": "m:2316",
+   "name": "Laurin Hendrix",
+   "chamber": "H",
+   "district": 14,
+   "filer_name": "Laurin Hendrix",
+   "office": "State Representative - District No. 14",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "AZ General Residential Contractors License",
+     "description": "issued by Arizona Registrar of Contractors",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "AZ General Commercial Contractors License",
+     "description": "issued by Arizona Registrar of Contractors",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "AZ Real Estate Brokers License",
+     "description": "issued by Arizona Department of Real Estate",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Arizona Legal Document Preparers License",
+     "description": "issued by Arizona Supreme Court",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Pest Control Applicators License",
+     "description": "issued by Arizona Department of Agriculture",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "Pest Control Qualifying Party License",
+     "description": "issued by Pest Management Division of Arizona Department of Agriculture",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "Arizona Real Estate Agent",
+     "description": "issued by Arizona Department of Real Estate",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Accurate Lien LLC",
+     "description": "Legal Services",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Stradlings Fine Cabinetry LLC",
+     "description": "Millwork Manufacturing",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "d5678444b2c99ecb92688bd2629698d6db24ae47170c4fd04a6af5a4ff1f7b25",
+   "file": "hernandez-alma-24522-28665.pdf",
+   "member_key": "m:2312",
+   "name": "Alma Hernandez",
+   "chamber": "H",
+   "district": 20,
+   "filer_name": "Alma Hernandez",
+   "office": "State Representative - District No. 20",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "HERNANDI GROUP LLC",
+     "description": "CONSULTING",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "HERNANDI GROUP LLC",
+     "description": "controlled business: Consulting",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "420962d0b94d4cd26b4956a0cc7d3edd70964eb544a234b3969788cd65a191b9",
+   "file": "hernandez-consuelo-24712-28913.pdf",
+   "member_key": "m:2313",
+   "name": "Consuelo Hernandez",
+   "chamber": "H",
+   "district": 21,
+   "filer_name": "Consuelo Hernandez",
+   "office": "State Representative - District No. 21",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Hernandi LLC Group",
+     "description": "Consulting",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "SUSD Governing Board member",
+     "description": "School board member",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Hillel University of Arizona",
+     "description": "Board member",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Strauss Manor Senior Affordable Housing Center",
+     "description": "Board member",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Congregation Chaverim",
+     "description": "Board member",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "a17ac1f001bcf6b56db548868a5dbbe839a9308506b28d82823fd5bc40e1ee7a",
+   "file": "hernandez-lydia-24699-28899.pdf",
+   "member_key": "m:2314",
+   "name": "Lydia Hernandez",
+   "chamber": "H",
+   "district": 24,
+   "filer_name": "Lydia Hernandez",
+   "office": "State Representative - District No. 24",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "office_role",
+     "business": "Cartwright Elementary School District #83",
+     "description": "Governing Board Member",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "90113a7cbad2104c7e0eed31377ecd9c91202e29f1941ccd6e259f5608a7fdb4",
+   "file": "hoffman-jake-24714-28918.pdf",
+   "member_key": "m:2385",
+   "name": "Jake Hoffman",
+   "chamber": "S",
+   "district": 15,
+   "filer_name": "Jake Hoffman",
+   "office": "State Senator - District No. 15",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Rally Forge LLC",
+     "description": "Marketing & Advertising Agency; President & CEO",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "1TEN LLC",
+     "description": "Advertising Agency; President & CEO",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Real Estate",
+     "description": "held by DPR Realty LLC, issued by Arizona Department of Real Estate",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "We The People USA Inc.",
+     "description": "Director",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Rally Forge LLC",
+     "description": "controlled business: Communications, Marketing & Advertising Services",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Align For Freedom LLC",
+     "description": "controlled business: Management Services",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "1TEN LLC",
+     "description": "controlled business: Advertising Services",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "AlignAct LLC",
+     "description": "controlled business: Public Engagement Software",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Mags & Riley LLC",
+     "description": "controlled business: Children's Books",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Hananiah Group LLC",
+     "description": "controlled business: Real Estate Rehabilitation",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Baby Bumper LLC",
+     "description": "controlled business: Baby safety products",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Forged Public Affairs LLC",
+     "description": "controlled business: Public Relations Services",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Forged Communications LLC",
+     "description": "controlled business: Communications & Advertising Services",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "AmFi Partners LLC",
+     "description": "controlled business: n/a. inactive",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "J2415 Reinsurance Company, Inc.",
+     "description": "controlled business: Reinsurance",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "1518 LP",
+     "description": "controlled business: Management",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "110 Management LLC",
+     "description": "controlled business: Management",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "e37 Technologies LLC",
+     "description": "controlled business: Technology & Software Solutions",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "414 Group LLC",
+     "description": "controlled business: Management Services",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "AlignPay LLC",
+     "description": "controlled business: Payment Processing Solutions",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "408c21f01a65a0ac447e68a3fc94942cbcd9f82a337a1f13b2a2547ec8fb9ede",
+   "file": "kavanagh-john-24245-28580.pdf",
+   "member_key": "m:2386",
+   "name": "John Kavanagh",
+   "chamber": "S",
+   "district": 3,
+   "filer_name": "John Kavanagh",
+   "office": "State Senator - District No. 3",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "office_role",
+     "business": "Church of the Ascension",
+     "description": "Parish Council",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "National Conference of State Legislators Foundation",
+     "description": "Trustee",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "ffa1195e148cdaebec9d17b45cd1c48741a577e0a7632118a96f3549f557d862",
+   "file": "keshel-rachel-24672-28846.pdf",
+   "member_key": "m:2317",
+   "name": "Rachel Keshel",
+   "chamber": "H",
+   "district": 17,
+   "filer_name": "Rachel \"Jones\" Keshel",
+   "office": "State Representative - District No. 17",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Substack",
+     "description": "Newsletters; Writing weekly newsletters",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Rest for Warriors",
+     "description": "Founders",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Captain K Consulting, LLC",
+     "description": "controlled business: Consulting",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "5f73a21af7df1f526c0dadf24e0b8784490563ce0091b64dd845b1c00405d765",
+   "file": "kolodin-alexander-24252-28476.pdf",
+   "member_key": "m:2318",
+   "name": "Alexander Kolodin",
+   "chamber": "H",
+   "district": 3,
+   "filer_name": "Alexander Kolodin",
+   "office": "State Representative - District No. 3",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Kolodin Law Group PLLC",
+     "description": "Law firm; Partner",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "BASIS.ed",
+     "description": "Charter school operator; Teacher",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "Law license",
+     "description": "issued by Arizona Supreme Court",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Kolodin Law Group PLLC",
+     "description": "Partner",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Arizona School Choice Trust",
+     "description": "Director",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Kolodin Law Group PLLC",
+     "description": "controlled business: Legal services",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Praxis Holdings LLC",
+     "description": "controlled business: Investment vehicle (public market funds)",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "d41eb5220d43bd865ac282537400e15f4926472edb676ea50e8d71a92405ef04",
+   "file": "kuby-lauren-24199-28711.pdf",
+   "member_key": "m:2390",
+   "name": "Lauren Kuby",
+   "chamber": "S",
+   "district": 8,
+   "filer_name": "Lauren Kuby",
+   "office": "State Senator - District No. 8",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "office_role",
+     "business": "Glacier Games Company",
+     "description": "President",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Geo Fantasy Sports LLC",
+     "description": "Co-Manager; Member",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Location Modeling and Optimization LLC",
+     "description": "President",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Geo Fantasy Sports, LLC",
+     "description": "Start-up fantasy sports game business",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Glacier Games, LLC",
+     "description": "controlled business: Traverse board game",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Location Modeling and Network Optimization, LLC",
+     "description": "controlled business: location modeling",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "2251881efb1167540ab79597e0bfbe97b219d85153a1cc4b0e7828e9a9c20b39",
+   "file": "kupper-nickolas-24190-28287.pdf",
+   "member_key": "m:2367",
+   "name": "Nick Kupper",
+   "chamber": "H",
+   "district": 25,
+   "filer_name": "Nickolas \"Nick\" Kupper",
+   "office": "State Representative - District No. 25",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Military Backpay LLC",
+     "description": "Legal; Paralegal",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "Focus on the Family",
+     "description": "Magazine; Writer",
+     "who": "household member"
+    },
+    {
+     "type": "income_source",
+     "business": "Lending Hands 4U",
+     "description": "Home & Community Based Service; Caregiver",
+     "who": "household member"
+    },
+    {
+     "type": "income_source",
+     "business": "US Military Publishing LLC",
+     "description": "Journalism; Writer",
+     "who": "household member"
+    },
+    {
+     "type": "income_source",
+     "business": "A Voice for Choice",
+     "description": "Health Non-profit; Writer",
+     "who": "household member"
+    },
+    {
+     "type": "income_source",
+     "business": "Oregon Right to Life",
+     "description": "Non-profit; Editor",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "85c3b8a7228cede523f13ea6ff6b2e0d2e13e5a0207f5a66588a0093b1a798bd",
+   "file": "leach-vendenvince-24195-28290.pdf",
+   "member_key": "m:2398",
+   "name": "Venden \"Vince\" Leach",
+   "chamber": "S",
+   "district": 17,
+   "filer_name": "Venden \"Vince\" Leach",
+   "office": "State Senator - District No. 17",
+   "year": 2025,
+   "none_reported": true,
+   "entries": []
+  },
+  {
+   "id": "e9f719b228fc2bc26cb0bb286864b9782122daadc2e30848c511ebcbc87a88df",
+   "file": "liguori-sarah-24688-28883.pdf",
+   "member_key": "m:2347",
+   "name": "Sarah Liguori",
+   "chamber": "H",
+   "district": 5,
+   "filer_name": "Sarah Liguori",
+   "office": "State Representative - District No. 5",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "Medical License",
+     "description": "issued by State of Arizona",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "New Way LLC",
+     "description": "dependent business: Real Estate consulting services and property management",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "ARC Health California",
+     "description": "Mental Health Services",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "8f156a7dd6c7964611dace56842205dfcada4659cb68bc4d17d60c8c8246afa3",
+   "file": "livingston-david-24196-28293.pdf",
+   "member_key": "m:2319",
+   "name": "David Livingston",
+   "chamber": "H",
+   "district": 28,
+   "filer_name": "David Livingston",
+   "office": "State Representative - District No. 28",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "Teacher Certifications",
+     "description": "issued by Arizona",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "01bf88e583cc371c553a97f74a68376d738ac72a85a2c7563fffc9a75b8ebd5c",
+   "file": "lopez-chris-24680-28869.pdf",
+   "member_key": "m:2364",
+   "name": "Chris Lopez",
+   "chamber": "H",
+   "district": 16,
+   "filer_name": "Chris Lopez",
+   "office": "State Representative - District No. 16",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "Business License",
+     "description": "held by Lopez Concessions, LLC, issued by State of AZ",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "Cosmetologist",
+     "description": "issued by AZ State Board of Cosmetology",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Lopez Concessions, LLC",
+     "description": "food concessions",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "2G3B, LLC",
+     "description": "food trucks",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Lopez Concessions, LLC",
+     "description": "controlled business: food concessions",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "2G3B, LLC",
+     "description": "controlled business: Food Service",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "21c1d79d5d970b2940e05670630a45de80e02ad3d83d310e573141e4c8e160fd",
+   "file": "luna-najera-elda-24647-28888.pdf",
+   "member_key": "m:2349",
+   "name": "Elda Luna-Nájera",
+   "chamber": "H",
+   "district": 22,
+   "filer_name": "Elda Luna-Nájera",
+   "office": "State Representative - District No. 22",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "LMSW",
+     "description": "issued by State of Arizona",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Certified School Social Worker Certification",
+     "description": "issued by State of Arizona",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Tolleson Union High School District",
+     "description": "Governing School Board Member",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "ee830f27a64a717778f05fb26c6913ac33d3fcd2695a442781bf6ff56d8591d9",
+   "file": "martinez-teresa-24653-28826.pdf",
+   "member_key": "m:2323",
+   "name": "Teresa Martinez",
+   "chamber": "H",
+   "district": 16,
+   "filer_name": "Teresa Martinez",
+   "office": "State Representative - District No. 16",
+   "year": 2025,
+   "none_reported": true,
+   "entries": []
+  },
+  {
+   "id": "fe35e6ce579b5b632fa70872f13731159e58dca087811e333ac3949a73b5ef7d",
+   "file": "mathis-chris-24630-28798.pdf",
+   "member_key": "m:2322",
+   "name": "Christopher Mathis",
+   "chamber": "H",
+   "district": 18,
+   "filer_name": "Chris Mathis",
+   "office": "State Representative - District No. 18",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Caterpillar, Inc.",
+     "description": "Equipment manufacturing; Demand Consultant",
+     "who": "household member"
+    },
+    {
+     "type": "income_source",
+     "business": "Law Office of Christopher H. Mathis, PLC",
+     "description": "Law firm; Attorney",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Law",
+     "description": "issued by Illinois",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Something Better Beginning PAC",
+     "description": "Chairman",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Law Office of Christopher H Mathis, PLC",
+     "description": "controlled business: Legal services",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "930bd63d5860d0e8902b15c0eb7c3ba1b239e59c760c90b779e2010bb6387775",
+   "file": "mesnard-jd-24554-28700.pdf",
+   "member_key": "m:2391",
+   "name": "J.D. Mesnard",
+   "chamber": "S",
+   "district": 13,
+   "filer_name": "J.D. Mesnard",
+   "office": "State Senator - District No. 13",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "ADF",
+     "description": "Charity/ministry/advocacy; Church networking/government relations",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "East Valley Family Physicians",
+     "description": "Medical; Provider",
+     "who": "household member"
+    },
+    {
+     "type": "income_source",
+     "business": "Mesnard Enterprises, LLC",
+     "description": "Small Business; Investing, consulting, educating",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Registered nurse",
+     "description": "issued by Arizona State Board of Nursing",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "FNP-C",
+     "description": "issued by American Academy of Nurse Practioners Certification Board",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "FNP",
+     "description": "issued by Arizona State Board of Nursing",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Voices of the World (Charity)",
+     "description": "Co-Founder, Director, Treasurer",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "All Star Trans, LLC",
+     "description": "Transportation",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Mesnard Enterprises, LLC",
+     "description": "controlled business: Investing/Consulting/Educating",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "f9b325b6aff70166005d8956d2542b77d3a2cd8517d36b370edbe61a3834b1a4",
+   "file": "miranda-catherine-24646-28820.pdf",
+   "member_key": "m:2392",
+   "name": "Catherine Miranda",
+   "chamber": "S",
+   "district": 11,
+   "filer_name": "Catherine Miranda",
+   "office": "State Senator - District No. 11",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "ownership",
+     "business": "Catherine's Korner, LLC",
+     "description": "controlled business: Consulting",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "c75f5e257ebea9b778150cedf147607de49e92dbc9d1c2fff15e48e161519ee6",
+   "file": "montenegro-steve-24707-28908.pdf",
+   "member_key": "m:2325",
+   "name": "Steve Montenegro",
+   "chamber": "H",
+   "district": 29,
+   "filer_name": "Steve Montenegro",
+   "office": "State Representative - District No. 29",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Coronam Consulting LLC.",
+     "description": "Consulting; Principal/Consulting",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "Vet2Gov",
+     "description": "Serving Veterans; Consulting",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Coronam Consulting LLC.",
+     "description": "controlled business: Consulting",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "101511253a4bcc4be2faf71a85dcba1d2165cdcd0cc5db28e573cfc0709bf2a8",
+   "file": "marquez-aaron-24683-28872.pdf",
+   "member_key": "m:2355",
+   "name": "Aaron Márquez",
+   "chamber": "H",
+   "district": 5,
+   "filer_name": "Aaron Márquez",
+   "office": "State Representative - District No. 5",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "VetsForward",
+     "description": "Advocacy; Management",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Real Estate Salesperson",
+     "description": "issued by Arizona Department Of Real Estate",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "VETS FORWARD INC.",
+     "description": "Director",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Phoenix IDA",
+     "description": "Director",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "PHOENIX INTERNATIONAL ACADEMY",
+     "description": "Chief Executive Officer",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "d76a7cfce89bae9775f7de36d70e37030fb0935693ea5fa82834b46462e7b1ae",
+   "file": "nguyen-quang-24341-28438.pdf",
+   "member_key": "m:2326",
+   "name": "Quang H Nguyen",
+   "chamber": "H",
+   "district": 1,
+   "filer_name": "Quang Nguyen",
+   "office": "State Representative - District No. 1",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "CCW certified instructor",
+     "description": "issued by Arizona State Rifle and Pistol Association",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Caddis Advertising, LLC",
+     "description": "controlled business: Branding, marketing, advertising, and web development",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "f7cc9ea791c4ba29c2cc7ed724f4587301d35434f73cda27811f5371402a3298",
+   "file": "olson-justin-24698-28898.pdf",
+   "member_key": "m:2359",
+   "name": "Justin Olson",
+   "chamber": "H",
+   "district": 10,
+   "filer_name": "Justin Olson",
+   "office": "State Representative - District No. 10",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Turning Point USA",
+     "description": "Nonprofit Organization; Chief Financial Officer",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Turning Point USA",
+     "description": "Chief Financial Officer",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "America's Turning Point",
+     "description": "Chief Financial Officer",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Turning Point Action",
+     "description": "Chief Financial Officer",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "a57e6af5513b103df0a21b98d2929b32891d57db497f2c3409d752eb2c115012",
+   "file": "ortiz-analise-24294-28881.pdf",
+   "member_key": "m:2384",
+   "name": "Analise Ortiz",
+   "chamber": "S",
+   "district": 24,
+   "filer_name": "Analise Ortiz",
+   "office": "State Senator - District No. 24",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Ortiz Communications LLC",
+     "description": "Communications Consulting",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Jewish Family and Children's Services",
+     "description": "Board member",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Arizona Theatre Company",
+     "description": "Board member",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Cartwright Scholastic Foundation",
+     "description": "Board member",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Ortiz Communications LLC",
+     "description": "controlled business: Consulting",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "6de82bef938096517aa6ac029d1fb1e1683a53d01b62d36fdbb9fec6e0a47b7f",
+   "file": "payne-kevin-24693-28889.pdf",
+   "member_key": "m:2387",
+   "name": "Kevin Payne",
+   "chamber": "S",
+   "district": 27,
+   "filer_name": "Kevin Payne",
+   "office": "State Senator - District No. 27",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "Food Service",
+     "description": "issued by Glendale",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "K Star BBQ",
+     "description": "controlled business: Food",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "6da7be7eafbdd084888d8ee07fe1b367d3843cee86c14921f0831bfe86e698a4",
+   "file": "peshlakai-jamescita-24779-29255.pdf",
+   "member_key": "e:Jamescita Peshlakai|S|6",
+   "name": "Jamescita Peshlakai",
+   "chamber": "S",
+   "district": 6,
+   "filer_name": "Jamescita Peshlakai",
+   "office": "State Senator - District No. 6",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "ownership",
+     "business": "Navajo Notions",
+     "description": "controlled business: Handmade Jewelry",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "d9fe371668657460cc6f793fcacb1fa4855efa15590c79eb2f2848c1f02de9c2",
+   "file": "peshlakai-mae-24721-28924.pdf",
+   "member_key": "m:2332",
+   "name": "Mae Peshlakai",
+   "chamber": "H",
+   "district": 6,
+   "filer_name": "Mae Peshlakai",
+   "office": "State Representative - District No. 6",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Peshlakai Native Jewelry Retail Business",
+     "description": "Self employed as Sole Proprietor; Navajo Handmade Silver Jewelry retail and custom",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "96841ac7b74db7747f77295a11f17f4ccdb3180f7f1f0e3f62c17d09c30b5c3b",
+   "file": "petersen-warren-24345-28754.pdf",
+   "member_key": "m:2393",
+   "name": "Warren Petersen",
+   "chamber": "S",
+   "district": 14,
+   "filer_name": "Warren Petersen",
+   "office": "State Senator - District No. 14",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Network Realty Inc",
+     "description": "Real Estate; Designated Broker/Owner",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "VIP Construction, Inc.",
+     "description": "New Home Construction; Sales and Legal Compliance",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "Network Realty AZ LLC",
+     "description": "Real Estate; Designated Broker/Owner",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Real Estate Broker",
+     "description": "issued by AZ Dept. of Real Estate",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "AZ Law License",
+     "description": "issued by Arizona Supreme Court",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Federal Law License",
+     "description": "issued by Federal District Court of Arizona",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Network Realty, Inc.",
+     "description": "controlled and dependent business: Real Estate Services",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Network Realty AZ LLC",
+     "description": "controlled and dependent business: Real Estate Services",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "d6ff9468febf277b2e0d5c782f34f19797ec5e6f4b21820f857b3b2bd6dd68fb",
+   "file": "pena-michele-24658-28916.pdf",
+   "member_key": "m:2331",
+   "name": "Michele Peña",
+   "chamber": "H",
+   "district": 23,
+   "filer_name": "Michele Peña",
+   "office": "State Representative - District No. 23",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "ALCO HARVESTING",
+     "description": "AGRICULTURE; Yuma Office Administrative Assistant",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "f7081d9ad351e568c6ff8553ce224ea87959bc929b017d27d19121d8da31ac0a",
+   "file": "pingerelli-beverly-24591-28857.pdf",
+   "member_key": "m:2333",
+   "name": "Beverly Pingerelli",
+   "chamber": "H",
+   "district": 28,
+   "filer_name": "Beverly Pingerelli",
+   "office": "State Representative - District No. 28",
+   "year": 2025,
+   "none_reported": true,
+   "entries": []
+  },
+  {
+   "id": "a9e4dc2380ff48ac3b9ed4f0c2219669a15fa0d4f5b5ad7536043cf13e13e3d6",
+   "file": "powell-khyl-24696-28894.pdf",
+   "member_key": "m:2362",
+   "name": "Khyl Powell",
+   "chamber": "H",
+   "district": 14,
+   "filer_name": "Khyl Eric Powell",
+   "office": "State Representative - District No. 14",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "Transaction Privilege Tax License",
+     "description": "held by Contractor Storage Yards, LLC, issued by Arizona Department of Revenue",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Rent A Lot, LLC",
+     "description": "Owner",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Contractor Storage Yards LLC",
+     "description": "Owner",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Storage Yards For Rent, LLC",
+     "description": "Owner",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "K.P. Limited Properties, Inc.",
+     "description": "Owner",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Contractor Storage Yards, LLc",
+     "description": "controlled business: Outdoor Contractor Yard",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Rent A Lot, LLC",
+     "description": "controlled business: Outdoor Contractor Yard",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Storage Yards For Rent, LLC",
+     "description": "controlled business: Outdoor Contractor Yard",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "K.P. Limited Properties, Inc.",
+     "description": "controlled business: Property development and management",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "b854f946c55127c7e699903b035347ec65491b3093c83f41e5efe90ccf452b6c",
+   "file": "reim-cody-24865-30204.pdf",
+   "member_key": "m:2417",
+   "name": "Cody Reim",
+   "chamber": "H",
+   "district": 3,
+   "filer_name": "Cody Reim",
+   "office": "State Representative - District No. 3",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Rio Verde Home Services LLC",
+     "description": "Rio Verde Home Services LLC; Management of Business and Business Operations",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Rio Verde Horsemen's Association",
+     "description": "Board Member",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Rio Verde Home Services LLC",
+     "description": "controlled business: Labor",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "ff7471bfea42bc9e9c38cab64671eabc4373f91ea9d227b49efc7082c3fa1878",
+   "file": "rivero-tony-24663-28880.pdf",
+   "member_key": "m:2368",
+   "name": "Tony Rivero",
+   "chamber": "H",
+   "district": 27,
+   "filer_name": "Tony Rivero",
+   "office": "State Representative - District No. 27",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Global Connect Group",
+     "description": "Consulting; Consulting Services",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "Optimum Air, LLC",
+     "description": "HVAC & Plumbing; HVAC & Plumbing services",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "HVAC & Plumbing License",
+     "description": "held by Optimum Air, LLC, issued by ROC",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "United Peoria Foundation",
+     "description": "President",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Phoenix Council on Foreign Relations",
+     "description": "Board Member",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Optimum Air, LLC",
+     "description": "controlled business: HVAC & Plumbing",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Global Connect Group, LLC",
+     "description": "controlled business: Consulting Services",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "253d95deba89860249496bffa7a42ee21bd3b69974062124c7cd4dc16e5d4c4d",
+   "file": "rogers-wendy-24209-28510.pdf",
+   "member_key": "m:2394",
+   "name": "Wendy Rogers",
+   "chamber": "S",
+   "district": 7,
+   "filer_name": "Wendy Rogers",
+   "office": "State Senator - District No. 7",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Hafdal & Sons LLC",
+     "description": "Home Inspectors",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "State of AZ home inspector",
+     "description": "issued by AZ Board of Technical Registration",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "State of AZ termite inspector QP",
+     "description": "issued by AZ Dept of Agriculture",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "2328faaa7e39513d312e56fd17aeb04042ef37cd1dc791b0991cb2f9edc17a86",
+   "file": "sandoval-mariana-24582-28732.pdf",
+   "member_key": "m:2334",
+   "name": "Mariana Sandoval",
+   "chamber": "H",
+   "district": 23,
+   "filer_name": "Mariana Sandoval",
+   "office": "State Representative - District No. 23",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "SLS, LLC",
+     "description": "Self-Employed; Contract Paralegal Services, Consulting, Mobile Notary and Translation/Interpreting Services.",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Notary Public",
+     "description": "issued by AZ Secretary of State",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Arizona Latino School Board Association",
+     "description": "Ex-Officio Board Member",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "SHP",
+     "description": "Board Member",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Poderosa Academy & Fund",
+     "description": "Founding Member",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "SLS, LLC",
+     "description": "Contract Paralegal Services, Consulting, Mobile Notary and Translation/Interpreting Services.",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "c799fa3eb3e0616736507ed0b8c76db6de555e6c5fc76decb8b787b0e8cce1f7",
+   "file": "delossantos-oscar-24679-28864.pdf",
+   "member_key": "m:2303",
+   "name": "Oscar De Los Santos",
+   "chamber": "H",
+   "district": 11,
+   "filer_name": "Oscar De Los Santos",
+   "office": "State Representative - District No. 11",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "MoveOn",
+     "description": "Nonprofit; Marketing",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "132d28facdf1c07166dcaec91b8cc97dd73dd268a1eb7ec154bb5b0b8262ac09",
+   "file": "sears-kiana-24408-28523.pdf",
+   "member_key": "m:2415",
+   "name": "Kiana Sears",
+   "chamber": "S",
+   "district": 9,
+   "filer_name": "Kiana Sears",
+   "office": "State Senator - District No. 9",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "office_role",
+     "business": "East Valley NAACP",
+     "description": "President and Vice President",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Hand and Hand Business Consulting",
+     "description": "controlled business: Consulting- political, education, real estate, wellness",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Kiana Maria Sears, PLLC",
+     "description": "controlled business: Real Estate",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Surge Enterprises LLC",
+     "description": "controlled business: Active LLC / Business is currently inactive",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "2a782354c015f5d46ac4b3ba01d7510dff9d449617328f10d93ac82125239edc",
+   "file": "shamp-janae-24401-28515.pdf",
+   "member_key": "m:2395",
+   "name": "Janae Shamp",
+   "chamber": "S",
+   "district": 29,
+   "filer_name": "Janae Shamp",
+   "office": "State Senator - District No. 29",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "Nursing",
+     "description": "issued by California State Board of Nursing",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Temporary Crisis Nursing",
+     "description": "issued by Massachusetts State Board of Nursing",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Shamp's Investments LLC",
+     "description": "controlled business: Land and Agriculture",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "017e131ac07dc5bb8daeebee72722bc8508088d4a3348bd10892d230622b3ae2",
+   "file": "shope-thomas-24595-28748.pdf",
+   "member_key": "m:2396",
+   "name": "Thomas \"T.J.\" Shope",
+   "chamber": "S",
+   "district": 16,
+   "filer_name": "Thomas \"T.J.\" Shope",
+   "office": "State Senator - District No. 16",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "office_role",
+     "business": "Shope Enterprises",
+     "description": "Secretary/Treasurer",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Shope Enterprises",
+     "description": "Grocery Supermarket",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Shope Solutions L.L.C.",
+     "description": "controlled business: Consulting Services",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "62142e891e084e2a8aaf5e1164ac9d3a0a2ecba7a1da252538d7a8220680efbb",
+   "file": "simacek-stephanie-24681-28873.pdf",
+   "member_key": "m:2353",
+   "name": "Stephanie Simacek",
+   "chamber": "H",
+   "district": 2,
+   "filer_name": "Stephanie Simacek",
+   "office": "State Representative - District No. 2",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "Teacher",
+     "description": "issued by Arizona Department of Education",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Deer Valley Unified School District School Board",
+     "description": "School Board member",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "0b87280936432fb31158dd7623182cacf41f53f1dfc0eeab7ef58f9b5dce2e15",
+   "file": "sundareshan-priya-24598-28886.pdf",
+   "member_key": "m:2397",
+   "name": "Priya Sundareshan",
+   "chamber": "S",
+   "district": 18,
+   "filer_name": "Priya Sundareshan",
+   "office": "State Senator - District No. 18",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "License to practice law",
+     "description": "issued by District of Columbia Bar",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Arizona Democratic Legislative Campaign Committee",
+     "description": "Board member, Chair",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "3c05f1201b6e6fcf200e3f036c3debe9693a3e56da67b4a14af7da931c5a92e8",
+   "file": "taylor-james-24523-28876.pdf",
+   "member_key": "m:2370",
+   "name": "James Taylor",
+   "chamber": "H",
+   "district": 29,
+   "filer_name": "James Taylor",
+   "office": "State Representative - District No. 29",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "ownership",
+     "business": "Taylor Mangement and Holdings LLC",
+     "description": "Any Legal Purpose. Member- Managed.",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Taylor Management and Holdings LLC",
+     "description": "controlled business: Long term Residential Rental.",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "cfcb12ea533463a0b3b25dbeedbc083c5a16da0e23c5bef06bd2d1df418e1f9f",
+   "file": "travers-stacey-24501-28884.pdf",
+   "member_key": "m:2340",
+   "name": "Stacey Travers",
+   "chamber": "H",
+   "district": 12,
+   "filer_name": "Stacey Travers",
+   "office": "State Representative - District No. 12",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "E. J. Purdie and Son Ltd. Alford Works",
+     "description": "Manufacturers of fabricated structural metal; Consultant",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "E.J. Purdie and Son Ltd. Alford Works",
+     "description": "controlled business",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Purdie Dished Ends Ltd Alford Works",
+     "description": "controlled business",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "eedb55c30688e0673d5ae51d260a8e1d4f93f413e68bdf047b533e246be93e43",
+   "file": "tsosie-myron-24702-28903.pdf",
+   "member_key": "m:2341",
+   "name": "Myron Tsosie",
+   "chamber": "H",
+   "district": 6,
+   "filer_name": "Myron Tsosie",
+   "office": "State Senator - District No. 6",
+   "year": 2025,
+   "none_reported": true,
+   "entries": []
+  },
+  {
+   "id": "da18baf3fa206bb8a6833b48feb02dbcb3e24647d88ad7b6326c6154a90d74a6",
+   "file": "villegas-betty-24519-28662.pdf",
+   "member_key": "m:2346",
+   "name": "Betty J Villegas",
+   "chamber": "H",
+   "district": 20,
+   "filer_name": "Betty Villegas",
+   "office": "State Senator - District No. 20",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "business_license",
+     "business": "TPT",
+     "description": "issued by ADOR",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "UA Mexican American Studies Advisory Board",
+     "description": "Board Member",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "National Latinos in Heritage Conservation",
+     "description": "Leadership Committee Member",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "YWCA",
+     "description": "Board Member",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Southwest Fair Housing Council",
+     "description": "Board Member",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "4cd20d2cb8cc4d68014574bc2d5f0844834fb6fbf5ae3a2574c1a36fbbff52ee",
+   "file": "volk-kevin-24226-28862.pdf",
+   "member_key": "m:2365",
+   "name": "Kevin Volk",
+   "chamber": "H",
+   "district": 17,
+   "filer_name": "Kevin Volk",
+   "office": "State Representative - District No. 17",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Kevin Volk PLLC",
+     "description": "Commercial real estate agent",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "Vivablox LLC",
+     "description": "Housing development; Part-owner of housing development company",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Arizona Department of Real Estate (ADRE) Real Estate Salesperson",
+     "description": "held by Kevin Volk PLLC, issued by Arizona Department of Real Estate (ADRE)",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Arizona Department of Housing (ADOH) Manufacturer License",
+     "description": "held by Vivablox LLC, issued by Arizona Department of Housing (ADOH)",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Arizona Department of Housing (ADOH) Dealer License",
+     "description": "held by Vivablox LLC, issued by Arizona Department of Housing (ADOH)",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "United Way Capital Corporation",
+     "description": "Board Member",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "The Glenwood Condominiums Association",
+     "description": "President of Association",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Broad Fellow LLC",
+     "description": "controlled business: Real estate",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Verde Fast Food LLC",
+     "description": "business name",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Glenwood Gorgeous LLC",
+     "description": "business name",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Kevin Volk PLLC",
+     "description": "controlled and dependent business: Commercial real estate brokerage",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Vivablox LLC",
+     "description": "business name",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "327d53b025c6ac3e579261c53a78e76d20f1c83164b0bc09012a06bd050c07aa",
+   "file": "way-michael-24678-28858.pdf",
+   "member_key": "m:2363",
+   "name": "Michael Way",
+   "chamber": "H",
+   "district": 15,
+   "filer_name": "Michael Way",
+   "office": "State Representative - District No. 15",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Charter One, LLC",
+     "description": "School Management; Salaried Employee - Management Services",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "Way Schwab, PLC dba Denali Law",
+     "description": "Legal Services; Partner/Owner",
+     "who": "filer"
+    },
+    {
+     "type": "income_source",
+     "business": "Lakestone Holdings, LLC",
+     "description": "Asset Management; Owners",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "License to practice law",
+     "description": "issued by North Carolina",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Contractor's License",
+     "description": "issued by Arizona Registrar of Contractors",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Wildlife Foundation",
+     "description": "Board Member",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Libertas International",
+     "description": "Board Member",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Lakestone Holdings, LLC",
+     "description": "controlled business: Asset Management",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Salt River Solutions",
+     "description": "IT Mgmt/Distributor",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "18c4067ea33fa96f1930336429850eb973bfeb2f6f11ef42aa6a939414be4cba",
+   "file": "weninger-jeff-24690-28896.pdf",
+   "member_key": "m:2361",
+   "name": "Jeff Weninger",
+   "chamber": "H",
+   "district": 13,
+   "filer_name": "Jeff Weninger",
+   "office": "State Representative - District No. 13",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Arizona Sandwich Shops Inc",
+     "description": "Restaurant Company; Restaurant Management",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Liquor License",
+     "description": "held by Arizona Sandwich Shops Inc DBA Floridino's Pizza and Pasta, issued by Chandler, AZ",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "TPT License",
+     "description": "held by Arizona Sandwich Shops Inc., issued by State of Arizona",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Arizona Sandwich Shops Inc.",
+     "description": "VP/Owner",
+     "who": "filer"
+    },
+    {
+     "type": "office_role",
+     "business": "Crusaders of Love",
+     "description": "President",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Arizona Sandwich Shops Inc.",
+     "description": "Restaurant Company",
+     "who": "filer"
+    }
+   ]
+  },
+  {
+   "id": "7d39d25d1862a6f1059f896641581344ab6ee966df9cc3c9012bb920995ba4b3",
+   "file": "werner-carine-24483-28614.pdf",
+   "member_key": "m:2389",
+   "name": "Carine Werner",
+   "chamber": "S",
+   "district": 4,
+   "filer_name": "Carine Werner",
+   "office": "State Senator - District No. 4",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Lennar",
+     "description": "Real Estate Development Home Builder; Land Entitlement and Permitting",
+     "who": "household member"
+    },
+    {
+     "type": "income_source",
+     "business": "State",
+     "description": "Legislature; AZ State Senator",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Real Estate",
+     "description": "issued by Arizona",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Maximillian & Co",
+     "description": "Managing Member",
+     "who": "household member"
+    },
+    {
+     "type": "office_role",
+     "business": "Maximillian Investment Co.",
+     "description": "Managing Member",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "59196f6766d0dffd043045149c7b2bc618bb4d69b26916254f738ba60a3a54e5",
+   "file": "willoughby-julie-24191-28281.pdf",
+   "member_key": "m:2344",
+   "name": "Julie Willoughby",
+   "chamber": "H",
+   "district": 13,
+   "filer_name": "Julie Willoughby",
+   "office": "State Representative - District No. 13",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Independent financial group",
+     "description": "Broker Dealer; Register Representative",
+     "who": "household member"
+    },
+    {
+     "type": "income_source",
+     "business": "Blue Cross Blue Shield of AZ",
+     "description": "Insurance; licensed agent",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "RN",
+     "description": "issued by AZ State Board of Nursing",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Aesthetician",
+     "description": "issued by Az State Board of Cosmetology",
+     "who": "filer"
+    },
+    {
+     "type": "business_license",
+     "business": "Life and Health Insurance",
+     "description": "issued by State of Arizona",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "Securities",
+     "description": "issued by FINRA",
+     "who": "household member"
+    },
+    {
+     "type": "business_license",
+     "business": "Professional Plan Consultant",
+     "description": "issued by FINRA",
+     "who": "household member"
+    },
+    {
+     "type": "ownership",
+     "business": "Symphony Financial Services LLC",
+     "description": "dependent business: Financial Advice",
+     "who": "household member"
+    }
+   ]
+  },
+  {
+   "id": "23767a4cb206c2945faa388812cf3d05ca39974a024e2fccbaafa3f31ee3c893",
+   "file": "wilmeth-justin-24677-28906.pdf",
+   "member_key": "m:2342",
+   "name": "Justin Wilmeth",
+   "chamber": "H",
+   "district": 2,
+   "filer_name": "Justin Wilmeth",
+   "office": "State Representative - District No. 2",
+   "year": 2025,
+   "none_reported": false,
+   "entries": [
+    {
+     "type": "income_source",
+     "business": "Firebrand Strategic Consulting, LLC",
+     "description": "Consulting; Principal/Consulting",
+     "who": "filer"
+    },
+    {
+     "type": "ownership",
+     "business": "Firebrand Strategic Consulting, LLC",
+     "description": "controlled business: Consulting",
+     "who": "filer"
+    }
+   ]
+  }
+ ]
+}
