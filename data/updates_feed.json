@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-08",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-06",
-      "last_ok": "2026-12-06"
+      "checked": "2026-12-08",
+      "last_ok": "2026-12-08"
     },
     {
       "id": "azmirror",
@@ -17,17 +17,17 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-06",
-      "last_ok": "2026-12-06"
+      "checked": "2026-12-08",
+      "last_ok": "2026-12-08"
     },
     {
       "id": "chamber",
       "name": "Chamber Business News",
       "url": "https://chamberbusinessnews.com",
       "ok": true,
-      "count": 7,
-      "checked": "2026-12-06",
-      "last_ok": "2026-12-06"
+      "count": 6,
+      "checked": "2026-12-08",
+      "last_ok": "2026-12-08"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-06",
-      "last_ok": "2026-12-06"
+      "checked": "2026-12-08",
+      "last_ok": "2026-12-08"
     },
     {
       "id": "bills",
@@ -44,11 +44,21 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-06",
-      "last_ok": "2026-12-06"
+      "checked": "2026-12-08",
+      "last_ok": "2026-12-08"
     }
   ],
   "items": [
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-07",
+      "title": "Why a city that rarely noticed its symphony suddenly fought to save it. Now what?",
+      "url": "https://azmirror.com/2026/12/07/phoenix-symphony-crisis-averted-now-what/",
+      "summary": "The Phoenix Symphony is in crisis. Phoenix Symphony CEO Peter Kjome dropped the bomb on Oct. 20. “Although ticket sales have increased, contributed revenue has grown, and administrative and operating expense reductions have been made, these",
+      "bills": []
+    },
     {
       "source": "news",
       "source_name": "Arizona Mirror",
@@ -224,16 +234,6 @@
       "bills": []
     },
     {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-11-16",
-      "title": "Fueled by Democratic gains, women will hold a record number of state legislative seats",
-      "url": "https://azmirror.com/2026/11/16/repub/fueled-by-democratic-gains-women-will-hold-a-record-of-state-legislative-seats/",
-      "summary": "The number of women serving in state legislatures will set a new record following strong Democratic performance in last week’s midterm elections. Though many races remain too close to call, an analysis by the Center for American Women and P",
-      "bills": []
-    },
-    {
       "source": "governor",
       "source_name": "Governor's Office",
       "date": "2026-11-12",
@@ -354,16 +354,6 @@
       "title": "Spotlight AZ: Sundt",
       "url": "https://chamberbusinessnews.com/2026/10/12/spotlight-az-sundt/?utm_source=rss&utm_medium=rss&utm_campaign=spotlight-az-sundt",
       "summary": "From transportation and water infrastructure to advanced manufacturing facilities, Sundt Construction has helped build Arizona’s economy since 1929. Headquartered in Tempe, the 100% employee-owned company is investing in new facilities, wor",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Chamber Business News",
-      "feed": "chamber",
-      "date": "2026-10-07",
-      "title": "Zeldin announces EPA proposal to support cleaner air and business growth in Arizona",
-      "url": "https://chamberbusinessnews.com/2026/10/07/zeldin-announces-epa-proposal-to-support-cleaner-air-and-business-growth-in-arizona/?utm_source=rss&utm_medium=rss&utm_campaign=zeldin-announces-epa-proposal-to-support-cleaner-air-and-business-growth-in-arizona",
-      "summary": "EPA Administrator Lee Zeldin visited Arizona Tuesday to announce proposed approval of Maricopa County Rule 204, an emissions-reduction program intended to help businesses invest and expand while improving air quality. The announcement follo",
       "bills": []
     }
   ]
