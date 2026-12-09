@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-08",
-      "last_ok": "2026-12-08"
+      "checked": "2026-12-09",
+      "last_ok": "2026-12-09"
     },
     {
       "id": "azmirror",
@@ -17,8 +17,8 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-08",
-      "last_ok": "2026-12-08"
+      "checked": "2026-12-09",
+      "last_ok": "2026-12-09"
     },
     {
       "id": "chamber",
@@ -26,8 +26,8 @@
       "url": "https://chamberbusinessnews.com",
       "ok": true,
       "count": 6,
-      "checked": "2026-12-08",
-      "last_ok": "2026-12-08"
+      "checked": "2026-12-09",
+      "last_ok": "2026-12-09"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-08",
-      "last_ok": "2026-12-08"
+      "checked": "2026-12-09",
+      "last_ok": "2026-12-09"
     },
     {
       "id": "bills",
@@ -44,11 +44,29 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-08",
-      "last_ok": "2026-12-08"
+      "checked": "2026-12-09",
+      "last_ok": "2026-12-09"
     }
   ],
   "items": [
+    {
+      "source": "governor",
+      "source_name": "Governor's Office",
+      "date": "2026-12-08",
+      "title": "Lt. Governor-Elect Giles to Lead Arizona’s Workforce Development Strategy",
+      "url": "https://azgovernor.gov/office-arizona-governor/news/2026/12/lt-governor-elect-giles-lead-arizonas-workforce-development",
+      "feed": "governor"
+    },
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-08",
+      "title": "Amid rising hunger, Trump changes could push millions more off federal food aid",
+      "url": "https://azmirror.com/2026/12/08/repub/amid-rising-hunger-trump-changes-could-push-millions-more-off-federal-food-aid/",
+      "summary": "While anti-hunger advocates lobby Congress to reverse deep cuts to food aid, the Trump administration is pursuing further changes that would remove millions more people from the nation’s largest food assistance program. The U.S. Department ",
+      "bills": []
+    },
     {
       "source": "news",
       "source_name": "Arizona Mirror",
@@ -224,16 +242,6 @@
       "feed": "governor"
     },
     {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-11-16",
-      "title": "New World screwworm spreading rapidly across Southern states, including Arizona",
-      "url": "https://azmirror.com/2026/11/16/repub/new-world-screwworm-spreading-rapidly-across-southern-states-including-arizona/",
-      "summary": "A deadly flesh-eating parasite that can plague livestock, wildlife and pets continues to spread across the American Southwest. Officials detected the arrival of the New World screwworm in June — the first time in decades the pest had been s",
-      "bills": []
-    },
-    {
       "source": "governor",
       "source_name": "Governor's Office",
       "date": "2026-11-12",
@@ -336,14 +344,6 @@
       "date": "2026-10-15",
       "title": "Applications Open for Upcoming Vacancy on the Yuma County Superior Court",
       "url": "https://azgovernor.gov/office-arizona-governor/news/2026/10/applications-open-upcoming-vacancy-yuma-county-superior-court",
-      "feed": "governor"
-    },
-    {
-      "source": "governor",
-      "source_name": "Governor's Office",
-      "date": "2026-10-15",
-      "title": "Governor Katie Hobbs Announces Appointment of Dawn R. Walton and Nicole P. Savel to Pima County Superior Court",
-      "url": "https://azgovernor.gov/office-arizona-governor/news/2026/10/governor-katie-hobbs-announces-appointment-dawn-r-walton-and",
       "feed": "governor"
     },
     {
