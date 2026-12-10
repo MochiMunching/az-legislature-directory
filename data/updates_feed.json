@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-09",
-      "last_ok": "2026-12-09"
+      "checked": "2026-12-10",
+      "last_ok": "2026-12-10"
     },
     {
       "id": "azmirror",
@@ -17,8 +17,8 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-09",
-      "last_ok": "2026-12-09"
+      "checked": "2026-12-10",
+      "last_ok": "2026-12-10"
     },
     {
       "id": "chamber",
@@ -26,8 +26,8 @@
       "url": "https://chamberbusinessnews.com",
       "ok": true,
       "count": 6,
-      "checked": "2026-12-09",
-      "last_ok": "2026-12-09"
+      "checked": "2026-12-10",
+      "last_ok": "2026-12-10"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-09",
-      "last_ok": "2026-12-09"
+      "checked": "2026-12-10",
+      "last_ok": "2026-12-10"
     },
     {
       "id": "bills",
@@ -44,11 +44,19 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-09",
-      "last_ok": "2026-12-09"
+      "checked": "2026-12-10",
+      "last_ok": "2026-12-10"
     }
   ],
   "items": [
+    {
+      "source": "governor",
+      "source_name": "Governor's Office",
+      "date": "2026-12-09",
+      "title": "Governor Katie Hobbs Releases Statement on Metropolitan Water District of Southern California Approving Lower Basin Agreement",
+      "url": "https://azgovernor.gov/office-arizona-governor/news/2026/12/governor-katie-hobbs-releases-statement-metropolitan-water",
+      "feed": "governor"
+    },
     {
       "source": "governor",
       "source_name": "Governor's Office",
@@ -336,14 +344,6 @@
       "date": "2026-10-16",
       "title": "Governor Katie Hobbs and ADWR Join Nevada in Colorado River Lawsuit to Block Federal Cuts to Lower Basin Water Supplies",
       "url": "https://azgovernor.gov/office-arizona-governor/news/2026/10/governor-katie-hobbs-and-adwr-join-nevada-colorado-river",
-      "feed": "governor"
-    },
-    {
-      "source": "governor",
-      "source_name": "Governor's Office",
-      "date": "2026-10-15",
-      "title": "Applications Open for Upcoming Vacancy on the Yuma County Superior Court",
-      "url": "https://azgovernor.gov/office-arizona-governor/news/2026/10/applications-open-upcoming-vacancy-yuma-county-superior-court",
       "feed": "governor"
     },
     {
