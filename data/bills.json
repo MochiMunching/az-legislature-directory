@@ -1,6 +1,6 @@
 {
   "source": "Open States API v3",
-  "retrieved": "2026-12-10",
+  "retrieved": "2026-12-12",
   "session": "57th-2nd-regular",
   "bills": [
     {
@@ -10418,101 +10418,6 @@
         }
       ],
       "topic": "regulatory",
-      "notes": "priority 1; SBDC to confirm",
-      "priority": "1",
-      "category": "core small business",
-      "status": "died in committee",
-      "why": "directly about small business, commerce or state contracting"
-    },
-    {
-      "id": "ocd-bill/bce40fd9-36c7-4cb6-8ec5-6ea7f4edc572",
-      "identifier": "HB 2858",
-      "title": "state contracting; businesses",
-      "session": "57th-2nd-regular",
-      "chamber": "H",
-      "subjects": [],
-      "latest_action": {
-        "date": "2026-02-11",
-        "description": "DPA"
-      },
-      "actions": [
-        {
-          "date": "2026-01-21",
-          "description": "House First Reading.",
-          "classification": [
-            "reading-1"
-          ]
-        },
-        {
-          "date": "2026-01-22",
-          "description": "House Second Reading",
-          "classification": [
-            "reading-2"
-          ]
-        },
-        {
-          "date": "2026-02-11",
-          "description": "DPA",
-          "classification": [
-            "amendment-passage"
-          ]
-        }
-      ],
-      "sponsors": [
-        {
-          "name": "Walt Blackman",
-          "primary": true,
-          "classification": "primary",
-          "member_id": 2356
-        }
-      ],
-      "roll_calls": [],
-      "url": "https://openstates.org/az/bills/57th-2nd-regular/HB2858/",
-      "documents": [
-        {
-          "kind": "document",
-          "note": "HOUSE SUMMARY: 02/10/2026 Government",
-          "date": "",
-          "url": "https://www.azleg.gov/legtext/57leg/2R/summary/H.HB2858_020626_GOV.DOCX.htm",
-          "media_type": "text/html"
-        },
-        {
-          "kind": "document",
-          "note": "HOUSE SUMMARY: 02/13/2026 Caucus & COW",
-          "date": "",
-          "url": "https://www.azleg.gov/legtext/57leg/2R/summary/H.HB2858_021126_CAUCUSCOW.DOCX.htm",
-          "media_type": "text/html"
-        },
-        {
-          "kind": "version",
-          "note": "HOUSE - Government (536756)",
-          "date": "",
-          "url": "https://apps.azleg.gov/BillStatus/GetDocumentPdf/536756",
-          "media_type": "application/pdf"
-        },
-        {
-          "kind": "version",
-          "note": "HOUSE - Government",
-          "date": "",
-          "url": "https://apps.azleg.gov/BillStatus/GetDocumentPdf/536928",
-          "media_type": "application/pdf"
-        },
-        {
-          "kind": "version",
-          "note": "Introduced Version",
-          "date": "",
-          "url": "https://www.azleg.gov/legtext/57leg/2R/bills/HB2858P.htm",
-          "media_type": "text/html"
-        },
-        {
-          "kind": "version",
-          "note": "Introduced Version",
-          "date": "",
-          "url": "https://www.azleg.gov/legtext/57leg/2r/bills/hb2858p.pdf",
-          "media_type": "application/pdf"
-        }
-      ],
-      "topic": "small business",
       "notes": "priority 1; SBDC to confirm",
       "priority": "1",
       "category": "core small business",

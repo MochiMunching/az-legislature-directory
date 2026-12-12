@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-12",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-10",
-      "last_ok": "2026-12-10"
+      "checked": "2026-12-12",
+      "last_ok": "2026-12-12"
     },
     {
       "id": "azmirror",
@@ -17,17 +17,17 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-10",
-      "last_ok": "2026-12-10"
+      "checked": "2026-12-12",
+      "last_ok": "2026-12-12"
     },
     {
       "id": "chamber",
       "name": "Chamber Business News",
       "url": "https://chamberbusinessnews.com",
       "ok": true,
-      "count": 6,
-      "checked": "2026-12-10",
-      "last_ok": "2026-12-10"
+      "count": 5,
+      "checked": "2026-12-12",
+      "last_ok": "2026-12-12"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-10",
-      "last_ok": "2026-12-10"
+      "checked": "2026-12-12",
+      "last_ok": "2026-12-12"
     },
     {
       "id": "bills",
@@ -44,11 +44,71 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-10",
-      "last_ok": "2026-12-10"
+      "checked": "2026-12-12",
+      "last_ok": "2026-12-12"
     }
   ],
   "items": [
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-11",
+      "title": "Arizona among states rethinking the tax breaks that lured data centers amid voter fury",
+      "url": "https://azmirror.com/2026/12/11/repub/arizona-among-states-rethinking-the-tax-breaks-that-lured-data-centers-amid-voter-fury/",
+      "summary": "In Republican and Democratic states alike, lawmakers say tax breaks for data centers will be on the chopping block when they begin their legislative sessions next month. Following an election that saw overwhelming voter backlash against dat",
+      "bills": []
+    },
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-11",
+      "title": "Majority of states need to delay enforcing work requirements on Medicaid populations",
+      "url": "https://azmirror.com/2026/12/11/repub/majority-of-states-need-to-delay-enforcing-work-requirements-on-medicaid-populations/",
+      "summary": "At least 30 of the 44 states and jurisdictions mandated to implement work requirements in their Medicaid programs by Jan. 1 have opted into the Centers for Medicare & Medicaid’s offer of a six-month reprieve on enforcement to June 30, 2027.",
+      "bills": []
+    },
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-10",
+      "title": "Democrats unveil sweeping abortion-rights bill ahead of taking control of Congress",
+      "url": "https://azmirror.com/2026/12/10/repub/democrats-unveil-sweeping-abortion-rights-bill-ahead-of-taking-control-of-congress/",
+      "summary": "WASHINGTON — Democrats in Congress introduced a sweeping abortion-rights bill Tuesday in an effort to establish the parameters of debate over reproductive rights when they take control of both chambers of Congress next month. The bill, spon",
+      "bills": []
+    },
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-10",
+      "title": "Kris Mayes steers $1M in Amazon settlement money to Arizona food banks",
+      "url": "https://azmirror.com/2026/12/10/kris-mayes-steers-1m-in-amazon-settlement-money-to-arizona-food-banks/",
+      "summary": "Arizona food banks will be getting a $1 million boost thanks to money from a settlement the state reached with online retail giant Amazon in a consumer fraud case, Attorney General Kris Mayes announced Thursday. Although Amazon denied viola",
+      "bills": []
+    },
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-10",
+      "title": "What to know about a looming federal ban on hemp products",
+      "url": "https://azmirror.com/2026/12/10/repub/what-to-know-about-a-looming-federal-ban-on-hemp-products/",
+      "summary": "Intoxicating hemp products are set to become illegal on Friday, absent congressional action, upending a controversial but lucrative market across the country. Under current federal law, products with certain levels of tetrahydrocannabinol, ",
+      "bills": []
+    },
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-10",
+      "title": "Feds ask judge to dismiss Arizona, Nevada lawsuit over Colorado River cuts",
+      "url": "https://azmirror.com/2026/12/10/repub/feds-ask-judge-to-dismiss-arizona-nevada-lawsuit-over-colorado-river-cuts/",
+      "summary": "Nevada and Arizona earlier this year sued the Trump administration over a plan to drastically cut the states’ share of Colorado River water; now the federal government is asking a district court judge to dismiss the lawsuit. The Department ",
+      "bills": []
+    },
     {
       "source": "governor",
       "source_name": "Governor's Office",
@@ -174,72 +234,12 @@
       "bills": []
     },
     {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-11-25",
-      "title": "Sponsored Commentary: Immigrant talent powers the American economy",
-      "url": "https://azmirror.com/2026/11/25/immigrant-talent-powers-the-american-economy/",
-      "summary": "At 1 a.m., logistics workers in Kentucky start the night shift at a fulfillment center, packing and loading boxes for morning deliveries. (Photo by Getty / Me 3645 Studio) At 4 a.m., farm workers in Iowa walk their cows to the milking parlo",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-11-24",
-      "title": "Anti-abortion groups ask to defend abortion restrictions in place of Republican legislative leaders",
-      "url": "https://azmirror.com/2026/11/24/anti-abortion-groups-ask-to-defend-abortion-restrictions-in-place-of-republican-legislative-leaders/",
-      "summary": "Anti-abortion groups are petitioning the state appellate court to let them defend a series of Arizona laws that make it harder for women to obtain an abortion, in the hopes of keeping the case alive even when Republican lawmakers lose contr",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-11-24",
-      "title": "Democratic Senate majority looks to restore permanent early voter list, nix school funding cap",
-      "url": "https://azmirror.com/2026/11/23/democratic-senate-majority-looks-to-restore-permanent-early-voter-list-nix-school-funding-cap/",
-      "summary": "The first bills Democrats in the Arizona Senate proposed after winning a legislative majority earlier this month are aimed at making voting more accessible and would remove a decades-old barrier that has in recent years made it more difficu",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-11-23",
-      "title": "22 states sue feds over rule stripping housing aid from mixed-status immigrant families",
-      "url": "https://azmirror.com/2026/11/23/repub/22-states-sue-feds-over-rule-stripping-housing-aid-from-mixed-status-immigrant-families/",
-      "summary": "A coalition of 22 states is suing to block a federal rule change that would strip housing assistance from “mixed-status” families — those including U.S. citizens and people without legal immigration status. Under the U.S. Department of Hous",
-      "bills": []
-    },
-    {
       "source": "governor",
       "source_name": "Governor's Office",
       "date": "2026-11-20",
       "title": "Governor Katie Hobbs Announces Funding for Infrastructure Projects in 15 Arizona Communities",
       "url": "https://azgovernor.gov/office-arizona-governor/news/2026/11/governor-katie-hobbs-announces-funding-infrastructure-projects",
       "feed": "governor"
-    },
-    {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-11-19",
-      "title": "Incoming Democratic leader promises a more respectful Arizona Legislature",
-      "url": "https://azmirror.com/2026/11/18/incoming-democratic-leader-promises-more-a-more-respectful-arizona-legislature/",
-      "summary": "It will be a whole new world in the coming year with Democrats at the helm of the Arizona Legislature, and one of the favorite punching bags for Republicans at Capitol is hopeful that will mean a shift toward collegiality. “By God, I hope i",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-11-17",
-      "title": "Women-powered midterm wins could lower energy bills and fight data centers",
-      "url": "https://azmirror.com/2026/11/17/women-powered-midterm-wins-could-lower-energy-bills-and-fight-data-centers/",
-      "summary": "Last November, two gubernatorial elections foreshadowed just how fed up Americans were becoming with rising electricity costs and the proliferation of data centers. Virginians elected Abigail Spanberger, a Democrat who flipped the seat blue",
-      "bills": []
     },
     {
       "source": "governor",
@@ -345,16 +345,6 @@
       "title": "Governor Katie Hobbs and ADWR Join Nevada in Colorado River Lawsuit to Block Federal Cuts to Lower Basin Water Supplies",
       "url": "https://azgovernor.gov/office-arizona-governor/news/2026/10/governor-katie-hobbs-and-adwr-join-nevada-colorado-river",
       "feed": "governor"
-    },
-    {
-      "source": "news",
-      "source_name": "Chamber Business News",
-      "feed": "chamber",
-      "date": "2026-10-12",
-      "title": "Spotlight AZ: Sundt",
-      "url": "https://chamberbusinessnews.com/2026/10/12/spotlight-az-sundt/?utm_source=rss&utm_medium=rss&utm_campaign=spotlight-az-sundt",
-      "summary": "From transportation and water infrastructure to advanced manufacturing facilities, Sundt Construction has helped build Arizona’s economy since 1929. Headquartered in Tempe, the 100% employee-owned company is investing in new facilities, wor",
-      "bills": []
     }
   ]
 }
