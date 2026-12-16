@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "keep_days": 60,
   "sources": [
     {
@@ -7,9 +7,9 @@
       "name": "Governor's Office",
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
-      "count": 11,
-      "checked": "2026-12-15",
-      "last_ok": "2026-12-15"
+      "count": 10,
+      "checked": "2026-12-16",
+      "last_ok": "2026-12-16"
     },
     {
       "id": "azmirror",
@@ -17,8 +17,8 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-15",
-      "last_ok": "2026-12-15"
+      "checked": "2026-12-16",
+      "last_ok": "2026-12-16"
     },
     {
       "id": "chamber",
@@ -26,8 +26,8 @@
       "url": "https://chamberbusinessnews.com",
       "ok": true,
       "count": 5,
-      "checked": "2026-12-15",
-      "last_ok": "2026-12-15"
+      "checked": "2026-12-16",
+      "last_ok": "2026-12-16"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-15",
-      "last_ok": "2026-12-15"
+      "checked": "2026-12-16",
+      "last_ok": "2026-12-16"
     },
     {
       "id": "bills",
@@ -44,11 +44,21 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-15",
-      "last_ok": "2026-12-15"
+      "checked": "2026-12-16",
+      "last_ok": "2026-12-16"
     }
   ],
   "items": [
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-15",
+      "title": "Prop. 319 backers press Phoenix to shut off photo radar now instead of waiting for 2028 vote",
+      "url": "https://azmirror.com/2026/12/15/prop-319-backers-press-phoenix-to-shut-off-photo-radar-now-instead-of-waiting-for-2028-vote/",
+      "summary": "If Phoenix wants to keep using photo radar for traffic enforcement, the city needs approval from voters. But proponents of Proposition 319, the successful 2026 ballot measure banning new photo enforcement systems and requiring electoral app",
+      "bills": []
+    },
     {
       "source": "news",
       "source_name": "Arizona Mirror",
@@ -224,16 +234,6 @@
       "feed": "governor"
     },
     {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-11-30",
-      "title": "Reproductive health providers say workforce shortage worsened by abortion bans",
-      "url": "https://azmirror.com/2026/11/30/repub/reproductive-health-providers-say-workforce-shortage-worsened-by-abortion-bans/",
-      "summary": "Reproductive health providers around the country say state abortion bans and federal policy changes have exacerbated workforce shortages, according to a new report. Too few workers, especially in rural areas, as well as difficulty retaining",
-      "bills": []
-    },
-    {
       "source": "governor",
       "source_name": "Governor's Office",
       "date": "2026-11-20",
@@ -336,14 +336,6 @@
       "date": "2026-10-20",
       "title": "Governor Katie Hobbs Delivers Utility Assistance to Nearly 30,000 Arizona Families",
       "url": "https://azgovernor.gov/office-arizona-governor/news/2026/10/governor-katie-hobbs-delivers-utility-assistance-nearly-30000",
-      "feed": "governor"
-    },
-    {
-      "source": "governor",
-      "source_name": "Governor's Office",
-      "date": "2026-10-16",
-      "title": "Governor Katie Hobbs and ADWR Join Nevada in Colorado River Lawsuit to Block Federal Cuts to Lower Basin Water Supplies",
-      "url": "https://azgovernor.gov/office-arizona-governor/news/2026/10/governor-katie-hobbs-and-adwr-join-nevada-colorado-river",
       "feed": "governor"
     }
   ]
