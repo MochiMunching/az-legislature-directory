@@ -7,7 +7,7 @@
       "name": "Governor's Office",
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
-      "count": 10,
+      "count": 11,
       "checked": "2026-12-16",
       "last_ok": "2026-12-16"
     },
@@ -49,6 +49,34 @@
     }
   ],
   "items": [
+    {
+      "source": "governor",
+      "source_name": "Governor's Office",
+      "date": "2026-12-16",
+      "title": "Governor Katie Hobbs Relieves Arizonans of Over $140 Million in Medical Debt",
+      "url": "https://azgovernor.gov/office-arizona-governor/news/2026/12/governor-katie-hobbs-relieves-arizonans-over-140-million",
+      "feed": "governor"
+    },
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-16",
+      "title": "Another $140M in medical debt forgiven",
+      "url": "https://azmirror.com/2026/12/16/another-140m-in-medical-debt-forgiven/",
+      "summary": "Arizonans will see another $140 million in medical debts erased, Gov. Katie Hobbs announced Wednesday. That brings total medical debt relief through a partnership between the Hobbs administration and the nonprofit Undue Medical Debt to more",
+      "bills": []
+    },
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-16",
+      "title": "‘We are outgunned’: AI cyberattacks expose weak defenses of Arizona and other state governments",
+      "url": "https://azmirror.com/2026/12/16/repub/we-are-outgunned-ai-cyberattacks-expose-weak-defenses-of-arizona-and-other-state-governments/",
+      "summary": "Following a spree of artificial intelligence cyberattacks that took down dozens of critical state systems this month, experts say the episode is likely just the beginning of a fast-unfurling crisis that could threaten core government functi",
+      "bills": []
+    },
     {
       "source": "news",
       "source_name": "Arizona Mirror",
@@ -193,26 +221,6 @@
       "title": "Hoffman loses bid to block subpoena in Clean Elections probe, but can refile",
       "url": "https://azmirror.com/2026/12/04/hoffman-loses-bid-to-block-subpoena-in-clean-elections-probe-but-can-refile/",
       "summary": "A federal judge has dismissed Republican state Sen. Jake Hoffman’s lawsuit claiming a subpoena sent to him by regulators who oversee Arizona’s public campaign finance system unconstitutionally asked him to disclose information on his politi",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-12-03",
-      "title": "New federal definition of ‘ultra-processed’ food could reshape nutrition policy and regulation",
-      "url": "https://azmirror.com/2026/12/03/repub/new-federal-definition-of-ultra-processed-food-could-reshape-nutrition-policy-and-regulation/",
-      "summary": "The Trump administration proposed the first federal definition for ultra-processed foods on Wednesday, meeting a long-standing goal of U.S. Health and Human Services Secretary Robert F. Kennedy Jr. and his Make America Healthy Again movemen",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-12-02",
-      "title": "In a historic first, US population could shrink this year",
-      "url": "https://azmirror.com/2026/12/02/repub/in-a-historic-first-us-population-could-shrink-this-year/",
-      "summary": "U.S. population could fall this year for the first time in the nation’s history and continue dropping until 2028, putting a damper on economic growth, according to a Brookings Institution report released Tuesday. Lower immigration will cut ",
       "bills": []
     },
     {
