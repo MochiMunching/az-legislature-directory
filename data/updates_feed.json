@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-16",
-      "last_ok": "2026-12-16"
+      "checked": "2026-12-17",
+      "last_ok": "2026-12-17"
     },
     {
       "id": "azmirror",
@@ -17,8 +17,8 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-16",
-      "last_ok": "2026-12-16"
+      "checked": "2026-12-17",
+      "last_ok": "2026-12-17"
     },
     {
       "id": "chamber",
@@ -26,8 +26,8 @@
       "url": "https://chamberbusinessnews.com",
       "ok": true,
       "count": 5,
-      "checked": "2026-12-16",
-      "last_ok": "2026-12-16"
+      "checked": "2026-12-17",
+      "last_ok": "2026-12-17"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-16",
-      "last_ok": "2026-12-16"
+      "checked": "2026-12-17",
+      "last_ok": "2026-12-17"
     },
     {
       "id": "bills",
@@ -44,11 +44,29 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-16",
-      "last_ok": "2026-12-16"
+      "checked": "2026-12-17",
+      "last_ok": "2026-12-17"
     }
   ],
   "items": [
+    {
+      "source": "governor",
+      "source_name": "Governor's Office",
+      "date": "2026-12-17",
+      "title": "Lt. Governor-Elect Giles Kicks Off Workforce Initiative with Arizona Business, Education and Community Leaders",
+      "url": "https://azgovernor.gov/office-arizona-governor/news/2026/12/lt-governor-elect-giles-kicks-workforce-initiative-arizona",
+      "feed": "governor"
+    },
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-17",
+      "title": "States look to fine Walmart, Amazon for low-wage workers on Medicaid",
+      "url": "https://azmirror.com/2026/12/17/repub/states-look-to-fine-walmart-amazon-for-low-wage-workers-on-medicaid/",
+      "summary": "More states are looking to force large corporations such as Walmart and Amazon to help shoulder health insurance costs when a significant number of their employees get coverage through taxpayer-funded Medicaid. California, New Jersey and a ",
+      "bills": []
+    },
     {
       "source": "governor",
       "source_name": "Governor's Office",
@@ -215,16 +233,6 @@
     },
     {
       "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-12-04",
-      "title": "Hoffman loses bid to block subpoena in Clean Elections probe, but can refile",
-      "url": "https://azmirror.com/2026/12/04/hoffman-loses-bid-to-block-subpoena-in-clean-elections-probe-but-can-refile/",
-      "summary": "A federal judge has dismissed Republican state Sen. Jake Hoffman’s lawsuit claiming a subpoena sent to him by regulators who oversee Arizona’s public campaign finance system unconstitutionally asked him to disclose information on his politi",
-      "bills": []
-    },
-    {
-      "source": "news",
       "source_name": "Chamber Business News",
       "feed": "chamber",
       "date": "2026-12-02",
@@ -336,14 +344,6 @@
       "date": "2026-10-23",
       "title": "Governor Katie Hobbs Invests $16 Million to Address Homelessness through Expanded Shelter and Services",
       "url": "https://azgovernor.gov/office-arizona-governor/news/2026/10/governor-katie-hobbs-invests-16-million-address-homelessness",
-      "feed": "governor"
-    },
-    {
-      "source": "governor",
-      "source_name": "Governor's Office",
-      "date": "2026-10-20",
-      "title": "Governor Katie Hobbs Delivers Utility Assistance to Nearly 30,000 Arizona Families",
-      "url": "https://azgovernor.gov/office-arizona-governor/news/2026/10/governor-katie-hobbs-delivers-utility-assistance-nearly-30000",
       "feed": "governor"
     }
   ]
