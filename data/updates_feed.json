@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-17",
-      "last_ok": "2026-12-17"
+      "checked": "2026-12-18",
+      "last_ok": "2026-12-18"
     },
     {
       "id": "azmirror",
@@ -17,8 +17,8 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-17",
-      "last_ok": "2026-12-17"
+      "checked": "2026-12-18",
+      "last_ok": "2026-12-18"
     },
     {
       "id": "chamber",
@@ -26,8 +26,8 @@
       "url": "https://chamberbusinessnews.com",
       "ok": true,
       "count": 5,
-      "checked": "2026-12-17",
-      "last_ok": "2026-12-17"
+      "checked": "2026-12-18",
+      "last_ok": "2026-12-18"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-17",
-      "last_ok": "2026-12-17"
+      "checked": "2026-12-18",
+      "last_ok": "2026-12-18"
     },
     {
       "id": "bills",
@@ -44,8 +44,8 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-17",
-      "last_ok": "2026-12-17"
+      "checked": "2026-12-18",
+      "last_ok": "2026-12-18"
     }
   ],
   "items": [
@@ -56,6 +56,16 @@
       "title": "Lt. Governor-Elect Giles Kicks Off Workforce Initiative with Arizona Business, Education and Community Leaders",
       "url": "https://azgovernor.gov/office-arizona-governor/news/2026/12/lt-governor-elect-giles-kicks-workforce-initiative-arizona",
       "feed": "governor"
+    },
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-17",
+      "title": "Congress OKs bill to speed up Grand Canyon work after Bravo fire, but there’s still no funding",
+      "url": "https://azmirror.com/2026/12/17/congress-oks-bill-to-speed-up-grand-canyon-work-after-bravo-fire-but-theres-still-no-funding/",
+      "summary": "More than a year ago, nearly 150,000 acres on the North Rim of the Grand Canyon burned in the Dragon Bravo fire, destroying historic buildings and scenic views. Late Wednesday, the U.S. Senate green-lighted federal legislation that could he",
+      "bills": []
     },
     {
       "source": "news",
@@ -219,16 +229,6 @@
       "title": "Why a city that rarely noticed its symphony suddenly fought to save it. Now what?",
       "url": "https://azmirror.com/2026/12/07/phoenix-symphony-crisis-averted-now-what/",
       "summary": "The Phoenix Symphony is in crisis. Phoenix Symphony CEO Peter Kjome dropped the bomb on Oct. 20. “Although ticket sales have increased, contributed revenue has grown, and administrative and operating expense reductions have been made, these",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-12-05",
-      "title": "Trump celebrates Arizona chip boom, claiming credit the CHIPS Act earned",
-      "url": "https://azmirror.com/2026/12/04/trump-celebrates-arizona-chip-boom-claiming-credit-the-chips-act-earned/",
-      "summary": "A day after a congressional committee grilled Nvidia CEO Jensen Huang over whether his extramarital affair with a suspected Chinese spy jeopardized national security, President Donald Trump flew to Phoenix to celebrate the expansion of a Ta",
       "bills": []
     },
     {
