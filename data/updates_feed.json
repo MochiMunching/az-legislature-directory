@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-18",
-      "last_ok": "2026-12-18"
+      "checked": "2026-12-19",
+      "last_ok": "2026-12-19"
     },
     {
       "id": "azmirror",
@@ -17,8 +17,8 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-18",
-      "last_ok": "2026-12-18"
+      "checked": "2026-12-19",
+      "last_ok": "2026-12-19"
     },
     {
       "id": "chamber",
@@ -26,8 +26,8 @@
       "url": "https://chamberbusinessnews.com",
       "ok": true,
       "count": 5,
-      "checked": "2026-12-18",
-      "last_ok": "2026-12-18"
+      "checked": "2026-12-19",
+      "last_ok": "2026-12-19"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-18",
-      "last_ok": "2026-12-18"
+      "checked": "2026-12-19",
+      "last_ok": "2026-12-19"
     },
     {
       "id": "bills",
@@ -44,11 +44,21 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-18",
-      "last_ok": "2026-12-18"
+      "checked": "2026-12-19",
+      "last_ok": "2026-12-19"
     }
   ],
   "items": [
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-18",
+      "title": "APS rate hike makes unlikely political allies",
+      "url": "https://azmirror.com/2026/12/18/aps-rate-hike-makes-unlikely-political-allies/",
+      "summary": "The Arizona Corporation Commission approved an 11% rate increase for Arizona Public Service after a contentious 14 hour meeting Thursday. APS, the state’s largest utility company, initially sought a 14% increase from the Republican-led Corp",
+      "bills": []
+    },
     {
       "source": "governor",
       "source_name": "Governor's Office",
@@ -219,16 +229,6 @@
       "title": "Amid rising hunger, Trump changes could push millions more off federal food aid",
       "url": "https://azmirror.com/2026/12/08/repub/amid-rising-hunger-trump-changes-could-push-millions-more-off-federal-food-aid/",
       "summary": "While anti-hunger advocates lobby Congress to reverse deep cuts to food aid, the Trump administration is pursuing further changes that would remove millions more people from the nation’s largest food assistance program. The U.S. Department ",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-12-07",
-      "title": "Why a city that rarely noticed its symphony suddenly fought to save it. Now what?",
-      "url": "https://azmirror.com/2026/12/07/phoenix-symphony-crisis-averted-now-what/",
-      "summary": "The Phoenix Symphony is in crisis. Phoenix Symphony CEO Peter Kjome dropped the bomb on Oct. 20. “Although ticket sales have increased, contributed revenue has grown, and administrative and operating expense reductions have been made, these",
       "bills": []
     },
     {
