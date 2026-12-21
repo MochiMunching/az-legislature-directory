@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-20",
-      "last_ok": "2026-12-20"
+      "checked": "2026-12-21",
+      "last_ok": "2026-12-21"
     },
     {
       "id": "azmirror",
@@ -17,17 +17,17 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-20",
-      "last_ok": "2026-12-20"
+      "checked": "2026-12-21",
+      "last_ok": "2026-12-21"
     },
     {
       "id": "chamber",
       "name": "Chamber Business News",
       "url": "https://chamberbusinessnews.com",
       "ok": true,
-      "count": 5,
-      "checked": "2026-12-20",
-      "last_ok": "2026-12-20"
+      "count": 6,
+      "checked": "2026-12-21",
+      "last_ok": "2026-12-21"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-20",
-      "last_ok": "2026-12-20"
+      "checked": "2026-12-21",
+      "last_ok": "2026-12-21"
     },
     {
       "id": "bills",
@@ -44,11 +44,39 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-20",
-      "last_ok": "2026-12-20"
+      "checked": "2026-12-21",
+      "last_ok": "2026-12-21"
     }
   ],
   "items": [
+    {
+      "source": "governor",
+      "source_name": "Governor's Office",
+      "date": "2026-12-21",
+      "title": "Governor Hobbs Announces Appointment of Eliza B. Johnson to Yuma County Superior Court",
+      "url": "https://azgovernor.gov/office-arizona-governor/news/2026/12/governor-hobbs-announces-appointment-eliza-b-johnson-yuma",
+      "feed": "governor"
+    },
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-21",
+      "title": "Arizona Democrats aim to repeal remaining parts of ‘show me your papers’ law",
+      "url": "https://azmirror.com/2026/12/21/arizona-democrats-aim-to-repeal-remaining-parts-of-show-me-your-papers-law/",
+      "summary": "Arizona Democrats are proposing a sweeping overhaul of the state’s immigration laws that would repeal the infamous “show me your papers” law and prohibit law enforcement agencies from helping federal officials deport immigrants. For years, ",
+      "bills": []
+    },
+    {
+      "source": "news",
+      "source_name": "Chamber Business News",
+      "feed": "chamber",
+      "date": "2026-12-21",
+      "title": "$5 billion pipeline project to diversify Arizona’s fuel supply, bolster energy security",
+      "url": "https://chamberbusinessnews.com/2026/12/21/5-billion-pipeline-project-to-diversify-arizonas-fuel-supply-bolster-energy-security/?utm_source=rss&utm_medium=rss&utm_campaign=5-billion-pipeline-project-to-diversify-arizonas-fuel-supply-bolster-energy-security",
+      "summary": "A major energy infrastructure project that includes a new fuel storage facility in Buckeye promises to diversify Arizona’s fuel supply, improve the state’s energy security and help meet the demands of a growing economy. Phillips 66, Kinder ",
+      "bills": []
+    },
     {
       "source": "news",
       "source_name": "Arizona Mirror",
@@ -223,16 +251,6 @@
     },
     {
       "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-12-08",
-      "title": "Amid rising hunger, Trump changes could push millions more off federal food aid",
-      "url": "https://azmirror.com/2026/12/08/repub/amid-rising-hunger-trump-changes-could-push-millions-more-off-federal-food-aid/",
-      "summary": "While anti-hunger advocates lobby Congress to reverse deep cuts to food aid, the Trump administration is pursuing further changes that would remove millions more people from the nation’s largest food assistance program. The U.S. Department ",
-      "bills": []
-    },
-    {
-      "source": "news",
       "source_name": "Chamber Business News",
       "feed": "chamber",
       "date": "2026-12-02",
@@ -337,14 +355,6 @@
       "url": "https://chamberbusinessnews.com/2026/10/26/intel-advances-chandler-chip-factory-targets-operations-by-end-of-2028/?utm_source=rss&utm_medium=rss&utm_campaign=intel-advances-chandler-chip-factory-targets-operations-by-end-of-2028",
       "summary": "Intel says construction and equipment installation are underway at its Fab 62 facility in Chandler, with operations expected to begin by the end of 2028, another expansion of Arizona’s role in American semiconductor manufacturing. The facto",
       "bills": []
-    },
-    {
-      "source": "governor",
-      "source_name": "Governor's Office",
-      "date": "2026-10-23",
-      "title": "Governor Katie Hobbs Invests $16 Million to Address Homelessness through Expanded Shelter and Services",
-      "url": "https://azgovernor.gov/office-arizona-governor/news/2026/10/governor-katie-hobbs-invests-16-million-address-homelessness",
-      "feed": "governor"
     }
   ]
 }
