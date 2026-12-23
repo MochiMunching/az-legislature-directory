@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-22",
-      "last_ok": "2026-12-22"
+      "checked": "2026-12-23",
+      "last_ok": "2026-12-23"
     },
     {
       "id": "azmirror",
@@ -17,8 +17,8 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-22",
-      "last_ok": "2026-12-22"
+      "checked": "2026-12-23",
+      "last_ok": "2026-12-23"
     },
     {
       "id": "chamber",
@@ -26,8 +26,8 @@
       "url": "https://chamberbusinessnews.com",
       "ok": true,
       "count": 6,
-      "checked": "2026-12-22",
-      "last_ok": "2026-12-22"
+      "checked": "2026-12-23",
+      "last_ok": "2026-12-23"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-22",
-      "last_ok": "2026-12-22"
+      "checked": "2026-12-23",
+      "last_ok": "2026-12-23"
     },
     {
       "id": "bills",
@@ -44,11 +44,39 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-22",
-      "last_ok": "2026-12-22"
+      "checked": "2026-12-23",
+      "last_ok": "2026-12-23"
     }
   ],
   "items": [
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-23",
+      "title": "Commentary: Arizona should cap what AI agents and their operators can do",
+      "url": "https://azmirror.com/2026/12/23/arizona-should-cap-what-ai-agents-and-their-operators-can-do/",
+      "summary": "OpenAI has paused one of its own experimental models because its AI agents stopped doing their jobs and started following their own interests. According to OpenAI’s Dec. 20 report, agents built on the EIM1 model were assigned to improve chi",
+      "bills": []
+    },
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-23",
+      "title": "Commissioner who voted for APS rate hike wants to reconsider",
+      "url": "https://azmirror.com/2026/12/22/commissioner-who-voted-for-aps-rate-hike-wants-to-reconsider/",
+      "summary": "Less than a week after the state’s utility regulation board approved an 11% rate hike for the electric customers of Arizona Public Service, one of the commissioners who voted in favor of the increase wants the board to reconsider. At the en",
+      "bills": []
+    },
+    {
+      "source": "governor",
+      "source_name": "Governor's Office",
+      "date": "2026-12-22",
+      "title": "Governor Katie Hobbs Announces Appointments of Six New Judges to Pima County Superior Court",
+      "url": "https://azgovernor.gov/office-arizona-governor/news/2026/12/governor-katie-hobbs-announces-appointments-six-new-judges-pima",
+      "feed": "governor"
+    },
     {
       "source": "governor",
       "source_name": "Governor's Office",
@@ -214,26 +242,6 @@
       "bills": []
     },
     {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-12-10",
-      "title": "What to know about a looming federal ban on hemp products",
-      "url": "https://azmirror.com/2026/12/10/repub/what-to-know-about-a-looming-federal-ban-on-hemp-products/",
-      "summary": "Intoxicating hemp products are set to become illegal on Friday, absent congressional action, upending a controversial but lucrative market across the country. Under current federal law, products with certain levels of tetrahydrocannabinol, ",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-12-10",
-      "title": "Feds ask judge to dismiss Arizona, Nevada lawsuit over Colorado River cuts",
-      "url": "https://azmirror.com/2026/12/10/repub/feds-ask-judge-to-dismiss-arizona-nevada-lawsuit-over-colorado-river-cuts/",
-      "summary": "Nevada and Arizona earlier this year sued the Trump administration over a plan to drastically cut the states’ share of Colorado River water; now the federal government is asking a district court judge to dismiss the lawsuit. The Department ",
-      "bills": []
-    },
-    {
       "source": "governor",
       "source_name": "Governor's Office",
       "date": "2026-12-09",
@@ -317,14 +325,6 @@
       "url": "https://www.azjlbc.gov/mfh/mfh-nov-26.pdf",
       "summary": "Nonpartisan budget staff report: state revenue against the budget forecast, plus agency reports.",
       "feed": "jlbc"
-    },
-    {
-      "source": "governor",
-      "source_name": "Governor's Office",
-      "date": "2026-10-30",
-      "title": "Governor Katie Hobbs visits Heber-Overgaard, Declares State of Emergency for Navajo, Coconino Counties Due to Extreme Weather Events",
-      "url": "https://azgovernor.gov/office-arizona-governor/news/2026/10/governor-katie-hobbs-visits-heber-overgaard-declares-state",
-      "feed": "governor"
     },
     {
       "source": "news",
