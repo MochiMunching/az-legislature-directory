@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-23",
-      "last_ok": "2026-12-23"
+      "checked": "2026-12-24",
+      "last_ok": "2026-12-24"
     },
     {
       "id": "azmirror",
@@ -17,8 +17,8 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-23",
-      "last_ok": "2026-12-23"
+      "checked": "2026-12-24",
+      "last_ok": "2026-12-24"
     },
     {
       "id": "chamber",
@@ -26,8 +26,8 @@
       "url": "https://chamberbusinessnews.com",
       "ok": true,
       "count": 6,
-      "checked": "2026-12-23",
-      "last_ok": "2026-12-23"
+      "checked": "2026-12-24",
+      "last_ok": "2026-12-24"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-23",
-      "last_ok": "2026-12-23"
+      "checked": "2026-12-24",
+      "last_ok": "2026-12-24"
     },
     {
       "id": "bills",
@@ -44,11 +44,19 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-23",
-      "last_ok": "2026-12-23"
+      "checked": "2026-12-24",
+      "last_ok": "2026-12-24"
     }
   ],
   "items": [
+    {
+      "source": "governor",
+      "source_name": "Governor's Office",
+      "date": "2026-12-23",
+      "title": "Governor Katie Hobbs Announces Appointments of Four New Judges to Maricopa County Superior Court",
+      "url": "https://azgovernor.gov/office-arizona-governor/news/2026/12/governor-katie-hobbs-announces-appointments-four-new-judges",
+      "feed": "governor"
+    },
     {
       "source": "news",
       "source_name": "Arizona Mirror",
@@ -308,14 +316,6 @@
       "url": "https://chamberbusinessnews.com/2026/11/11/veteran-owned-defense-manufacturer-expands-mesa-operations-to-meet-growing-military-power-demands/?utm_source=rss&utm_medium=rss&utm_campaign=veteran-owned-defense-manufacturer-expands-mesa-operations-to-meet-growing-military-power-demands",
       "summary": "An Arizona-based defense technology manufacturer is expanding its operations in Mesa as the U.S. military’s growing reliance on drones, artificial intelligence and other advanced battlefield systems drives demand for reliable, portable powe",
       "bills": []
-    },
-    {
-      "source": "governor",
-      "source_name": "Governor's Office",
-      "date": "2026-11-02",
-      "title": "Governor Katie Hobbs Declares Statewide State of Emergency",
-      "url": "https://azgovernor.gov/office-arizona-governor/news/2026/11/governor-katie-hobbs-declares-statewide-state-emergency",
-      "feed": "governor"
     },
     {
       "source": "budget",
