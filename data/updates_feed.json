@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-24",
-      "last_ok": "2026-12-24"
+      "checked": "2026-12-25",
+      "last_ok": "2026-12-25"
     },
     {
       "id": "azmirror",
@@ -17,8 +17,8 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-24",
-      "last_ok": "2026-12-24"
+      "checked": "2026-12-25",
+      "last_ok": "2026-12-25"
     },
     {
       "id": "chamber",
@@ -26,8 +26,8 @@
       "url": "https://chamberbusinessnews.com",
       "ok": true,
       "count": 6,
-      "checked": "2026-12-24",
-      "last_ok": "2026-12-24"
+      "checked": "2026-12-25",
+      "last_ok": "2026-12-25"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-24",
-      "last_ok": "2026-12-24"
+      "checked": "2026-12-25",
+      "last_ok": "2026-12-25"
     },
     {
       "id": "bills",
@@ -44,11 +44,26 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-24",
-      "last_ok": "2026-12-24"
+      "checked": "2026-12-25",
+      "last_ok": "2026-12-25"
     }
   ],
   "items": [
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-25",
+      "title": "Sponsor says banning police agreements with federal immigration agencies vital to SB1070 repeal",
+      "url": "https://azmirror.com/2026/12/25/sponsor-says-banning-police-agreements-with-federal-immigration-agencies-vital-to-sb1070-repeal/",
+      "summary": "Seven law enforcement agencies in Arizona help federal immigration agents identify people eligible for deportation. Democrats want to put a stop to that. Senate Bill 1070 would forbid any law enforcement entity, jail, county or city from pa",
+      "bills": [
+        {
+          "bill": "SB 1070",
+          "tracked": false
+        }
+      ]
+    },
     {
       "source": "governor",
       "source_name": "Governor's Office",
@@ -237,16 +252,6 @@
       "title": "Democrats unveil sweeping abortion-rights bill ahead of taking control of Congress",
       "url": "https://azmirror.com/2026/12/10/repub/democrats-unveil-sweeping-abortion-rights-bill-ahead-of-taking-control-of-congress/",
       "summary": "WASHINGTON — Democrats in Congress introduced a sweeping abortion-rights bill Tuesday in an effort to establish the parameters of debate over reproductive rights when they take control of both chambers of Congress next month. The bill, spon",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-12-10",
-      "title": "Kris Mayes steers $1M in Amazon settlement money to Arizona food banks",
-      "url": "https://azmirror.com/2026/12/10/kris-mayes-steers-1m-in-amazon-settlement-money-to-arizona-food-banks/",
-      "summary": "Arizona food banks will be getting a $1 million boost thanks to money from a settlement the state reached with online retail giant Amazon in a consumer fraud case, Attorney General Kris Mayes announced Thursday. Although Amazon denied viola",
       "bills": []
     },
     {
