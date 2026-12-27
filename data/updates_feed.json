@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-26",
-      "last_ok": "2026-12-26"
+      "checked": "2026-12-27",
+      "last_ok": "2026-12-27"
     },
     {
       "id": "azmirror",
@@ -17,17 +17,17 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-26",
-      "last_ok": "2026-12-26"
+      "checked": "2026-12-27",
+      "last_ok": "2026-12-27"
     },
     {
       "id": "chamber",
       "name": "Chamber Business News",
       "url": "https://chamberbusinessnews.com",
       "ok": true,
-      "count": 5,
-      "checked": "2026-12-26",
-      "last_ok": "2026-12-26"
+      "count": 4,
+      "checked": "2026-12-27",
+      "last_ok": "2026-12-27"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-26",
-      "last_ok": "2026-12-26"
+      "checked": "2026-12-27",
+      "last_ok": "2026-12-27"
     },
     {
       "id": "bills",
@@ -44,8 +44,8 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-26",
-      "last_ok": "2026-12-26"
+      "checked": "2026-12-27",
+      "last_ok": "2026-12-27"
     }
   ],
   "items": [
@@ -339,16 +339,6 @@
       "title": "Phoenix leaders highlight innovation, collaboration as keys to sustaining economic growth",
       "url": "https://chamberbusinessnews.com/2026/10/29/phoenix-leaders-highlight-innovation-collaboration-as-keys-to-sustaining-economic-growth/?utm_source=rss&utm_medium=rss&utm_campaign=phoenix-leaders-highlight-innovation-collaboration-as-keys-to-sustaining-economic-growth",
       "summary": "Phoenix has emerged as a national leader in advanced manufacturing and technology investment, but sustaining that momentum will require more than attracting new companies and creating jobs. That was a central message from business, governme",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Chamber Business News",
-      "feed": "chamber",
-      "date": "2026-10-27",
-      "title": "Boeing honored for commitment to Arizona education, workforce development",
-      "url": "https://chamberbusinessnews.com/2026/10/27/boeing-honored-for-commitment-to-arizona-education-workforce-development/?utm_source=rss&utm_medium=rss&utm_campaign=boeing-honored-for-commitment-to-arizona-education-workforce-development",
-      "summary": "The Boeing Company’s efforts to strengthen Arizona’s talent pipeline and prepare students for careers in aerospace and advanced manufacturing earned the company statewide recognition last week from Education Forward Arizona. Boeing received",
       "bills": []
     }
   ]
