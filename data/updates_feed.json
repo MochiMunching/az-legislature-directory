@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-28",
-      "last_ok": "2026-12-28"
+      "checked": "2026-12-29",
+      "last_ok": "2026-12-29"
     },
     {
       "id": "azmirror",
@@ -17,17 +17,17 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-28",
-      "last_ok": "2026-12-28"
+      "checked": "2026-12-29",
+      "last_ok": "2026-12-29"
     },
     {
       "id": "chamber",
       "name": "Chamber Business News",
       "url": "https://chamberbusinessnews.com",
       "ok": true,
-      "count": 4,
-      "checked": "2026-12-28",
-      "last_ok": "2026-12-28"
+      "count": 3,
+      "checked": "2026-12-29",
+      "last_ok": "2026-12-29"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-28",
-      "last_ok": "2026-12-28"
+      "checked": "2026-12-29",
+      "last_ok": "2026-12-29"
     },
     {
       "id": "bills",
@@ -44,11 +44,21 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-28",
-      "last_ok": "2026-12-28"
+      "checked": "2026-12-29",
+      "last_ok": "2026-12-29"
     }
   ],
   "items": [
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-29",
+      "title": "Axon’s political influence in Scottsdale runs deep",
+      "url": "https://azmirror.com/2026/12/29/axons-political-influence-in-scottsdale-runs-deep/",
+      "summary": "Editor’s note: This is the first of two parts looking at the relationship between Axon, Scottsdale officials and Arizona lawmakers. As police technology company Axon sought approval from the Scottsdale City Council for their sprawling new h",
+      "bills": []
+    },
     {
       "source": "news",
       "source_name": "Arizona Mirror",
@@ -245,16 +255,6 @@
       "bills": []
     },
     {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-12-10",
-      "title": "Democrats unveil sweeping abortion-rights bill ahead of taking control of Congress",
-      "url": "https://azmirror.com/2026/12/10/repub/democrats-unveil-sweeping-abortion-rights-bill-ahead-of-taking-control-of-congress/",
-      "summary": "WASHINGTON — Democrats in Congress introduced a sweeping abortion-rights bill Tuesday in an effort to establish the parameters of debate over reproductive rights when they take control of both chambers of Congress next month. The bill, spon",
-      "bills": []
-    },
-    {
       "source": "governor",
       "source_name": "Governor's Office",
       "date": "2026-12-09",
@@ -289,6 +289,15 @@
       "feed": "governor"
     },
     {
+      "source": "budget",
+      "source_name": "JLBC",
+      "date": "2026-12-01",
+      "title": "Monthly Fiscal Highlights, December 2026",
+      "url": "https://www.azjlbc.gov/mfh/mfh-dec-26.pdf",
+      "summary": "Nonpartisan budget staff report: state revenue against the budget forecast, plus agency reports.",
+      "feed": "jlbc"
+    },
+    {
       "source": "governor",
       "source_name": "Governor's Office",
       "date": "2026-11-20",
@@ -320,25 +329,6 @@
       "title": "Veteran-owned defense manufacturer expands Mesa operations to meet growing military power demands",
       "url": "https://chamberbusinessnews.com/2026/11/11/veteran-owned-defense-manufacturer-expands-mesa-operations-to-meet-growing-military-power-demands/?utm_source=rss&utm_medium=rss&utm_campaign=veteran-owned-defense-manufacturer-expands-mesa-operations-to-meet-growing-military-power-demands",
       "summary": "An Arizona-based defense technology manufacturer is expanding its operations in Mesa as the U.S. military’s growing reliance on drones, artificial intelligence and other advanced battlefield systems drives demand for reliable, portable powe",
-      "bills": []
-    },
-    {
-      "source": "budget",
-      "source_name": "JLBC",
-      "date": "2026-11-01",
-      "title": "Monthly Fiscal Highlights, November 2026",
-      "url": "https://www.azjlbc.gov/mfh/mfh-nov-26.pdf",
-      "summary": "Nonpartisan budget staff report: state revenue against the budget forecast, plus agency reports.",
-      "feed": "jlbc"
-    },
-    {
-      "source": "news",
-      "source_name": "Chamber Business News",
-      "feed": "chamber",
-      "date": "2026-10-29",
-      "title": "Phoenix leaders highlight innovation, collaboration as keys to sustaining economic growth",
-      "url": "https://chamberbusinessnews.com/2026/10/29/phoenix-leaders-highlight-innovation-collaboration-as-keys-to-sustaining-economic-growth/?utm_source=rss&utm_medium=rss&utm_campaign=phoenix-leaders-highlight-innovation-collaboration-as-keys-to-sustaining-economic-growth",
-      "summary": "Phoenix has emerged as a national leader in advanced manufacturing and technology investment, but sustaining that momentum will require more than attracting new companies and creating jobs. That was a central message from business, governme",
       "bills": []
     }
   ]
