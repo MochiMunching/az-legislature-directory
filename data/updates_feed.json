@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-29",
-      "last_ok": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_ok": "2026-12-30"
     },
     {
       "id": "azmirror",
@@ -17,8 +17,8 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-29",
-      "last_ok": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_ok": "2026-12-30"
     },
     {
       "id": "chamber",
@@ -26,8 +26,8 @@
       "url": "https://chamberbusinessnews.com",
       "ok": true,
       "count": 3,
-      "checked": "2026-12-29",
-      "last_ok": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_ok": "2026-12-30"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-29",
-      "last_ok": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_ok": "2026-12-30"
     },
     {
       "id": "bills",
@@ -44,11 +44,21 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-29",
-      "last_ok": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_ok": "2026-12-30"
     }
   ],
   "items": [
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2026-12-30",
+      "title": "Axon wooed lawmakers in leadership while lobbying for a bill to stop vote on its HQ project",
+      "url": "https://azmirror.com/2026/12/30/axon-wooed-lawmakers-in-leadership-while-lobbying-for-a-bill-to-stop-vote-on-its-hq-project/",
+      "summary": "Editor’s note: This is the second of two parts looking at the relationship between Axon, Scottsdale officials and Arizona lawmakers. While multibillion-dollar tech company Axon continued to build its relationship with the Scottsdale Police ",
+      "bills": []
+    },
     {
       "source": "news",
       "source_name": "Arizona Mirror",
@@ -242,16 +252,6 @@
       "title": "Arizona among states rethinking the tax breaks that lured data centers amid voter fury",
       "url": "https://azmirror.com/2026/12/11/repub/arizona-among-states-rethinking-the-tax-breaks-that-lured-data-centers-amid-voter-fury/",
       "summary": "In Republican and Democratic states alike, lawmakers say tax breaks for data centers will be on the chopping block when they begin their legislative sessions next month. Following an election that saw overwhelming voter backlash against dat",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-12-11",
-      "title": "Majority of states need to delay enforcing work requirements on Medicaid populations",
-      "url": "https://azmirror.com/2026/12/11/repub/majority-of-states-need-to-delay-enforcing-work-requirements-on-medicaid-populations/",
-      "summary": "At least 30 of the 44 states and jurisdictions mandated to implement work requirements in their Medicaid programs by Jan. 1 have opted into the Centers for Medicare & Medicaid’s offer of a six-month reprieve on enforcement to June 30, 2027.",
       "bills": []
     },
     {
