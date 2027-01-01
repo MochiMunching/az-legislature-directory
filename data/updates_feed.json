@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "keep_days": 60,
   "sources": [
     {
@@ -8,8 +8,8 @@
       "url": "https://azgovernor.gov/news-releases",
       "ok": true,
       "count": 11,
-      "checked": "2026-12-31",
-      "last_ok": "2026-12-31"
+      "checked": "2027-01-01",
+      "last_ok": "2027-01-01"
     },
     {
       "id": "azmirror",
@@ -17,8 +17,8 @@
       "url": "https://azmirror.com",
       "ok": true,
       "count": 15,
-      "checked": "2026-12-31",
-      "last_ok": "2026-12-31"
+      "checked": "2027-01-01",
+      "last_ok": "2027-01-01"
     },
     {
       "id": "chamber",
@@ -26,8 +26,8 @@
       "url": "https://chamberbusinessnews.com",
       "ok": true,
       "count": 3,
-      "checked": "2026-12-31",
-      "last_ok": "2026-12-31"
+      "checked": "2027-01-01",
+      "last_ok": "2027-01-01"
     },
     {
       "id": "jlbc",
@@ -35,8 +35,8 @@
       "url": "https://www.azjlbc.gov",
       "ok": true,
       "count": 1,
-      "checked": "2026-12-31",
-      "last_ok": "2026-12-31"
+      "checked": "2027-01-01",
+      "last_ok": "2027-01-01"
     },
     {
       "id": "bills",
@@ -44,11 +44,21 @@
       "url": null,
       "ok": true,
       "count": 0,
-      "checked": "2026-12-31",
-      "last_ok": "2026-12-31"
+      "checked": "2027-01-01",
+      "last_ok": "2027-01-01"
     }
   ],
   "items": [
+    {
+      "source": "news",
+      "source_name": "Arizona Mirror",
+      "feed": "azmirror",
+      "date": "2027-01-01",
+      "title": "Crisis pregnancy centers could see new regulations in 2027",
+      "url": "https://azmirror.com/2027/01/01/repub/crisis-pregnancy-centers-could-see-new-regulations-in-2027/",
+      "summary": "Crisis pregnancy centers could see new regulations or changes to public funding in the new year, especially in states with big Democratic legislative gains, such as Texas and Wisconsin. In both states, women recently reported misdiagnoses t",
+      "bills": []
+    },
     {
       "source": "news",
       "source_name": "Arizona Mirror",
@@ -242,16 +252,6 @@
       "title": "AI-powered cyberattacks hit Arizona and other states, disrupting key services",
       "url": "https://azmirror.com/2026/12/14/repub/ai-powered-cyberattacks-hit-arizona-and-other-states-disrupting-key-services/",
       "summary": "Artificial intelligence cyberattacks targeting state systems have disrupted a slew of core services nationwide, ranging from health insurance marketplaces to unemployment portals to payroll and budgeting systems. The number of states affect",
-      "bills": []
-    },
-    {
-      "source": "news",
-      "source_name": "Arizona Mirror",
-      "feed": "azmirror",
-      "date": "2026-12-11",
-      "title": "Arizona among states rethinking the tax breaks that lured data centers amid voter fury",
-      "url": "https://azmirror.com/2026/12/11/repub/arizona-among-states-rethinking-the-tax-breaks-that-lured-data-centers-amid-voter-fury/",
-      "summary": "In Republican and Democratic states alike, lawmakers say tax breaks for data centers will be on the chopping block when they begin their legislative sessions next month. Following an election that saw overwhelming voter backlash against dat",
       "bills": []
     },
     {
